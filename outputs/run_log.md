@@ -149,3 +149,25 @@ Every automated or manual run is recorded here.
   - [Verified] CTS-015 Cognizant: Cognizant and Pearson Release June 2026 AI Study (https://www.businesstoday.in/technology/news/story/freshers-are-not-disappearing-their-jobs-are-changing-cognizant-india-chief-on-ai-hiring-567581-2026-11-16)
   - [Needs review] TEM-012 Tech Mahindra: Tech Mahindra launches business development team for Indus LLM (https://www.newsbytesapp.com/news/science/tech-mahindra-launches-business-development-team-to-monetise-indus-llm/tldr)
   - [Rejected] Accenture: CyberArk partners with Accenture for AI agent security - event before tracking window; article text unavailable (headline only)
+
+## Run 2026-11-28 18:59 UTC
+- Trigger: GitHub Actions · run 46178281481
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 26 · LLM errors: 0
+- Candidate events: 12 → verified 7, needs review 1, rejected 0, duplicates skipped 4
+  - Collected: Accenture: 12 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: TCS: 10 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Infosys: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Wipro: 1 event-like via GDELT, 1 kept, 1 with article text
+  - Collected: HCLTech: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 2 event-like via GDELT, 1 kept, 1 with article text
+  - Collected: Capgemini: 9 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Tech Mahindra: 6 event-like via Bing News, 4 kept, 2 with article text
+  - [Verified] TCS-018 TCS: TCS reports nearly $2.5 billion AI annualised run rate (https://www.livemint.com/companies/news/n-chandrasekaran-says-tcs-will-have-as-many-ai-agents-as-employees-in-3-years-11780993716936.html)
+  - [Verified] TCS-019 TCS: TCS partners with AMD, AWS, Google and OpenAI (https://www.livemint.com/companies/news/n-chandrasekaran-says-tcs-will-have-as-many-ai-agents-as-employees-in-3-years-11780993716936.html)
+  - [Verified] INF-014 Infosys: Infosys achieves world's first CMMI AI Maturity Level 5 (https://finance.yahoo.com/technology/ai/articles/infosys-becomes-worlds-first-organization-095800609.html)
+  - [Verified] INF-015 Infosys: Infosys builds internal IT digital twin for AI agents (https://www.expresscomputer.in/news/infosys-wants-ai-agents-to-understand-its-200-enterprise-applications-its-answer-is-a-digital-twin/141748/)
+  - [Verified] CTS-016 Cognizant: Cognizant reports Q3 2026 revenue and AI service growth (https://www.fool.com/earnings/takeaways/2026/11/25/cognizant-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001)
+  - [Verified] CAP-013 Capgemini: Capgemini treats agentic AI as a full enterprise redesign (https://finance.yahoo.com/markets/stocks/articles/capgemini-enxtpa-cap-undervalued-cash-081608239.html)
+  - [Verified] TEM-013 Tech Mahindra: Tech Mahindra Partners With Infinite Uptime for Physical AI (https://pulse2.com/infinite-uptime-and-tech-mahindra-partner-to-scale-physical-ai-in-manufacturing/)
+  - [Needs review] TCS-017 TCS: TCS partners with SKF for AI-led transformation (https://www.financialexpress.com/business/industry-tcs-partners-with-skf-to-drive-ai-led-transformation-across-global-operations-4252523/)
