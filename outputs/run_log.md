@@ -171,3 +171,25 @@ Every automated or manual run is recorded here.
   - [Verified] CAP-013 Capgemini: Capgemini treats agentic AI as a full enterprise redesign (https://finance.yahoo.com/markets/stocks/articles/capgemini-enxtpa-cap-undervalued-cash-081608239.html)
   - [Verified] TEM-013 Tech Mahindra: Tech Mahindra Partners With Infinite Uptime for Physical AI (https://pulse2.com/infinite-uptime-and-tech-mahindra-partner-to-scale-physical-ai-in-manufacturing/)
   - [Needs review] TCS-017 TCS: TCS partners with SKF for AI-led transformation (https://www.financialexpress.com/business/industry-tcs-partners-with-skf-to-drive-ai-led-transformation-across-global-operations-4252523/)
+
+## Run 2026-11-30 13:51 UTC
+- Trigger: GitHub Actions · run 46431662579
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 31 · LLM errors: 0
+- Candidate events: 16 → verified 6, needs review 1, rejected 1, duplicates skipped 8
+  - Collected: Accenture: 9 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: TCS: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Infosys: 12 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Wipro: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: HCLTech: 12 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 12 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Capgemini: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Tech Mahindra: 6 event-like via Bing News, 3 kept, 1 with article text
+  - [Verified] ACN-012 Accenture: Accenture to acquire a majority stake in IAV GmbH (https://finance.yahoo.com/technology/ai/articles/volkswagen-group-accenture-form-ai-112900690.html)
+  - [Verified] TCS-020 TCS: TCS wins five-year outcome-based contract with Weatherford (https://diginomica.com/tcs-wins-ai-driven-outcome-based-deal-transform-weatherford-oil-operations-heres-why-it-matters)
+  - [Verified] TCS-021 TCS: TCS partners with Rezolve Ai for agentic AI commerce (https://finance.yahoo.com/news/tcs-partners-rezolve-ai-scale-093841349.html)
+  - [Verified] WIP-018 Wipro: Wipro partners with bp to handle global finance operations (https://www.roi-nj.com/2026/11/30/tech/bp-inks-partnership-with-wipro-to-handle-finance-operations/)
+  - [Verified] WIP-019 Wipro: Wipro wins major BP finance transformation deal (https://www.freepressjournal.in/tech/wipro-wins-bp-finance-transformation-deal-to-take-over-around-3000-employees)
+  - [Verified] CTS-017 Cognizant: Cognizant integrates ServiceNow AI Agents with Neuro AI Accelerator (https://finance.yahoo.com/technology/ai/articles/cognizant-expands-cross-platform-agentic-123000373.html)
+  - [Needs review] CAP-014 Capgemini: Capgemini launches strategic AI framework for enterprises (https://www.nasdaq.com/press-release/capgemini-unveils-strategic-ai-framework-turn-enterprise-ambition-measurable-business)
+  - [Rejected] Capgemini: Capgemini partners with Mistral AI and Microsoft for GenAI - event before tracking window
