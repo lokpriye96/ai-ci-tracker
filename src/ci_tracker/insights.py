@@ -117,8 +117,8 @@ BATTLE_CARDS = {
     },
     "Cognizant": {
         "positioning": "'AI Builder': bridging AI investment and enterprise value",
-        "ai_assets": "Neuro AI and Neuro AI Trust; Flowsource; Claude (25k), OpenAI (25k) and Gemini (18k) Frontier Capability Groups; Astreya AI OpsHub",
-        "key_moves": "3Cloud (Jan); Microsoft (Jan); Cognition (Jan); Astreya ~$600M (Apr); Pearson entry-level work study (Jun); Frontier talent pledge and 37% Odyssey saving (Sep); Activate unit, Google and OpenAI groups, Q3 results (Oct); Wizeline, Claude group, Patient Hub with NVIDIA, Qualys cyber alliance and Chennai AI training centre (Nov)",
+        "ai_assets": "Neuro AI; Flowsource; Claude (25k), OpenAI (25k) and Gemini (18k) Frontier Capability Groups; Astreya AI OpsHub",
+        "key_moves": "Microsoft (Dec-25); 3Cloud (Jan); Cognition (Jan); Astreya ~$600M (Apr); Pearson entry-level work study (Jun); Frontier talent pledge (Jul); 37% Odyssey saving (Sep); Activate unit, Google and OpenAI groups, Q3 results (Oct); Wizeline, Claude group, Patient Hub with NVIDIA, Qualys cyber alliance and Chennai AI training centre (Nov)",
         "strengths": "Most aggressive public talent commitments; a measured proof point (37% net saving with Cognition); stack running from AI infrastructure to software engineering",
         "gaps": "Announcements lean on headcount and badges, with few named client results; three acquisitions in 2026 (3Cloud, Astreya, Wizeline) to integrate",
         "how_to_win": "Ask for production references, not certification numbers. Lead with measured case studies and accountable delivery leads",

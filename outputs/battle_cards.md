@@ -68,8 +68,8 @@ _As of 3 Dec 2026. 'How to compete' is written for a hypothetical mid-tier chall
 | | |
 |---|---|
 | **Positioning** | 'AI Builder': bridging AI investment and enterprise value |
-| **Flagship AI assets** | Neuro AI and Neuro AI Trust; Flowsource; Claude (25k), OpenAI (25k) and Gemini (18k) Frontier Capability Groups; Astreya AI OpsHub |
-| **Key moves** | 3Cloud (Jan); Microsoft (Jan); Cognition (Jan); Astreya ~$600M (Apr); Pearson entry-level work study (Jun); Frontier talent pledge and 37% Odyssey saving (Sep); Activate unit, Google and OpenAI groups, Q3 results (Oct); Wizeline, Claude group, Patient Hub with NVIDIA, Qualys cyber alliance and Chennai AI training centre (Nov) |
+| **Flagship AI assets** | Neuro AI; Flowsource; Claude (25k), OpenAI (25k) and Gemini (18k) Frontier Capability Groups; Astreya AI OpsHub |
+| **Key moves** | Microsoft (Dec-25); 3Cloud (Jan); Cognition (Jan); Astreya ~$600M (Apr); Pearson entry-level work study (Jun); Frontier talent pledge (Jul); 37% Odyssey saving (Sep); Activate unit, Google and OpenAI groups, Q3 results (Oct); Wizeline, Claude group, Patient Hub with NVIDIA, Qualys cyber alliance and Chennai AI training centre (Nov) |
 | **Tracked event IDs** | CTS-001, CTS-002, CTS-003, CTS-004, CTS-005, CTS-006, CTS-007, CTS-008, CTS-009, CTS-010, CTS-011, CTS-012, CTS-013, CTS-014, CTS-015, CTS-016 |
 | **Strengths** | Most aggressive public talent commitments; a measured proof point (37% net saving with Cognition); stack running from AI infrastructure to software engineering |
 | **Gaps / watch-outs** | Announcements lean on headcount and badges, with few named client results; three acquisitions in 2026 (3Cloud, Astreya, Wizeline) to integrate |
