@@ -106,7 +106,7 @@ def build_excel(rows: list[dict]) -> Path:
     r = 15
     ov.cell(row=r, column=1, value="How this tracker works").font = BOLD
     steps = [
-        "1. Collect: Google News RSS queries per competitor, or a pasted list of press-release URLs.",
+        "1. Collect: GDELT news API per competitor, with Bing News and Google News as fallbacks, or a pasted list of press-release URLs.",
         "2. Extract: an LLM (Gemini, Claude or GPT) turns each article into structured events against a fixed taxonomy.",
         "3. Validate: rule checks (tracked company, valid date, accepted source, evidence quote found in article, de-duplication).",
         "4. Review: every new event waits in a human review queue; only analyst-approved events are published.",
@@ -122,7 +122,7 @@ def build_excel(rows: list[dict]) -> Path:
         ("Partner Map", "Which competitors announced ties with which AI/platform partners."),
         ("Themes", "Strategic theme heat map by competitor."),
         ("Key Findings", "So-what analysis and 90-day watch list."),
-        ("Battle Cards", "One card per competitor: positioning, strengths, gaps, how to win."),
+        ("Battle Cards", "One card per competitor: positioning, strengths, gaps, how to compete."),
         ("Data Dictionary", "Field definitions and validation rules."),
     ], start=r + 1):
         ov.cell(row=i, column=1, value=n).font = BOLD
@@ -263,7 +263,7 @@ def build_excel(rows: list[dict]) -> Path:
     bc = wb.create_sheet("Battle Cards")
     bc.sheet_view.showGridLines = False
     bc["A1"], bc["A1"].font = "Competitor battle cards", TITLE
-    bc["A2"] = ("'How to win' is written for a hypothetical mid-tier IT services challenger. "
+    bc["A2"] = ("'How to compete' is written for a hypothetical mid-tier IT services challenger. "
                 "Strengths and gaps are analyst judgements from the tracked public events.")
     bc["A2"].font = SUB
     fields = [("positioning", "Positioning (own words)"), ("ai_assets", "Flagship AI assets"),
@@ -288,15 +288,15 @@ def build_excel(rows: list[dict]) -> Path:
         "event_id": "Unique ID: company prefix + sequence (e.g. TCS-006).",
         "company": "Tracked competitor (8): Accenture, TCS, Infosys, Wipro, HCLTech, Cognizant, Capgemini, Tech Mahindra.",
         "event_date": "Announcement date. See date_precision when only a publish/reporting date was available.",
-        "date_precision": "Day = exact announcement date; Reported = article/publish date; Month/Approx = derived.",
+        "date_precision": "Day = exact announcement date; Reported = only the article's publish date was available.",
         "event_type": "One of: " + ", ".join(EVENT_TYPES) + ".",
         "counterparty": "Partner, target, client or buyer named in the event.",
         "counterparty_type": "Category of counterparty (frontier model lab, hyperscaler, client, etc.).",
         "headline / summary": "Analyst-written in own words (no copied text).",
         "strategic_theme": "Fixed taxonomy used for the heat map (see Themes sheet).",
-        "deal_value_usd_m": "USD millions only when disclosed in USD; other currencies in value_note.",
-        "source_tier": "Primary = company newsroom, wire service or exchange filing; Secondary = business/trade media.",
-        "validation_status": "Verified = analyst approved the event after checking its source (only approved events enter this file); Needs review = open question.",
+        "deal_value_usd_m": "USD millions, only when stated in USD: the deal value for acquisitions, stakes and contracts, or the disclosed figure for financial disclosures (e.g. annualised AI revenue). Other currencies stay in value_note.",
+        "source_tier": "Primary = company newsroom, wire service, exchange filing or a verbatim republication of a company release; Secondary = business/trade media.",
+        "validation_status": "Verified = analyst approved the event after checking its source ; only approved events enter this file.",
         "confidence": "High / Medium / Low: clarity and specificity of the source.",
         "Validation rules": ("Reject: untracked company, invalid/future date, no or blocked source. Review: evidence quote "
                              "not found in article text, USD value without USD in text, low confidence, headline-only."),
@@ -367,6 +367,9 @@ def update_readme(rows: list[dict]) -> None:
     line = (f"**Events:** {n} verified against their source, {len(review_queue())} awaiting "
             f"analyst approval (updated {UPDATED})")
     new = re.sub(r"\*\*Events:\*\* [^·\n]*", line + " ", text, count=1)
+    prim = round(100 * sum(r.get("source_tier") == "Primary" for r in rows) / max(1, len(rows)))
+    new = re.sub(r"\d+% of events come from primary sources", f"{prim}% of events come from primary sources", new, count=1)
+    new = re.sub(r"## Key findings \(as of [^)]*\)", f"## Key findings (as of {AS_OF})", new, count=1)
     path.write_text(new, encoding="utf-8")
 
 

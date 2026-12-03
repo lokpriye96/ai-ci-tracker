@@ -12,6 +12,8 @@
 | Event type | Acquisition, Partnership, Launch, Investment, Deal / GCC, Talent / CoE, Financial disclosure, Client proof point, Divestiture |
 | Counterparty type | Frontier model lab, Hyperscaler, Enterprise platform, Chip / compute, AI-native firm, Domain consultancy, Client, … |
 | Strategic theme | 20 themes, e.g. Frontier-lab alliance, Forward-deployed talent, GCC / captive takeover, Sovereign / India AI |
+| Date precision | Day (announcement date), Reported (only the article's publish date was available) |
+| Source tier | Primary, Secondary (see section 4) |
 
 The full lists live in `src/ci_tracker/config.py`, so the taxonomy is version-controlled.
 
@@ -23,10 +25,10 @@ The full lists live in `src/ci_tracker/config.py`, so the taxonomy is version-co
 5. **Analyse.** Findings and battle cards in `src/ci_tracker/insights.py` cite event IDs, so every claim can be traced to a source.
 
 ## 4. Source rules
-- **Primary:** company newsroom, PR Newswire, Business Wire, GlobeNewswire, NSE/BSE/SEC filings, partner press rooms.
+- **Primary:** company newsroom, PR Newswire, Business Wire, GlobeNewswire, NSE/BSE/SEC filings, partner press rooms, and verbatim republications of a company release on another site (the source name then says so, e.g. "PR Newswire via Finviz").
 - **Secondary:** established business and trade media (Business Standard, Reuters syndication, TechCrunch, SiliconANGLE, IT Brief, etc.).
 - **Not accepted alone:** forums, social media, personal blogs.
-- If a deal value appears only in a secondary report (for example, Infosys deal values taken from a Crisil report), `value_note` says so.
+- Deal values are taken from the company's own release or stock-exchange filing wherever one exists; `value_note` records the basis (for example "up to", earn-outs, or excluding net debt). Values not stated in USD are kept in their original currency in `value_note` and are not converted.
 
 ## 5. Review protocol
 The 60 seed events were collected with LLM-assisted web research. For each one, the analyst checked the date, the counterparty and any value against the linked source.
@@ -38,7 +40,11 @@ The first live runs (11 and 16 Nov 2026) published rule-passed events straight t
 - **Added:** real events the pipeline had rejected because the LLM left the company blank (Accenture–Qantas, Cognizant–Wizeline), cleared review-queue items (Cognizant Claude group, Tech Mahindra–Uniphore, HCLTech $876M AI run-rate), and gaps found in checking (HCLTech–Anthropic, Infosys Q2 FY27 AI revenue).
 - **Pipeline fixes:** rule-passed events now wait for approval; the duplicate check covers the review queue and repeat mentions of old deals; IDs are never reused. Each fix has a regression test.
 
-Result of the 22 Nov review: 79 events, all verified against their source. The analyst approval of CTS-014 on 23 Nov brings the database to 80 events. Every change is listed in `data/retired_ids.csv`.
+Result of the 22 Nov review: 79 events, all verified against their source. The analyst approval of CTS-014 on 23 Nov brought the database to 80 events.
+
+**3 Dec 2026 review.** 30 of the 40 queued events were reviewed against their sources; 10 were left for the next review. 12 were approved, several after correcting the date or moving to the original source (for example TCS–ABB, HCLTech–Cohere, Cognizant–Qualys, Tech Mahindra–Rezolve Ai). 18 were rejected: duplicates of existing events, items filed under the wrong company, awards and certifications, quarterly bookings with no AI angle, and single-source items that could not be verified. Result: 92 events.
+
+Every removal, merge and rejection is listed in `data/retired_ids.csv`. Event IDs are assigned in the order events are found, not by date. One ID (WIP-012) was used twice before the ID-allocation fix of Nov 2026; both items were rejected and the log records both. New IDs are now allocated across the database, the review queue and the retired log, and a test checks that no ID appears twice.
 
 ## 6. Refresh cadence
 Automated weekly in GitHub Actions (Mondays) using the Gemini API. The analyst clears `data/review_queue.csv` after each run by typing Approve or Reject in each row's `decision` column and committing; the *Apply analyst review* workflow (`apply_review.py`) publishes the decisions and rebuilds all outputs. Findings are re-written monthly.

@@ -35,9 +35,9 @@ _As of 3 Dec 2026._
 
 ## 90-day watch list
 
-- Robotiq.ai deal closing (HCLTech; it was expected in Nov 2026) [HCL-009]
+- TCS's first AI acquisitions after saying it is eyeing them alongside its forward-deployed engineer plan [TCS-015]
 - Whether Wipro, Capgemini or Tech Mahindra announce a frontier-lab alliance (no OpenAI or Anthropic tie-up tracked for any of them)
-- Accenture's ~$5B FY27 acquisition budget: which AI and industry targets [ACN-005]
+- Accenture's planned ~$5B of further acquisitions in FY27, beyond the OT-security deals: which AI and industry targets [ACN-005]
 - Cognizant's first deployment-ready Frontier cohort (Q4 2026) and named client results [CTS-005]
 - Q3 FY27 results (Jan 2027): AI revenue disclosures from TCS, Infosys and HCLTech [TCS-007, INF-011, HCL-011]
 - Cognizant's Wizeline integration and Accenture's Qantas transition: early tests of AI-era outsourcing [CTS-011, ACN-009]

@@ -1,8 +1,13 @@
-"""Builds data/ci_events.csv: the analyst-verified seed database.
+"""Historical record of the 60-event seed database (Nov 2026).
 
-Each row was found with LLM-assisted desk research, then checked by hand against
-its source URL (date, counterparty, value). Summaries are written in our own
-words; nothing is copied from the source articles.
+Each seed row was found with LLM-assisted desk research, then checked by hand
+against its source URL (date, counterparty, value). Summaries are written in our
+own words; nothing is copied from the source articles.
+
+The live database, data/ci_events.csv, has since been corrected and extended
+through analyst review (see docs/methodology.md and data/retired_ids.csv), so
+this script writes the original seed to data/seed_events.csv for reference and
+never overwrites the live database.
 
 Run:  python data/build_seed_db.py
 """
@@ -398,7 +403,7 @@ def main() -> None:
     for e in sorted(E, key=lambda r: (r[0], r[1])):
         counters[e[0]] = counters.get(e[0], 0) + 1
         rows.append(dict(zip(COLUMNS, (f"{PREFIX[e[0]]}-{counters[e[0]]:03d}",) + e)))
-    out = Path(__file__).with_name("ci_events.csv")
+    out = Path(__file__).with_name("seed_events.csv")
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()

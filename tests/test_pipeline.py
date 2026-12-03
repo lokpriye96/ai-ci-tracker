@@ -213,3 +213,28 @@ def test_apply_review_publishes_approved_and_blocks_bad_rows(tmp_path, monkeypat
     assert {r["event_id"] for r in queue} == {"TEST-002", "TEST-003", "TEST-005"}
     assert all(r["analyst_note"].startswith("Not applied") for r in queue if r["event_id"] != "TEST-005")
     assert "TEST-004" in (tmp_path / "retired_ids.csv").read_text(encoding="utf-8")
+
+
+def test_event_ids_are_unique_across_database_queue_and_retired_log():
+    sys.path.insert(0, str(ROOT))
+    from run_pipeline import read_csv, DB, RETIRED, REVIEW
+    ids = [r["event_id"] for p in (DB, REVIEW, RETIRED) for r in read_csv(p)]
+    assert len(ids) == len(set(ids)), "an event ID appears more than once"
+
+
+def test_database_fields_are_complete_and_in_the_schema():
+    from ci_tracker.config import COMPANIES, COUNTERPARTY_TYPES, TRACKING_START
+    with (ROOT / "data/ci_events.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        assert r["company"] in COMPANIES, r["event_id"]
+        assert r["counterparty_type"] in COUNTERPARTY_TYPES, r["event_id"]
+        assert r["date_precision"] in ("Day", "Reported"), r["event_id"]
+        assert r["source_tier"] in ("Primary", "Secondary"), r["event_id"]
+        assert r["validation_status"] == "Verified", r["event_id"]
+        assert str(TRACKING_START) <= r["event_date"] <= date.today().isoformat(), r["event_id"]
+        for k in ("headline", "summary", "industry_focus", "source_name", "source_url", "strategic_theme"):
+            assert r[k].strip(), f"{r['event_id']}: empty {k}"
+        if r["deal_value_usd_m"]:
+            assert r["value_note"].strip(), f"{r['event_id']}: value without a note"
+

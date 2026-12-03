@@ -397,7 +397,7 @@
         <a href="https://github.com/lokpriye96/ai-ci-tracker" target="_blank" rel="noopener">Method and code on GitHub</a></div>
     </div>
     <div class="hbtns">
-      <button class="btn" id="themeBtn" type="button" aria-label="Switch between dark and light mode">◐ Dark / light</button>
+      <button class="btn" id="themeBtn" type="button" aria-label="Switch between dark and light mode">Dark / light mode</button>
     </div>
   </header>
 
@@ -571,7 +571,7 @@ function kpis() {
   const prim = Math.round(100 * EV.filter(r => r.source_tier === 'Primary').length / EV.length);
   const av = acqValue(EV);
   const items = [
-    [EV.length, n => Math.round(n), 'AI moves tracked', 'Jun 2025 – ' + (D.updated || D.as_of).split(' ').slice(1).join(' '), () => openEvidence()],
+    [EV.length, n => Math.round(n), 'AI moves tracked', 'Jun 2025 – ' + (() => { const [y, m] = MONTHS[MONTHS.length - 1].split('-').map(Number); return MON[m - 1] + ' ' + y; })(), () => openEvidence()],
     [EV.filter(r => r.event_type === 'Partnership').length, n => Math.round(n), 'Partnerships', 'the most common move', () => openEvidence({type: 'Partnership'})],
     [EV.filter(isAcq).length, n => Math.round(n), 'Acquisitions', 'completed or announced', () => openEvidence({type: 'Acquisition'})],
     [av, n => money(n), 'Disclosed deal value', 'acquisitions with a public price', () => openEvidence({type: 'Acquisition'})],

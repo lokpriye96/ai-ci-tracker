@@ -65,9 +65,9 @@ KEY_FINDINGS = [
 ]
 
 WATCH_LIST = [
-    "Robotiq.ai deal closing (HCLTech; it was expected in Nov 2026) [HCL-009]",
+    "TCS's first AI acquisitions after saying it is eyeing them alongside its forward-deployed engineer plan [TCS-015]",
     "Whether Wipro, Capgemini or Tech Mahindra announce a frontier-lab alliance (no OpenAI or Anthropic tie-up tracked for any of them)",
-    "Accenture's ~$5B FY27 acquisition budget: which AI and industry targets [ACN-005]",
+    "Accenture's planned ~$5B of further acquisitions in FY27, beyond the OT-security deals: which AI and industry targets [ACN-005]",
     "Cognizant's first deployment-ready Frontier cohort (Q4 2026) and named client results [CTS-005]",
     "Q3 FY27 results (Jan 2027): AI revenue disclosures from TCS, Infosys and HCLTech [TCS-007, INF-011, HCL-011]",
     "Cognizant's Wizeline integration and Accenture's Qantas transition: early tests of AI-era outsourcing [CTS-011, ACN-009]",
@@ -78,7 +78,7 @@ BATTLE_CARDS = {
     "Accenture": {
         "positioning": "'Reinvention partner of choice': the most client-focused, AI-enabled firm",
         "ai_assets": "Accenture Anthropic Business Group; OpenAI flagship programme; Faculty Frontier; ~110k AI & data staff",
-        "key_moves": "Anthropic and OpenAI alliances (Dec-25); Faculty acquisition, whose CEO became CTO (Jan-26); 17 deals worth $4.9B in FY26; Sagacity and Avicado (Oct-26); Qantas outsourcing deal and Mondelēz agentic Order-to-Cash (Nov-26)",
+        "key_moves": "Anthropic and OpenAI alliances (Dec-25); Faculty acquisition, whose CEO became CTO (Jan-26); Avanseus telecom AI (Feb-26); 17 deals worth $4.9B in FY26; Sagacity and Avicado (Oct-26); Qantas outsourcing deal and Mondelēz agentic Order-to-Cash (Nov-26)",
         "strengths": "Largest M&A firepower; C-suite access; allied with both leading model labs; pre-built industry assets (telecom, construction, customer)",
         "gaps": "Premium pricing; 17 acquisitions in FY26 to integrate at once",
         "how_to_win": "Compete where price and outcome certainty matter (run-heavy deals, mid-market). Offer fixed-outcome pilots and faster time-to-value than a large Accenture programme",
@@ -86,7 +86,7 @@ BATTLE_CARDS = {
     "TCS": {
         "positioning": "Aims to be 'the world's largest AI-led technology services company'",
         "ai_assets": "HyperVault AI infrastructure (100MW with OpenAI); Claude business unit; Gemini Enterprise across its portfolio",
-        "key_moves": "ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge (May); Anthropic Global Premier Partner and ~$2.5B AI run-rate (Jun); ABB AI network deal and plan for up to 8,900 forward-deployed engineers (Jul); Best Buy GCC (Oct); Enterprise AI Study (Nov)",
+        "key_moves": "ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge (May); Anthropic Global Premier Partner and $2.4B AI run-rate cited at the AGM (Jun); ABB AI network deal and plan for up to 8,900 forward-deployed engineers (Jul); Best Buy GCC (Oct); Enterprise AI Study (Nov)",
         "strengths": "Broadest bench of model partners; AI revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise",
         "gaps": "Headline growth is slow (~2.8% YoY in constant currency in Q2 FY27); so many partners risks diluting focus",
         "how_to_win": "Present breadth as complexity. Lead with one deep, certified platform partnership and a named team the client can meet",
@@ -94,7 +94,7 @@ BATTLE_CARDS = {
     "Infosys": {
         "positioning": "AI-first services firm targeting a $300B+ AI services opportunity",
         "ai_assets": "Infosys Topaz and Topaz Fabric; AI First Value Framework (6 value pools); Anthropic CoE (telecom); Columbia Enterprise AI Center",
-        "key_moves": "Anthropic (Feb); Optimum Healthcare ($465M) and Stratus ($95M) (Mar); OpenAI Codex and Google Cloud (Apr); Columbia centre and Truist GCC (Oct); AI revenue at 10.5% of revenue (Oct)",
+        "key_moves": "Anthropic, AI revenue at 5.5% and AI First Value Framework (Feb); Optimum Healthcare ($465M) and Stratus ($95M) (Mar); OpenAI Codex and Google Cloud (Apr); Columbia centre and Truist GCC (Oct); AI revenue at 10.5% of revenue (Oct)",
         "strengths": "Clear AI service taxonomy that buyers can follow; new depth in healthcare and P&C insurance; Finacle as a ready channel for banking AI",
         "gaps": "FY27 growth guidance cut to 1-2% despite AI revenue at 10.5%; two healthcare and insurance acquisitions still to integrate",
         "how_to_win": "In healthcare and insurance, expect Optimum and Stratus references. Counter with outcome-priced pilots and platform-neutral delivery",
@@ -102,7 +102,7 @@ BATTLE_CARDS = {
     "Wipro": {
         "positioning": "Consulting-led, AI-powered firm with a separate AI-native platforms business",
         "ai_assets": "Wipro Intelligence (WINGS, WEGA, NetOxygen, CROAMIS); LIFT framework; 1,500 forward-deployed engineers on Gemini",
-        "key_moves": "HARMAN DTS ($375M, closed Dec-25); AI-Native Platforms Unit (Apr); Mindsprint with $1B+ Olam deal (Apr); Alpha Net contracts (Apr); ServiceNow (May); Aggne stake to 80% and METRO cloud exit (Jun); Google Cloud and LIFT (Aug); FlarreAI stake (Oct); Labelbox (Nov)",
+        "key_moves": "HARMAN DTS ($375M, closed Dec-25); AI-powered operating model (Feb); AI-Native Platforms Unit (Apr); Mindsprint with $1B+ Olam deal (Apr); Alpha Net contracts (Apr); ServiceNow (May); Aggne stake to 80% and METRO cloud exit (Jun); Google Cloud and LIFT (Aug); FlarreAI stake (Oct); Labelbox (Nov)",
         "strengths": "Creative deal structures (acquisition plus contract); IP separated from services; engineering depth from DTS",
         "gaps": "No frontier-lab alliance tracked; AI bets are small stakes (FlarreAI for $2,000) rather than scale deals",
         "how_to_win": "Probe for model-neutral depth beyond Google. Lead with multi-model options and production references in the client's industry",
@@ -110,7 +110,7 @@ BATTLE_CARDS = {
     "HCLTech": {
         "positioning": "Services plus software: AI Force across engineering, operations and applications",
         "ai_assets": "AI Force 2.0; AI Foundry; HCLSoftware (UnO Agentic, Actian, Jaspersoft); OpenAI partner; Anthropic Global Premier Partner with a dedicated business unit",
-        "key_moves": "AI Force 2.0 (Apr); Sarvam $150M (Jun); $1.14B AI deal and Jaspersoft (Jul); ₹3,500 cr AI data centres (Jul); Guardian GCC (Jul); Robotiq.ai (Sep); Anthropic partnership and $876M AI run-rate (Oct); Cohere sovereign AI (Nov)",
+        "key_moves": "OpenAI partnership (Jun-25); AI Force 2.0 (Apr); Sarvam $150M (Jun); $1.14B AI deal and Jaspersoft (Jul); ₹3,500 cr AI data centres (Jul); Guardian GCC (Jul); Robotiq.ai (Sep, closed Oct); Anthropic partnership and $876M AI run-rate (Oct); mainframe AI agents and Cohere sovereign AI (Nov)",
         "strengths": "Owns software IP and is now building its own AI infrastructure; won a $1B+ AI-led deal; sovereign-AI stake",
         "gaps": "'Advanced AI' revenue ($876M annualised) is defined narrowly and differently from peers; several software acquisitions to integrate",
         "how_to_win": "In infrastructure and run deals they bundle software. Position on openness and freedom from lock-in, and ask about exit costs",
@@ -118,7 +118,7 @@ BATTLE_CARDS = {
     "Cognizant": {
         "positioning": "'AI Builder': bridging AI investment and enterprise value",
         "ai_assets": "Neuro AI and Neuro AI Trust; Flowsource; Claude (25k), OpenAI (25k) and Gemini (18k) Frontier Capability Groups; Astreya AI OpsHub",
-        "key_moves": "3Cloud (Jan); Microsoft (Jan); Cognition (Jan); Astreya ~$600M (Apr); Frontier talent pledge (Sep); Activate unit, Google and OpenAI groups (Oct); Wizeline, Claude group, Patient Hub with NVIDIA and Qualys cyber alliance (Nov)",
+        "key_moves": "3Cloud (Jan); Microsoft (Jan); Cognition (Jan); Astreya ~$600M (Apr); Pearson entry-level work study (Jun); Frontier talent pledge and 37% Odyssey saving (Sep); Activate unit, Google and OpenAI groups, Q3 results (Oct); Wizeline, Claude group, Patient Hub with NVIDIA, Qualys cyber alliance and Chennai AI training centre (Nov)",
         "strengths": "Most aggressive public talent commitments; a measured proof point (37% net saving with Cognition); stack running from AI infrastructure to software engineering",
         "gaps": "Announcements lean on headcount and badges, with few named client results; three acquisitions in 2026 (3Cloud, Astreya, Wizeline) to integrate",
         "how_to_win": "Ask for production references, not certification numbers. Lead with measured case studies and accountable delivery leads",
@@ -126,7 +126,7 @@ BATTLE_CARDS = {
     "Capgemini": {
         "positioning": "Catalyst for enterprise-wide AI adoption, led by agentic 'Intelligent Operations'",
         "ai_assets": "WNS Intelligent Operations; Google Cloud AI Enterprise Hub; Outcome Deployed Engineer pods",
-        "key_moves": "WNS $3.3B (Jul-25, closed Oct-25); Cloud4C (Nov-25); GenAI over 10% of Q4 bookings (Feb); Google Hub (Apr); sale of US federal unit (Sep); Q3 +11.7% (Oct)",
+        "key_moves": "WNS $3.3B (Jul-25, closed Oct-25); Cloud4C (Nov-25); GenAI over 10% of Q4 bookings (Feb); Google Hub (Apr); sale of US federal unit (Sep); Q3 +11.7% (Oct); EU AI Office consortium, Telia mandate and 'AI Yield' research (Nov)",
         "strengths": "Largest AI-motivated acquisition tracked; strong in operations and BPO; European sovereignty credentials",
         "gaps": "About 5 points of 2026 growth is acquired, not organic; ~€700M restructuring; leaving the US federal market",
         "how_to_win": "Capgemini plus WNS is strong in operations deals. Compete on transition risk, US-specific references and price",

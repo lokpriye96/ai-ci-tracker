@@ -9,7 +9,7 @@ Rules
 1. Use ONLY facts stated in the article. Never guess a date, value or partner.
 2. If the article mentions no qualifying event by a tracked company, return {{"events": []}}.
 3. `event_date` = the date the event was announced (YYYY-MM-DD). If the article
-   gives only the publish date, use it and set `date_precision` to "Reported".
+   gives only the publish date, use it and set `date_precision` to "Reported"; otherwise "Day".
 4. `deal_value_usd_m` = value in USD millions only if the article states it in USD; else null.
    Put any other currency or caveat in `value_note`.
 5. `summary` = one or two sentences in your own words (max 40 words). Do not copy sentences.
