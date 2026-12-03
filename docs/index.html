@@ -643,10 +643,11 @@ function findings() {
   document.getElementById('watch').innerHTML = D.watch.map(w => `<li>${idLink(w)}</li>`).join('');
   document.getElementById('watchN').textContent = `· ${D.watch.length} things to track next`;
 }
+const T = n => window.track && window.track(n);
 const dlg = document.getElementById('fdlg'); let fi = 0;
 function openFinding(i) {
   fi = (i + D.findings.length) % D.findings.length; const f = D.findings[fi], z = FVIZ[fi] || {};
-  document.getElementById('fdlgN').textContent = `FINDING ${fi + 1} OF ${D.findings.length}`;
+  document.getElementById('fdlgN').textContent = `FINDING ${fi + 1} OF ${D.findings.length}`; T('Finding ' + (fi + 1) + ' opened');
   document.getElementById('fdlgT').textContent = f.title;
   document.getElementById('fdlgV').innerHTML = z.viz ? `<div class="big">${z.big()}</div><div class="bigsub">${esc(z.sub)}</div>${z.viz()}` : '';
   document.getElementById('fdlgS').textContent = f.so_what;
@@ -831,7 +832,7 @@ function fillCmp() {
   if (cmp === current) cmp = '';
   cmpSel.innerHTML = '<option value="">Peer average</option>' + COS.filter(c => c !== current).map(c => `<option${c === cmp ? ' selected' : ''}>${esc(c)}</option>`).join('');
 }
-cmpSel.onchange = () => { cmp = cmpSel.value; brief(); };
+cmpSel.onchange = () => { cmp = cmpSel.value; if (cmp) T('Compare: ' + current + ' vs ' + cmp); brief(); };
 const TIER = r => r <= 2 ? {k: 'lead', v: '--s3', soft: '--s3-soft', t: 'Leading'} : r <= 5 ? {k: 'mid', v: '--s1', soft: '--accent-soft', t: 'Mid-pack'} : {k: 'trail', v: '--s2', soft: '--s2-soft', t: 'Trailing'};
 function verdictChips(c) {
   const r = METRICS.map(m => ({m, ...rankIn(m, c)}));
@@ -1084,8 +1085,9 @@ function evCharts(rows) {
 }
 function resetFilters() { fC.value = ''; fT.value = ''; fS.value = ''; fG = ''; fO.value = 'new'; table(); }
 document.getElementById('resetF').onclick = resetFilters;
-[fC, fO].forEach(s => s.addEventListener('change', table)); fT.addEventListener('change', () => { fG = ''; table(); }); fS.addEventListener('input', table);
-document.getElementById('csvBtn').onclick = () => {
+[fC, fO].forEach(s => s.addEventListener('change', table)); fT.addEventListener('change', () => { fG = ''; table(); }); fS.addEventListener('input', () => { table(); if (fS.value.length > 2) T('Evidence: search used'); });
+fC.addEventListener('change', () => fC.value && T('Evidence: filtered to ' + fC.value));
+document.getElementById('csvBtn').onclick = () => { T('Downloaded CSV');
   const cols = ['event_id', 'event_date', 'company', 'event_type', 'counterparty', 'headline', 'summary', 'strategic_theme', 'deal_value_usd_m', 'source_name', 'source_url', 'source_tier'];
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const csv = [cols.join(',')].concat(evRows().map(r => cols.map(c => q(r[c])).join(','))).join('\r\n');
@@ -1100,8 +1102,9 @@ function setView(v, push = true) {
   view = v;
   VIEWS.forEach(k => { document.getElementById('p-' + k).hidden = k !== v; document.getElementById('t-' + k).setAttribute('aria-selected', k === v); });
   if (v === 'overview') drawOverview();
-  if (v === 'brief') { picker(); brief(); }
+  if (v === 'brief') { picker(); brief(); T('Brief: ' + current); }
   if (v === 'evidence') table();
+  if (window._booted && v !== 'overview') T('Tab: ' + {brief: 'Competitor brief', evidence: 'Evidence'}[v]);
   if (push) history.replaceState(null, '', v === 'brief' ? '#brief/' + encodeURIComponent(current) : '#' + v);
   hideTip();
 }
@@ -1109,7 +1112,7 @@ function openBrief(c, top = true) { current = c; setView('brief'); if (top) docu
 function openEvidence({company = '', search = '', id = '', type = '', group = ''} = {}) {
   if (dlg.open) dlg.close();
   fC.value = company; fT.value = type; fG = group; fO.value = 'new'; fS.value = search; setView('evidence');
-  if (id) { const r = document.getElementById('ev-' + id); if (r) { r.classList.add('open'); r.scrollIntoView({behavior: 'smooth', block: 'center'});
+  if (id) { T('Evidence: opened a source event'); const r = document.getElementById('ev-' + id); if (r) { r.classList.add('open'); r.scrollIntoView({behavior: 'smooth', block: 'center'});
     r.classList.add('flash'); setTimeout(() => r.classList.remove('flash'), 1800); } }
   else document.querySelector('.views').scrollIntoView({behavior: 'smooth'});
 }
@@ -1123,16 +1126,16 @@ document.addEventListener('click', e => { const a = e.target.closest('a[data-ev]
 const step = d => { const i = COS.indexOf(current); current = COS[(i + d + COS.length) % COS.length]; setView('brief'); };
 document.getElementById('prevCo').onclick = () => step(-1);
 document.getElementById('nextCo').onclick = () => step(1);
-document.getElementById('printBrief').onclick = () => window.print();
+document.getElementById('printBrief').onclick = () => { T('Printed / saved brief: ' + current); window.print(); };
 document.getElementById('copyLink').onclick = async e => {
   const url = location.href.split('#')[0] + '#brief/' + encodeURIComponent(current); const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; } catch (_) { b.textContent = 'Copy failed'; }
+  T('Copied brief link'); try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; } catch (_) { b.textContent = 'Copy failed'; }
   setTimeout(() => { b.textContent = 'Copy link'; }, 1600);
 };
 document.getElementById('themeBtn').onclick = () => {
   const r = document.documentElement;
   const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.theme = dark ? 'light' : 'dark'; setView(view, false);
+  r.dataset.theme = dark ? 'light' : 'dark'; T('Switched to ' + r.dataset.theme + ' mode'); setView(view, false);
 };
 addEventListener('resize', () => { clearTimeout(window._rt); window._rt = setTimeout(() => setView(view, false), 120); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setView(view, false));
@@ -1145,7 +1148,26 @@ function route() {
   else setView('overview', false);
 }
 
-kpis(); findings(); legend(); route();
+kpis(); findings(); legend(); route(); window._booted = true;
+if (location.hash.length > 1) T('Arrived via deep link');
+</script>
+<script>
+/* Visitor insights for GoatCounter: anonymous, no personal data. Each event counts once per visit. */
+(function () {
+  const P = 'P1 CI tracker', sent = new Set();
+  function track(name) {
+    if (sent.has(name)) return; sent.add(name);
+    const go = () => { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({path: P + ' · ' + name, title: name, event: true}); return true; } return false; };
+    if (!go()) { let n = 0; const t = setInterval(() => { if (go() || ++n > 20) clearInterval(t); }, 500); }
+  }
+  window.track = track;
+  let secs = 0;
+  setInterval(() => { if (document.visibilityState !== 'visible') return; secs += 5;
+    if (secs === 30) track('Engaged 30s+'); if (secs === 120) track('Engaged 2 min+'); if (secs === 300) track('Engaged 5 min+'); }, 5000);
+  addEventListener('scroll', () => { const h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > .9) track('Scrolled to the end'); }, {passive: true});
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="http"]'); if (!a || a.host === location.host) return;
+    track('Opened link · ' + a.host.replace(/^www\./, '')); }, true);
+})();
 </script>
 <script data-goatcounter="https://utkarsh-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
