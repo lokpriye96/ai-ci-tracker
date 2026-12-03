@@ -12,7 +12,7 @@
     --page: #f6f6f3; --surface-1: #ffffff; --surface-2: #f2f1ed; --border: #e3e2dc; --grid: #ebeae5;
     --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #7a7974;
     --accent: #1f3a5f; --accent-soft: #e8eef6; --win: #0f6e4f; --win-soft: #e6f5ee; --risk: #a3361b; --risk-soft: #fcece6;
-    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cmp: #6250d6;
+    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cmp: #6250d6; --s2-soft: #fdebe2; --s3-soft: #e2f5ec;
     --seq-0: #f0efec; --seq-1: #b5d3f6; --seq-2: #3987e5; --seq-3: #1c5cab;
     --warn-bg: #fff4dc; --warn-ink: #7a5300; --shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
   }
@@ -22,7 +22,7 @@
       --page: #111110; --surface-1: #1a1a19; --surface-2: #232321; --border: #33322f; --grid: #2a2a28;
       --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e88;
       --accent: #9ec5f4; --accent-soft: #1d2a3a; --win: #5fd0a4; --win-soft: #15291f; --risk: #f29a7c; --risk-soft: #33201a;
-      --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cmp: #9085e9;
+      --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cmp: #9085e9; --s2-soft: #33201a; --s3-soft: #13291f;
       --seq-0: #262624; --seq-1: #184f95; --seq-2: #2a78d6; --seq-3: #86b6ef;
       --warn-bg: #3a2c0c; --warn-ink: #f3c96b; --shadow: none;
     }
@@ -32,7 +32,7 @@
     --page: #111110; --surface-1: #1a1a19; --surface-2: #232321; --border: #33322f; --grid: #2a2a28;
     --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e88;
     --accent: #9ec5f4; --accent-soft: #1d2a3a; --win: #5fd0a4; --win-soft: #15291f; --risk: #f29a7c; --risk-soft: #33201a;
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cmp: #9085e9;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cmp: #9085e9; --s2-soft: #33201a; --s3-soft: #13291f;
     --seq-0: #262624; --seq-1: #184f95; --seq-2: #2a78d6; --seq-3: #86b6ef;
     --warn-bg: #3a2c0c; --warn-ink: #f3c96b; --shadow: none;
   }
@@ -292,8 +292,8 @@
   .vchip { border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; border-left: 4px solid; }
   .vchip b { font-size: 14px; } .vchip small { font-size: 12px; color: var(--text-secondary); }
   .vchip.blue { background: var(--accent-soft); border-color: var(--s1); } .vchip.blue b { color: var(--accent); }
-  .vchip.green { background: var(--win-soft); border-color: var(--win); } .vchip.green b { color: var(--win); }
-  .vchip.red { background: var(--risk-soft); border-color: var(--risk); } .vchip.red b { color: var(--risk); }
+  .vchip.green { background: var(--s3-soft); border-color: var(--s3); } .vchip.green b { color: var(--text-primary); }
+  .vchip.red { background: var(--s2-soft); border-color: var(--s2); } .vchip.red b { color: var(--text-primary); }
   .tlegend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin: -4px 0 10px 32px; }
   .tlegend span { display: inline-flex; align-items: center; gap: 6px; } .tlegend i { width: 18px; height: 8px; border-radius: 4px; display: inline-block; }
   .ptile.on { background: var(--accent-soft); border-left: 4px solid var(--s1); }
@@ -361,7 +361,7 @@
       --page: #fff; --surface-1: #fff; --surface-2: #f2f1ed; --border: #d9d8d2; --grid: #e6e5e0;
       --text-primary: #0b0b0b; --text-secondary: #3d3c39; --text-muted: #6b6a66; --accent: #1f3a5f; --accent-soft: #e8eef6;
       --win: #0f6e4f; --win-soft: #e6f5ee; --risk: #a3361b; --risk-soft: #fcece6;
-      --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cmp: #6250d6; --shadow: none; }
+      --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cmp: #6250d6; --s2-soft: #fdebe2; --s3-soft: #e2f5ec; --shadow: none; }
     header .hbtns, .views, #p-overview, #p-evidence, .picker, .brief-tools, footer, #tip, #fdlg { display: none !important; }
     #p-brief { display: block !important; padding: 0; zoom: .93; }
     .lede, .meta { display: none; }
@@ -832,7 +832,7 @@ function fillCmp() {
   cmpSel.innerHTML = '<option value="">Peer average</option>' + COS.filter(c => c !== current).map(c => `<option${c === cmp ? ' selected' : ''}>${esc(c)}</option>`).join('');
 }
 cmpSel.onchange = () => { cmp = cmpSel.value; brief(); };
-const TIER = r => r <= 2 ? {k: 'lead', v: '--win', soft: '--win-soft', t: 'Leading'} : r <= 5 ? {k: 'mid', v: '--s1', soft: '--accent-soft', t: 'Mid-pack'} : {k: 'trail', v: '--risk', soft: '--risk-soft', t: 'Trailing'};
+const TIER = r => r <= 2 ? {k: 'lead', v: '--s3', soft: '--s3-soft', t: 'Leading'} : r <= 5 ? {k: 'mid', v: '--s1', soft: '--accent-soft', t: 'Mid-pack'} : {k: 'trail', v: '--s2', soft: '--s2-soft', t: 'Trailing'};
 function verdictChips(c) {
   const r = METRICS.map(m => ({m, ...rankIn(m, c)}));
   const best = [...r].sort((a, b) => a.r - b.r)[0], worst = [...r].sort((a, b) => b.r - a.r)[0];
@@ -866,7 +866,7 @@ function brief() {
 
     <section class="card">
       ${sec(1, 'How they stack up against the other 7', `Bar = ${esc(c)}, coloured by rank · white dots = peers${cmp ? ` · <i class="key cm"></i> ${esc(cmp)}` : ''} · dashed line = peer average · click a dot to switch firm`, ' keep')}
-      <div class="tlegend"><span><i style="background:var(--win)"></i>Leading (#1–2)</span><span><i style="background:var(--s1)"></i>Mid-pack (#3–5)</span><span><i style="background:var(--risk)"></i>Trailing (#6–8)</span></div>
+      <div class="tlegend"><span><i style="background:var(--s3)"></i>Leading (#1–2)</span><span><i style="background:var(--s1)"></i>Mid-pack (#3–5)</span><span><i style="background:var(--s2)"></i>Trailing (#6–8)</span></div>
       <svg id="strip" role="img" aria-label="${esc(c)} compared with peers on six measures"></svg>
     </section>
 
@@ -937,7 +937,7 @@ function drawStrip() {
     el('text', {x: tx, y: cy + 5, class: 'val', style: `font-size:${PRINT ? 12 : 15}px`}, svg).textContent = m.fmt(v);
     const pillX = tx + (PRINT ? 50 : 62), pw = PRINT ? 66 : 74;
     el('rect', {x: pillX, y: cy - (PRINT ? 9 : 11), width: pw, height: PRINT ? 18 : 22, rx: PRINT ? 9 : 11, fill: css(tier.soft)}, svg);
-    el('text', {x: pillX + pw / 2, y: cy + 4, 'text-anchor': 'middle', style: `font-size:${PRINT ? 10 : 11.5}px;font-weight:700`, fill: css(tier.v)}, svg).textContent = rankTxt(rk) + ' of ' + COS.length;
+    el('text', {x: pillX + pw / 2, y: cy + 4, 'text-anchor': 'middle', style: `font-size:${PRINT ? 10 : 11.5}px;font-weight:700`, fill: css('--text-primary')}, svg).textContent = rankTxt(rk) + ' of ' + COS.length;
   });
 }
 function drawMix(mix) {
