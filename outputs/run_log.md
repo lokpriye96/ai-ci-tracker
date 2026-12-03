@@ -193,3 +193,36 @@ Every automated or manual run is recorded here.
   - [Verified] CTS-017 Cognizant: Cognizant integrates ServiceNow AI Agents with Neuro AI Accelerator (https://finance.yahoo.com/technology/ai/articles/cognizant-expands-cross-platform-agentic-123000373.html)
   - [Needs review] CAP-014 Capgemini: Capgemini launches strategic AI framework for enterprises (https://www.nasdaq.com/press-release/capgemini-unveils-strategic-ai-framework-turn-enterprise-ambition-measurable-business)
   - [Rejected] Capgemini: Capgemini partners with Mistral AI and Microsoft for GenAI - event before tracking window
+
+## Analyst review 2026-12-03
+- approved 12, rejected 18, could not apply 0, still waiting 10
+  - [Approved] ACN-010 Accenture: Accenture and Mondelēz apply agentic AI to Order-to-Cash
+  - [Approved] TCS-014 TCS: TCS wins multi-year ABB deal to run global network operations with AI
+  - [Approved] TCS-015 TCS: TCS plans up to 8,900 forward-deployed AI engineers and eyes AI acquisitions
+  - [Approved] HCL-016 HCLTech: HCLTech and Cohere partner to deliver sovereign AI
+  - [Approved] CTS-012 Cognizant: Cognizant launches NVIDIA-built Patient Hub Operations for patient access
+  - [Approved] CTS-013 Cognizant: Cognizant joins Qualys Global mROC Alliance for AI-enabled cyber risk operations
+  - [Approved] TEM-010 Tech Mahindra: Tech Mahindra and Rezolve Ai form global agentic commerce alliance
+  - [Approved] TEM-011 Tech Mahindra: Tech Mahindra partners with SpaceXSI on AI-assisted software engineering
+  - [Approved] TCS-016 TCS: TCS Enterprise AI Study: 84% cite productivity, only 10% let AI act without human approval
+  - [Approved] CTS-015 Cognizant: Cognizant and Pearson study: AI already does over a third of entry-level tasks
+  - [Approved] TCS-018 TCS: TCS AI revenue reaches ~$2.4-2.5B annualised in Q4 FY26
+  - [Approved] CTS-016 Cognizant: Cognizant Q3 2026: revenue +4.8% cc; over 50% of code AI-assisted
+  - [Rejected] TCS-013 TCS: HCLTech and Anthropic Form Global Premier Partnership - Mislabelled and duplicate: this is the HCLTech-Anthropic partnership, already HCL-013
+  - [Rejected] WIP-014 Wipro: Wipro launches AI-Native Business and Platforms Unit - Duplicate: the AI-Native Business & Platforms Unit was announced in Apr 2026 (WIP-003)
+  - [Rejected] WIP-015 Wipro: Wipro selected for life sciences supply chain AI platform - Not verifiable: unnamed client in a feature article; no Wipro or client announcement found
+  - [Rejected] WIP-016 Wipro: Wipro closes US$2.6bn in total contract value - Out of scope: total contract value for the quarter, not an AI-specific move
+  - [Rejected] HCL-015 HCLTech: HCLTech and NetApp partner for STaaS - Out of scope: storage-as-a-service partnership; AI mentioned only as positioning
+  - [Rejected] CAP-012 Capgemini: Capgemini to lead European Commission AI safety consortium - Duplicate: EU AI Office consortium already recorded as CAP-007
+  - [Rejected] HCL-014 HCLTech: HCLTech Reports $219 Million in Advanced AI Revenue - Duplicate: Q2 FY27 Advanced AI revenue ($219M, $876M annualised) already recorded as HCL-011
+  - [Rejected] ACN-011 Accenture: Accenture reports nearly $74.2 billion in revenue - Duplicate: FY26 revenue of $74.2B already recorded in ACN-005
+  - [Rejected] INF-012 Infosys: Infosys reports $5.2 billion in large deal wins - Out of scope: total large-deal value for the quarter, not an AI-specific move
+  - [Rejected] INF-013 Infosys: Infosys and Crocs sign 10-year IT agreement - Out of scope: Crocs IT transformation deal with no AI angle stated in the source
+  - [Rejected] WIP-017 Wipro: Capco recognized by OpenAI for AI innovation - Out of scope: an award to Capco, not a tracked event type (same item rejected earlier as WIP-012)
+  - [Rejected] HCL-017 HCLTech: HCLTech Reports Q2 FY27 Results with 78% AI Revenue Growth - Duplicate: Q2 FY27 AI revenue growth already recorded as HCL-011
+  - [Rejected] HCL-018 HCLTech: HCLTech Secures USD 1.14 Billion Contract with Mercedes-Benz - Duplicate: the $1.14B deal is already HCL-005 (client reported as Mercedes-Benz)
+  - [Rejected] HCL-019 HCLTech: HCLTech Secures Multiple AI Projects Across Industries - Out of scope: a bundle of unnamed-client wins from results commentary, not a single event
+  - [Rejected] TEM-012 Tech Mahindra: Tech Mahindra launches business development team for Indus LLM - Not verifiable: single summary article; no Tech Mahindra announcement found
+  - [Rejected] TCS-019 TCS: TCS partners with AMD, AWS, Google and OpenAI - Duplicate: restates partnerships already recorded (TCS-001, TCS-002, TCS-004)
+  - [Rejected] INF-014 Infosys: Infosys achieves world's first CMMI AI Maturity Level 5 - Out of scope: a certification/recognition (CMMI AI Maturity Level 5), not a tracked event type
+  - [Rejected] INF-015 Infosys: Infosys builds internal IT digital twin for AI agents - Out of scope: internal IT initiative from a feature article, not a market-facing move

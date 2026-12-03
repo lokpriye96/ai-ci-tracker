@@ -1,6 +1,6 @@
 # Competitor battle cards: GenAI in IT services
 
-_As of 22 Nov 2026. 'How to compete' is written for a hypothetical mid-tier challenger. Strengths and gaps are analyst judgements based on the tracked public events ([data](../data/ci_events.csv))._
+_As of 3 Dec 2026. 'How to compete' is written for a hypothetical mid-tier challenger. Strengths and gaps are analyst judgements based on the tracked public events ([data](../data/ci_events.csv))._
 
 
 ## Accenture
@@ -9,8 +9,8 @@ _As of 22 Nov 2026. 'How to compete' is written for a hypothetical mid-tier chal
 |---|---|
 | **Positioning** | 'Reinvention partner of choice': the most client-focused, AI-enabled firm |
 | **Flagship AI assets** | Accenture Anthropic Business Group; OpenAI flagship programme; Faculty Frontier; ~110k AI & data staff |
-| **Key moves** | Anthropic and OpenAI alliances (Dec-25); Faculty acquisition, whose CEO became CTO (Jan-26); 17 deals worth $4.9B in FY26; Sagacity and Avicado (Oct-26); Qantas outsourcing deal (Nov-26) |
-| **Tracked event IDs** | ACN-001, ACN-002, ACN-003, ACN-004, ACN-005, ACN-006, ACN-007, ACN-009 |
+| **Key moves** | Anthropic and OpenAI alliances (Dec-25); Faculty acquisition, whose CEO became CTO (Jan-26); 17 deals worth $4.9B in FY26; Sagacity and Avicado (Oct-26); Qantas outsourcing deal and Mondelēz agentic Order-to-Cash (Nov-26) |
+| **Tracked event IDs** | ACN-001, ACN-002, ACN-003, ACN-004, ACN-005, ACN-006, ACN-007, ACN-009, ACN-010 |
 | **Strengths** | Largest M&A firepower; C-suite access; allied with both leading model labs; pre-built industry assets (telecom, construction, customer) |
 | **Gaps / watch-outs** | Premium pricing; 17 acquisitions in FY26 to integrate at once |
 | **How to compete** | Compete where price and outcome certainty matter (run-heavy deals, mid-market). Offer fixed-outcome pilots and faster time-to-value than a large Accenture programme |
@@ -21,8 +21,8 @@ _As of 22 Nov 2026. 'How to compete' is written for a hypothetical mid-tier chal
 |---|---|
 | **Positioning** | Aims to be 'the world's largest AI-led technology services company' |
 | **Flagship AI assets** | HyperVault AI infrastructure (100MW with OpenAI); Claude business unit; Gemini Enterprise across its portfolio |
-| **Key moves** | ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge (May); Anthropic Global Premier Partner (Jun); Best Buy GCC (Q2 FY27) |
-| **Tracked event IDs** | TCS-001, TCS-002, TCS-003, TCS-004, TCS-005, TCS-006, TCS-007, TCS-008, TCS-009, TCS-010, TCS-011 |
+| **Key moves** | ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge (May); Anthropic Global Premier Partner and ~$2.5B AI run-rate (Jun); ABB AI network deal and plan for up to 8,900 forward-deployed engineers (Jul); Best Buy GCC (Oct); Enterprise AI Study (Nov) |
+| **Tracked event IDs** | TCS-001, TCS-002, TCS-003, TCS-004, TCS-005, TCS-006, TCS-007, TCS-008, TCS-009, TCS-010, TCS-011, TCS-014, TCS-015, TCS-016, TCS-018 |
 | **Strengths** | Broadest bench of model partners; AI revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise |
 | **Gaps / watch-outs** | Headline growth is slow (~2.8% YoY in constant currency in Q2 FY27); so many partners risks diluting focus |
 | **How to compete** | Present breadth as complexity. Lead with one deep, certified platform partnership and a named team the client can meet |
@@ -57,8 +57,8 @@ _As of 22 Nov 2026. 'How to compete' is written for a hypothetical mid-tier chal
 |---|---|
 | **Positioning** | Services plus software: AI Force across engineering, operations and applications |
 | **Flagship AI assets** | AI Force 2.0; AI Foundry; HCLSoftware (UnO Agentic, Actian, Jaspersoft); OpenAI partner; Anthropic Global Premier Partner with a dedicated business unit |
-| **Key moves** | AI Force 2.0 (Apr); Sarvam $150M (Jun); $1.14B AI deal and Jaspersoft (Jul); ₹3,500 cr AI data centres (Jul); Guardian GCC (Jul); Robotiq.ai (Sep); Anthropic partnership and $876M AI run-rate (Oct) |
-| **Tracked event IDs** | HCL-001, HCL-002, HCL-003, HCL-004, HCL-005, HCL-006, HCL-007, HCL-008, HCL-009, HCL-010, HCL-011, HCL-013 |
+| **Key moves** | AI Force 2.0 (Apr); Sarvam $150M (Jun); $1.14B AI deal and Jaspersoft (Jul); ₹3,500 cr AI data centres (Jul); Guardian GCC (Jul); Robotiq.ai (Sep); Anthropic partnership and $876M AI run-rate (Oct); Cohere sovereign AI (Nov) |
+| **Tracked event IDs** | HCL-001, HCL-002, HCL-003, HCL-004, HCL-005, HCL-006, HCL-007, HCL-008, HCL-009, HCL-010, HCL-011, HCL-013, HCL-016 |
 | **Strengths** | Owns software IP and is now building its own AI infrastructure; won a $1B+ AI-led deal; sovereign-AI stake |
 | **Gaps / watch-outs** | 'Advanced AI' revenue ($876M annualised) is defined narrowly and differently from peers; several software acquisitions to integrate |
 | **How to compete** | In infrastructure and run deals they bundle software. Position on openness and freedom from lock-in, and ask about exit costs |
@@ -69,8 +69,8 @@ _As of 22 Nov 2026. 'How to compete' is written for a hypothetical mid-tier chal
 |---|---|
 | **Positioning** | 'AI Builder': bridging AI investment and enterprise value |
 | **Flagship AI assets** | Neuro AI and Neuro AI Trust; Flowsource; Claude (25k), OpenAI (25k) and Gemini (18k) Frontier Capability Groups; Astreya AI OpsHub |
-| **Key moves** | 3Cloud (Jan); Microsoft (Jan); Cognition (Jan); Astreya ~$600M (Apr); Frontier talent pledge (Sep); Activate unit, Google and OpenAI groups (Oct); Wizeline and Claude group (Nov) |
-| **Tracked event IDs** | CTS-001, CTS-002, CTS-003, CTS-004, CTS-005, CTS-006, CTS-007, CTS-008, CTS-009, CTS-010, CTS-011, CTS-014 |
+| **Key moves** | 3Cloud (Jan); Microsoft (Jan); Cognition (Jan); Astreya ~$600M (Apr); Frontier talent pledge (Sep); Activate unit, Google and OpenAI groups (Oct); Wizeline, Claude group, Patient Hub with NVIDIA and Qualys cyber alliance (Nov) |
+| **Tracked event IDs** | CTS-001, CTS-002, CTS-003, CTS-004, CTS-005, CTS-006, CTS-007, CTS-008, CTS-009, CTS-010, CTS-011, CTS-012, CTS-013, CTS-014, CTS-015, CTS-016 |
 | **Strengths** | Most aggressive public talent commitments; a measured proof point (37% net saving with Cognition); stack running from AI infrastructure to software engineering |
 | **Gaps / watch-outs** | Announcements lean on headcount and badges, with few named client results; three acquisitions in 2026 (3Cloud, Astreya, Wizeline) to integrate |
 | **How to compete** | Ask for production references, not certification numbers. Lead with measured case studies and accountable delivery leads |
@@ -93,8 +93,8 @@ _As of 22 Nov 2026. 'How to compete' is written for a hypothetical mid-tier chal
 |---|---|
 | **Positioning** | Telecom-first AI and India-built ('sovereign') AI platforms |
 | **Flagship AI assets** | Project Indus; TechM Orion; ontology-driven agentic platform with Microsoft; ServiceNow AI & Innovation CoE |
-| **Key moves** | Microsoft agentic platform for telecom (Mar); Avant acquisition (Apr); ServiceNow Client Zero and CoE (Aug); Uniphore Agentic AI Factory (Aug); AWS Agentic Process Transformation Center and CoRover BharatGPT (Sep); Google Cloud expansion, 12,500+ staff on Gemini (Oct) |
-| **Tracked event IDs** | TEM-001, TEM-002, TEM-003, TEM-004, TEM-005, TEM-006, TEM-008 |
+| **Key moves** | Microsoft agentic platform for telecom (Mar); Avant acquisition (Apr); ServiceNow Client Zero and CoE (Aug); Uniphore Agentic AI Factory and Rezolve Ai agentic commerce (Aug); AWS Agentic Process Transformation Center and CoRover BharatGPT (Sep); Google Cloud expansion, 12,500+ staff on Gemini, and SpaceXSI AI coding (Oct) |
+| **Tracked event IDs** | TEM-001, TEM-002, TEM-003, TEM-004, TEM-005, TEM-006, TEM-008, TEM-010, TEM-011 |
 | **Strengths** | Deep telecom domain; sovereign-AI story; credibility from using the ServiceNow platform itself first ('Client Zero') |
-| **Gaps / watch-outs** | Fewest AI events tracked (7); no frontier-lab alliance tracked; small-ticket M&A |
+| **Gaps / watch-outs** | Joint-fewest AI events tracked (9, level with Accenture and Capgemini); no frontier-lab alliance tracked; small-ticket M&A |
 | **How to compete** | Outside telecom their AI story is thinner. Compete in BFSI and manufacturing with stronger model partnerships |

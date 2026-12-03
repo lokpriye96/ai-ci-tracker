@@ -1,6 +1,6 @@
 # Key findings: the GenAI race in IT services
 
-_As of 22 Nov 2026._
+_As of 3 Dec 2026._
 
 
 ### 1. Access to frontier models is now table stakes, so the race has moved to delivery capacity
@@ -10,7 +10,7 @@ _As of 22 Nov 2026._
 
 ### 2. Talent has become the product: 'forward-deployed' and 'frontier' squads
 
-- **Evidence:** Cognizant: 25,000+ for Claude, 25,000+ for OpenAI and 18,000+ for Gemini [CTS-010, CTS-009, CTS-008]. Wipro: 1,500 forward-deployed engineers [WIP-008]. Capgemini: Outcome Deployed Engineer pods [CAP-004]. Accenture and HCLTech: dedicated Anthropic business units [ACN-002, HCL-013].
+- **Evidence:** Cognizant: 25,000+ for Claude, 25,000+ for OpenAI and 18,000+ for Gemini [CTS-010, CTS-009, CTS-008]. TCS: up to 8,900 forward-deployed engineers planned [TCS-015]. Wipro: 1,500 forward-deployed engineers [WIP-008]. Capgemini: Outcome Deployed Engineer pods [CAP-004]. Accenture and HCLTech: dedicated Anthropic business units [ACN-002, HCL-013].
 - **So what:** Expect AI work to be sold as named, certified pods priced on outcomes, not on headcount. The people-model of IT services is being repackaged rather than replaced.
 
 ### 3. Two M&A playbooks: global majors buy scale, Indian majors buy vertical depth
@@ -30,12 +30,12 @@ _As of 22 Nov 2026._
 
 ### 6. Sovereign and India-built AI is a new axis of competition
 
-- **Evidence:** HCLTech: $150M in Sarvam AI plus 50MW of AI data centres [HCL-004, HCL-007]. TCS HyperVault: 100MW with OpenAI [TCS-002]. Tech Mahindra: BharatGPT combined with Project Indus [TEM-004].
+- **Evidence:** HCLTech: $150M in Sarvam AI plus 50MW of AI data centres [HCL-004, HCL-007], and a Cohere partnership for sovereign AI in Canada and Germany [HCL-016]. TCS HyperVault: 100MW with OpenAI [TCS-002]. Tech Mahindra: BharatGPT combined with Project Indus [TEM-004].
 - **So what:** Public-sector and regulated buyers in India, the Middle East and Europe will weigh where models and data sit. Firms without a sovereignty story risk being left out of those deals.
 
 ## 90-day watch list
 
-- Robotiq.ai deal closing (HCLTech, expected Nov 2026) [HCL-009]
+- Robotiq.ai deal closing (HCLTech; it was expected in Nov 2026) [HCL-009]
 - Whether Wipro, Capgemini or Tech Mahindra announce a frontier-lab alliance (no OpenAI or Anthropic tie-up tracked for any of them)
 - Accenture's ~$5B FY27 acquisition budget: which AI and industry targets [ACN-005]
 - Cognizant's first deployment-ready Frontier cohort (Q4 2026) and named client results [CTS-005]

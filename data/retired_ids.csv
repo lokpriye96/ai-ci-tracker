@@ -13,3 +13,21 @@ WIP-012 (review queue),Review decision,Rejected: quarterly results with no AI an
 TEM-007,Merged into TEM-006,Same announcement as TEM-006 (Google Cloud partnership and Gemini training); one announcement is counted once
 WIP-010,Merged into WIP-009,Same announcement as WIP-009 (Labelbox partnership and Wipro Ventures stake); one announcement is counted once
 TCS-012,Rejected at review,HCLTech news filed under TCS; duplicate of HCL-011
+TCS-013,Rejected at review,"Mislabelled and duplicate: this is the HCLTech-Anthropic partnership, already HCL-013"
+WIP-014,Rejected at review,Duplicate: the AI-Native Business & Platforms Unit was announced in Apr 2026 (WIP-003)
+WIP-015,Rejected at review,Not verifiable: unnamed client in a feature article; no Wipro or client announcement found
+WIP-016,Rejected at review,"Out of scope: total contract value for the quarter, not an AI-specific move"
+HCL-015,Rejected at review,Out of scope: storage-as-a-service partnership; AI mentioned only as positioning
+CAP-012,Rejected at review,Duplicate: EU AI Office consortium already recorded as CAP-007
+HCL-014,Rejected at review,"Duplicate: Q2 FY27 Advanced AI revenue ($219M, $876M annualised) already recorded as HCL-011"
+ACN-011,Rejected at review,Duplicate: FY26 revenue of $74.2B already recorded in ACN-005
+INF-012,Rejected at review,"Out of scope: total large-deal value for the quarter, not an AI-specific move"
+INF-013,Rejected at review,Out of scope: Crocs IT transformation deal with no AI angle stated in the source
+WIP-017,Rejected at review,"Out of scope: an award to Capco, not a tracked event type (same item rejected earlier as WIP-012)"
+HCL-017,Rejected at review,Duplicate: Q2 FY27 AI revenue growth already recorded as HCL-011
+HCL-018,Rejected at review,Duplicate: the $1.14B deal is already HCL-005 (client reported as Mercedes-Benz)
+HCL-019,Rejected at review,"Out of scope: a bundle of unnamed-client wins from results commentary, not a single event"
+TEM-012,Rejected at review,Not verifiable: single summary article; no Tech Mahindra announcement found
+TCS-019,Rejected at review,"Duplicate: restates partnerships already recorded (TCS-001, TCS-002, TCS-004)"
+INF-014,Rejected at review,"Out of scope: a certification/recognition (CMMI AI Maturity Level 5), not a tracked event type"
+INF-015,Rejected at review,"Out of scope: internal IT initiative from a feature article, not a market-facing move"

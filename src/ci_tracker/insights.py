@@ -5,7 +5,7 @@ cited in brackets). The LLM helps collect and structure the data; the "so what"
 is human judgement. Update after each refresh.
 """
 
-AS_OF = "22 Nov 2026"
+AS_OF = "3 Dec 2026"
 
 KEY_FINDINGS = [
     {
@@ -22,7 +22,7 @@ KEY_FINDINGS = [
         "title": "Talent has become the product: 'forward-deployed' and 'frontier' squads",
         "evidence": "Cognizant: 25,000+ for Claude, 25,000+ for OpenAI and 18,000+ for Gemini "
                     "[CTS-010, CTS-009, CTS-008]. "
-                    "Wipro: 1,500 forward-deployed engineers [WIP-008]. Capgemini: Outcome Deployed Engineer "
+                    "TCS: up to 8,900 forward-deployed engineers planned [TCS-015]. Wipro: 1,500 forward-deployed engineers [WIP-008]. Capgemini: Outcome Deployed Engineer "
                     "pods [CAP-004]. Accenture and HCLTech: dedicated Anthropic business units [ACN-002, HCL-013].",
         "so_what": "Expect AI work to be sold as named, certified pods priced on outcomes, not on headcount. "
                    "The people-model of IT services is being repackaged rather than replaced.",
@@ -56,7 +56,7 @@ KEY_FINDINGS = [
     },
     {
         "title": "Sovereign and India-built AI is a new axis of competition",
-        "evidence": "HCLTech: $150M in Sarvam AI plus 50MW of AI data centres [HCL-004, HCL-007]. "
+        "evidence": "HCLTech: $150M in Sarvam AI plus 50MW of AI data centres [HCL-004, HCL-007], and a Cohere partnership for sovereign AI in Canada and Germany [HCL-016]. "
                     "TCS HyperVault: 100MW with OpenAI [TCS-002]. Tech Mahindra: BharatGPT combined with "
                     "Project Indus [TEM-004].",
         "so_what": "Public-sector and regulated buyers in India, the Middle East and Europe will weigh where "
@@ -65,7 +65,7 @@ KEY_FINDINGS = [
 ]
 
 WATCH_LIST = [
-    "Robotiq.ai deal closing (HCLTech, expected Nov 2026) [HCL-009]",
+    "Robotiq.ai deal closing (HCLTech; it was expected in Nov 2026) [HCL-009]",
     "Whether Wipro, Capgemini or Tech Mahindra announce a frontier-lab alliance (no OpenAI or Anthropic tie-up tracked for any of them)",
     "Accenture's ~$5B FY27 acquisition budget: which AI and industry targets [ACN-005]",
     "Cognizant's first deployment-ready Frontier cohort (Q4 2026) and named client results [CTS-005]",
@@ -78,7 +78,7 @@ BATTLE_CARDS = {
     "Accenture": {
         "positioning": "'Reinvention partner of choice': the most client-focused, AI-enabled firm",
         "ai_assets": "Accenture Anthropic Business Group; OpenAI flagship programme; Faculty Frontier; ~110k AI & data staff",
-        "key_moves": "Anthropic and OpenAI alliances (Dec-25); Faculty acquisition, whose CEO became CTO (Jan-26); 17 deals worth $4.9B in FY26; Sagacity and Avicado (Oct-26); Qantas outsourcing deal (Nov-26)",
+        "key_moves": "Anthropic and OpenAI alliances (Dec-25); Faculty acquisition, whose CEO became CTO (Jan-26); 17 deals worth $4.9B in FY26; Sagacity and Avicado (Oct-26); Qantas outsourcing deal and Mondelēz agentic Order-to-Cash (Nov-26)",
         "strengths": "Largest M&A firepower; C-suite access; allied with both leading model labs; pre-built industry assets (telecom, construction, customer)",
         "gaps": "Premium pricing; 17 acquisitions in FY26 to integrate at once",
         "how_to_win": "Compete where price and outcome certainty matter (run-heavy deals, mid-market). Offer fixed-outcome pilots and faster time-to-value than a large Accenture programme",
@@ -86,7 +86,7 @@ BATTLE_CARDS = {
     "TCS": {
         "positioning": "Aims to be 'the world's largest AI-led technology services company'",
         "ai_assets": "HyperVault AI infrastructure (100MW with OpenAI); Claude business unit; Gemini Enterprise across its portfolio",
-        "key_moves": "ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge (May); Anthropic Global Premier Partner (Jun); Best Buy GCC (Q2 FY27)",
+        "key_moves": "ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge (May); Anthropic Global Premier Partner and ~$2.5B AI run-rate (Jun); ABB AI network deal and plan for up to 8,900 forward-deployed engineers (Jul); Best Buy GCC (Oct); Enterprise AI Study (Nov)",
         "strengths": "Broadest bench of model partners; AI revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise",
         "gaps": "Headline growth is slow (~2.8% YoY in constant currency in Q2 FY27); so many partners risks diluting focus",
         "how_to_win": "Present breadth as complexity. Lead with one deep, certified platform partnership and a named team the client can meet",
@@ -110,7 +110,7 @@ BATTLE_CARDS = {
     "HCLTech": {
         "positioning": "Services plus software: AI Force across engineering, operations and applications",
         "ai_assets": "AI Force 2.0; AI Foundry; HCLSoftware (UnO Agentic, Actian, Jaspersoft); OpenAI partner; Anthropic Global Premier Partner with a dedicated business unit",
-        "key_moves": "AI Force 2.0 (Apr); Sarvam $150M (Jun); $1.14B AI deal and Jaspersoft (Jul); ₹3,500 cr AI data centres (Jul); Guardian GCC (Jul); Robotiq.ai (Sep); Anthropic partnership and $876M AI run-rate (Oct)",
+        "key_moves": "AI Force 2.0 (Apr); Sarvam $150M (Jun); $1.14B AI deal and Jaspersoft (Jul); ₹3,500 cr AI data centres (Jul); Guardian GCC (Jul); Robotiq.ai (Sep); Anthropic partnership and $876M AI run-rate (Oct); Cohere sovereign AI (Nov)",
         "strengths": "Owns software IP and is now building its own AI infrastructure; won a $1B+ AI-led deal; sovereign-AI stake",
         "gaps": "'Advanced AI' revenue ($876M annualised) is defined narrowly and differently from peers; several software acquisitions to integrate",
         "how_to_win": "In infrastructure and run deals they bundle software. Position on openness and freedom from lock-in, and ask about exit costs",
@@ -118,7 +118,7 @@ BATTLE_CARDS = {
     "Cognizant": {
         "positioning": "'AI Builder': bridging AI investment and enterprise value",
         "ai_assets": "Neuro AI and Neuro AI Trust; Flowsource; Claude (25k), OpenAI (25k) and Gemini (18k) Frontier Capability Groups; Astreya AI OpsHub",
-        "key_moves": "3Cloud (Jan); Microsoft (Jan); Cognition (Jan); Astreya ~$600M (Apr); Frontier talent pledge (Sep); Activate unit, Google and OpenAI groups (Oct); Wizeline and Claude group (Nov)",
+        "key_moves": "3Cloud (Jan); Microsoft (Jan); Cognition (Jan); Astreya ~$600M (Apr); Frontier talent pledge (Sep); Activate unit, Google and OpenAI groups (Oct); Wizeline, Claude group, Patient Hub with NVIDIA and Qualys cyber alliance (Nov)",
         "strengths": "Most aggressive public talent commitments; a measured proof point (37% net saving with Cognition); stack running from AI infrastructure to software engineering",
         "gaps": "Announcements lean on headcount and badges, with few named client results; three acquisitions in 2026 (3Cloud, Astreya, Wizeline) to integrate",
         "how_to_win": "Ask for production references, not certification numbers. Lead with measured case studies and accountable delivery leads",
@@ -134,9 +134,9 @@ BATTLE_CARDS = {
     "Tech Mahindra": {
         "positioning": "Telecom-first AI and India-built ('sovereign') AI platforms",
         "ai_assets": "Project Indus; TechM Orion; ontology-driven agentic platform with Microsoft; ServiceNow AI & Innovation CoE",
-        "key_moves": "Microsoft agentic platform for telecom (Mar); Avant acquisition (Apr); ServiceNow Client Zero and CoE (Aug); Uniphore Agentic AI Factory (Aug); AWS Agentic Process Transformation Center and CoRover BharatGPT (Sep); Google Cloud expansion, 12,500+ staff on Gemini (Oct)",
+        "key_moves": "Microsoft agentic platform for telecom (Mar); Avant acquisition (Apr); ServiceNow Client Zero and CoE (Aug); Uniphore Agentic AI Factory and Rezolve Ai agentic commerce (Aug); AWS Agentic Process Transformation Center and CoRover BharatGPT (Sep); Google Cloud expansion, 12,500+ staff on Gemini, and SpaceXSI AI coding (Oct)",
         "strengths": "Deep telecom domain; sovereign-AI story; credibility from using the ServiceNow platform itself first ('Client Zero')",
-        "gaps": "Fewest AI events tracked (7); no frontier-lab alliance tracked; small-ticket M&A",
+        "gaps": "Joint-fewest AI events tracked (9, level with Accenture and Capgemini); no frontier-lab alliance tracked; small-ticket M&A",
         "how_to_win": "Outside telecom their AI story is thinner. Compete in BFSI and manufacturing with stronger model partnerships",
     },
 }
