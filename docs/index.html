@@ -159,10 +159,10 @@
   .dot { display: flex; align-items: center; gap: 5px; font-size: 11px; border: 1px dashed var(--border); border-radius: 7px; padding: 4px 6px;
          color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dot b { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--surface-2); display: inline-grid; place-items: center; font-size: 9px; color: #fff; }
-  .dot.on { border: 1px solid transparent; background: var(--win-soft); color: var(--text-primary); font-weight: 600; }
+  .dot.on { border: 1px solid var(--s3); background: var(--surface-1); color: var(--text-primary); font-weight: 600; }
   .dot.on b { background: var(--win); }
   .ys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .y { background: var(--surface-2); border-radius: 8px; padding: 6px 9px; display: flex; flex-direction: column; }
+  .y { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; display: flex; flex-direction: column; }
   .y .yc { font-size: 11px; color: var(--text-muted); } .y b { font-size: 16px; font-variant-numeric: tabular-nums; } .y .yu { font-size: 11px; color: var(--text-secondary); }
   #fdlg .big { font-size: 30px; font-weight: 750; color: var(--accent); letter-spacing: -0.02em; }
   #fdlg .bigsub { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px; }
@@ -172,7 +172,7 @@
   .cmp select { padding: 6px 8px; }
   .poslab { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
             background: var(--accent-soft); border-radius: 5px; padding: 2px 7px; margin-right: 8px; vertical-align: 2px; }
-  .verdict { margin: 14px 0 4px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 13.5px; }
+  .verdict { margin: 14px 0 4px; padding: 10px 14px; border: 1px solid var(--border); border-left: 3px solid var(--accent); background: var(--surface-1); border-radius: 0 8px 8px 0; font-size: 13.5px; }
   .bsec { display: flex; gap: 10px; align-items: flex-start; margin: 22px 0 10px; }
   .bsec h3 { margin: 0; font-size: 15px; }
   .bsec .sub { margin: 1px 0 0; }
@@ -186,7 +186,7 @@
   @media (max-width: 560px) { .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .ptile { border: 1px dashed var(--border); background: transparent; border-radius: 10px; padding: 9px 10px; text-align: left; font: inherit; color: var(--text-muted);
            display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .ptile.on { border: 1px solid transparent; background: var(--accent-soft); color: var(--text-primary); cursor: pointer; transition: transform .12s; }
+  .ptile.on { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); cursor: pointer; transition: transform .12s; }
   .ptile.on:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--s1) inset; }
   .ptile .pn { font-weight: 650; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ptile .pv { font-size: 11.5px; } .ptile.on .pv { color: var(--accent); font-weight: 600; }
@@ -238,11 +238,11 @@
   .hl { font-weight: 650; font-size: 13px; line-height: 1.35; } .sm { color: var(--text-secondary); margin-top: 2px; }
   .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .tag { font-size: 11px; border-radius: 5px; padding: 1px 7px; background: var(--surface-2); color: var(--text-secondary); }
-  .tag.th { background: var(--accent-soft); color: var(--accent); }
+  .tag.th { background: var(--surface-1); border: 1px solid var(--border); color: var(--accent); }
   .money { display: inline-block; font-weight: 700; background: var(--warn-bg); color: var(--warn-ink); border-radius: 6px; padding: 2px 7px; }
   .nil { color: var(--text-muted); }
   #tbl th.num { text-align: right; }
-  .pill.prim { background: var(--win-soft); color: var(--win); border-color: transparent; font-weight: 600; }
+  .pill.prim { background: var(--surface-1); color: var(--win); border-color: var(--s3); font-weight: 600; }
   @media (max-width: 700px) {
     #tbl thead { display: none; }
     #tbl, #tbl tbody, #tbl tr, #tbl td { display: block; width: 100%; }
@@ -291,34 +291,34 @@
   @media (max-width: 860px) { .vchips { grid-template-columns: 1fr; } }
   .vchip { border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; border-left: 4px solid; }
   .vchip b { font-size: 14px; } .vchip small { font-size: 12px; color: var(--text-secondary); }
-  .vchip.blue { background: var(--accent-soft); border-color: var(--s1); } .vchip.blue b { color: var(--accent); }
-  .vchip.green { background: var(--s3-soft); border-color: var(--s3); } .vchip.green b { color: var(--text-primary); }
-  .vchip.red { background: var(--s2-soft); border-color: var(--s2); } .vchip.red b { color: var(--text-primary); }
+  .vchip.blue { background: var(--surface-1); border-color: var(--s1); } .vchip.blue b { color: var(--accent); }
+  .vchip.green { background: var(--surface-1); border-color: var(--s3); } .vchip.green b { color: var(--text-primary); }
+  .vchip.red { background: var(--surface-1); border-color: var(--s2); } .vchip.red b { color: var(--text-primary); }
   .tlegend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin: -4px 0 10px 32px; }
   .tlegend span { display: inline-flex; align-items: center; gap: 6px; } .tlegend i { width: 18px; height: 8px; border-radius: 4px; display: inline-block; }
-  .ptile.on { background: var(--accent-soft); border-left: 4px solid var(--s1); }
+  .ptile.on { background: var(--surface-1); border-left: 4px solid var(--s1); }
   .assets { margin: 12px 0 0; color: var(--text-secondary); }
   .sheet-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
   .sheet-head h2 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
   .pos { font-size: 15px; color: var(--text-secondary); margin: 4px 0 0; max-width: 760px; }
-  .rank { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .rank { background: var(--surface-1); border: 1px solid var(--s1); color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
   .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
   @media (max-width: 820px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .stat { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+  .stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
   .stat .v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .stat .l { font-size: 11.5px; color: var(--text-secondary); }
   .lab-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
   .lab { font-size: 11.5px; border-radius: 999px; padding: 2px 9px; font-weight: 600; }
-  .lab.yes { background: var(--win-soft); color: var(--win); }
+  .lab.yes { background: var(--surface-1); border: 1px solid var(--s3); color: var(--win); }
   .lab.no { background: var(--surface-1); color: var(--text-muted); border: 1px dashed var(--border); }
   .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 860px) { .three { grid-template-columns: 1fr; } }
   .box { border-radius: 12px; padding: 14px 16px; }
   .box h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
   .box p { margin: 0; font-size: 13.5px; }
-  .box.strong { background: var(--win-soft); border: 1.5px solid var(--win); } .box.strong h3 { color: var(--win); }
-  .box.gap { background: var(--risk-soft); border: 1.5px solid var(--risk); } .box.gap h3 { color: var(--risk); }
-  .box.win { background: var(--accent-soft); border: 1.5px solid var(--accent); } .box.win h3 { color: var(--accent); }
+  .box.strong { background: var(--surface-1); border: 1.5px solid var(--s3); } .box.strong h3 { color: var(--win); }
+  .box.gap { background: var(--surface-1); border: 1.5px solid var(--s2); } .box.gap h3 { color: var(--risk); }
+  .box.win { background: var(--surface-1); border: 1.5px solid var(--s1); } .box.win h3 { color: var(--accent); }
   .assets { margin: 14px 0 0; font-size: 13px; color: var(--text-secondary); }
   .assets b { color: var(--text-primary); }
   .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 18px; }
@@ -394,7 +394,7 @@
       <div class="eyebrow">Competitive intelligence · Independent portfolio project</div>
       <h1>The GenAI race in IT services</h1>
       <p class="lede" id="lede"></p>
-      <div class="meta">Data updated <span id="updated"></span> · findings as of <span id="asof"></span> · every event links to its source ·
+      <div class="meta"><span id="asofLine"></span> ·
         <a href="https://github.com/lokpriye96/ai-ci-tracker" target="_blank" rel="noopener">Method and code on GitHub</a></div>
     </div>
     <div class="hbtns">
@@ -482,8 +482,8 @@
   <section class="panel" id="p-evidence" role="tabpanel" aria-labelledby="t-evidence" hidden>
     <div class="evsum" id="evsum"></div>
     <div class="grid2 evcharts">
-      <section class="card"><h2>When the moves happened</h2><p class="sub">Moves in view per month, by type · click a month to narrow the list</p><svg id="evPace" role="img" aria-label="Moves in view per month"></svg></section>
-      <section class="card"><h2>Who made them</h2><p class="sub">Moves in view per firm · click a firm to narrow the list, again to clear</p><svg id="evFirms" role="img" aria-label="Moves in view per firm"></svg></section>
+      <section class="card"><h2>Filter by month</h2><p class="sub">Moves in the list below, per month · click a month to narrow it</p><svg id="evPace" role="img" aria-label="Moves in view per month"></svg></section>
+      <section class="card"><h2>Filter by firm</h2><p class="sub">Moves in the list below, per firm · click a firm to narrow it, again to clear</p><svg id="evFirms" role="img" aria-label="Moves in view per firm"></svg></section>
     </div>
     <section class="card">
       <div class="evhead"><div><h2>Evidence explorer</h2>
@@ -553,8 +553,7 @@ function shapePath(shape, r, fill, extra = '') {
 const shapeIcon = g => `<svg width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true">${shapePath(g.shape, 5, `var(${g.v})`)}</svg>`;
 
 /* header */
-document.getElementById('asof').textContent = D.as_of;
-document.getElementById('updated').textContent = D.updated || D.as_of;
+document.getElementById('asofLine').textContent = (!D.updated || D.updated === D.as_of) ? 'Data and findings as of ' + D.as_of : 'Data updated ' + D.updated + ' · findings as of ' + D.as_of;
 document.getElementById('lede').textContent = `${EV.length} verified AI moves by ${COS.length} IT services firms since June 2025. ` +
   'Hover to explore; click any number, bar, cell or mark to see the evidence behind it.';
 document.getElementById('evCount').textContent = `(${EV.length})`;
@@ -574,7 +573,7 @@ function kpis() {
   const items = [
     [EV.length, n => Math.round(n), 'AI moves tracked', 'Jun 2025 – ' + (() => { const [y, m] = MONTHS[MONTHS.length - 1].split('-').map(Number); return MON[m - 1] + ' ' + y; })(), () => openEvidence()],
     [EV.filter(r => r.event_type === 'Partnership').length, n => Math.round(n), 'Partnerships', 'the most common move', () => openEvidence({type: 'Partnership'})],
-    [EV.filter(isAcq).length, n => Math.round(n), 'Acquisitions', 'completed or announced', () => openEvidence({type: 'Acquisition'})],
+    [EV.filter(isAcq).length, n => Math.round(n), 'Acquisitions', 'completed or announced; excludes stakes and sales', () => openEvidence({type: 'Acquisition'})],
     [av, n => money(n), 'Disclosed deal value', 'acquisitions with a public price', () => openEvidence({type: 'Acquisition'})],
     [prim, n => Math.round(n) + '%', 'Primary sources', 'company releases and filings', () => openEvidence()],
     [(D.pending || []).length, n => Math.round(n), 'Awaiting approval', 'new finds an analyst checks first',
@@ -859,7 +858,7 @@ function brief() {
   document.getElementById('sheet').innerHTML = `
     <section class="card hero">
       <div class="sheet-head">
-        <div><div class="eyebrow">Competitor brief · as of ${esc(D.updated || D.as_of)}</div>
+        <div><div class="eyebrow">Competitor brief · as of ${esc(D.as_of)}</div>
           <h2>${esc(c)}</h2><p class="pos"><span class="poslab">Positioning</span>${esc(card.positioning || '')}</p></div>
       </div>
       ${verdictChips(c)}
@@ -903,7 +902,7 @@ function brief() {
           <a href="${esc(e.source_url)}" target="_blank" rel="noopener">${esc(e.source_name)}</a> · <a href="#ev-${e.event_id}" data-ev="${e.event_id}">${e.event_id}</a></div></div></li>`; }).join('')}</ol>
       ${rows.length > 6 ? `<div class="more"><button class="btn" type="button" id="allMoves">See all ${rows.length} ${esc(c)} moves in the evidence explorer →</button></div>` : ''}
     </section>
-    <div class="sheet-foot">'How to compete' is written for a hypothetical mid-tier IT services challenger. Every move is source-linked; full evidence at lokpriye96.github.io/ai-ci-tracker.</div>
+    <div class="sheet-foot">'How to compete' is written for a hypothetical mid-tier IT services challenger · Full evidence: lokpriye96.github.io/ai-ci-tracker</div>
     <div class="print-note">Source: AI Competitive Intelligence Tracker by Utkarsh Saxena · public information only · CC BY-NC-ND 4.0</div>`;
   const all = document.getElementById('allMoves'); if (all) all.onclick = () => openEvidence({company: c});
   document.querySelectorAll('.ptile.on').forEach(t => t.onclick = () => openEvidence({company: c, search: t.dataset.p}));
@@ -937,7 +936,7 @@ function drawStrip() {
     const tx = W - right + 14;
     el('text', {x: tx, y: cy + 5, class: 'val', style: `font-size:${PRINT ? 12 : 15}px`}, svg).textContent = m.fmt(v);
     const pillX = tx + (PRINT ? 50 : 62), pw = PRINT ? 66 : 74;
-    el('rect', {x: pillX, y: cy - (PRINT ? 9 : 11), width: pw, height: PRINT ? 18 : 22, rx: PRINT ? 9 : 11, fill: css(tier.soft)}, svg);
+    el('rect', {x: pillX, y: cy - (PRINT ? 9 : 11), width: pw, height: PRINT ? 18 : 22, rx: PRINT ? 9 : 11, fill: css('--surface-1'), stroke: css(tier.v), 'stroke-width': 1.2}, svg);
     el('text', {x: pillX + pw / 2, y: cy + 4, 'text-anchor': 'middle', style: `font-size:${PRINT ? 10 : 11.5}px;font-weight:700`, fill: css('--text-primary')}, svg).textContent = rankTxt(rk) + ' of ' + COS.length;
   });
 }
@@ -1020,7 +1019,7 @@ function evSummary(rows) {
     <div class="es"><div class="l">By type · click to filter</div><div class="gchips">${GROUPS.map(g => { const n = rows.filter(r => g.types.includes(r.event_type)).length;
       return `<button type="button" class="gchip" data-g="${g.k}" aria-pressed="${fG === g.k}">${shapeIcon(g)}<span>${g.k}</span><b>${n}</b></button>`; }).join('')}</div></div>
     <div class="es"><div class="l">Source quality</div><div class="tier"><i style="width:${prim}%"></i></div><div class="s"><b>${prim}%</b> primary (company releases, filings)</div></div>
-    <div class="es"><div class="l">In view</div><div class="s"><b>${firms}</b> firm${firms === 1 ? '' : 's'} · <b>${val ? money(val) : '$0'}</b> disclosed acquisition value</div></div>`;
+    <div class="es"><div class="l">In view</div><div class="s"><b>${firms}</b> firm${firms === 1 ? '' : 's'} · <b>${val ? money(val) : '$0'}</b> disclosed deal value</div></div>`;
   document.querySelectorAll('.gchip').forEach(b => b.onclick = () => { fG = fG === b.dataset.g ? '' : b.dataset.g; fT.value = ''; table(); });
 }
 function activePills() {

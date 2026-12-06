@@ -24,7 +24,23 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
 ROOT = Path(__file__).parent
-UPDATED = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %b %Y").lstrip("0")
+def _data_updated():
+    """Date the data last changed: today if data files have unsaved changes, else their last commit date."""
+    import subprocess
+    now = datetime.now(ZoneInfo("Asia/Kolkata"))
+    try:
+        files = ["data/ci_events.csv", "data/review_queue.csv"]
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", *files], capture_output=True, text=True, check=True).stdout.strip()
+        if not dirty:
+            ts = subprocess.run(["git", "log", "-1", "--format=%ct", "--", *files], capture_output=True, text=True, check=True).stdout.strip()
+            if ts:
+                now = datetime.fromtimestamp(int(ts), ZoneInfo("Asia/Kolkata"))
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return now.strftime("%d %b %Y").lstrip("0")
+
+
+UPDATED = _data_updated()
 
 
 def review_queue() -> list[dict]:
