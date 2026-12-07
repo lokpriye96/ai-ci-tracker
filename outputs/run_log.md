@@ -226,3 +226,35 @@ Every automated or manual run is recorded here.
   - [Rejected] TCS-019 TCS: TCS partners with AMD, AWS, Google and OpenAI - Duplicate: restates partnerships already recorded (TCS-001, TCS-002, TCS-004)
   - [Rejected] INF-014 Infosys: Infosys achieves world's first CMMI AI Maturity Level 5 - Out of scope: a certification/recognition (CMMI AI Maturity Level 5), not a tracked event type
   - [Rejected] INF-015 Infosys: Infosys builds internal IT digital twin for AI agents - Out of scope: internal IT initiative from a feature article, not a market-facing move
+
+## Run 2026-12-07 13:41 UTC
+- Trigger: GitHub Actions · run 47831746112
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 32 · LLM errors: 0
+- Candidate events: 34 → verified 18, needs review 0, rejected 0, duplicates skipped 16
+  - Collected: Accenture: 6 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: TCS: 8 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Infosys: 8 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Wipro: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: HCLTech: 10 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 12 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 10 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Tech Mahindra: 11 event-like via Bing News, 4 kept, 3 with article text
+  - [Verified] ACN-013 Accenture: Accenture and Jio Platforms Launch $480M AI Joint Venture (https://finance.yahoo.com/technology/ai/articles/does-accenture-acn-mean-480-171413319.html)
+  - [Verified] ACN-014 Accenture: Accenture Federal Services partners with Reflection for open-weight AI (https://finance.yahoo.com/technology/ai/articles/accenture-federal-services-partners-reflection-110629436.html)
+  - [Verified] TCS-022 TCS: TCS expands partnership to manage ABB global network operations (https://yourstory.com/ai-story/tcs-abb-ai-deal-hiring-acquisitions)
+  - [Verified] TCS-023 TCS: TCS plans to build team of forward-deployed AI engineers (https://yourstory.com/ai-story/tcs-abb-ai-deal-hiring-acquisitions)
+  - [Verified] TCS-024 TCS: TCS Announces Annualised AI Revenue Reaching $3.1 Billion (https://www.businesstoday.in/markets/stocks/story/tcs-vs-hcl-tech-how-2-it-giants-stack-up-in-the-ai-race-after-q2-results-561285-2026-10-13)
+  - [Verified] TCS-025 TCS: HCLTech and Anthropic Form Global Premier Partnership for Agentic AI (https://www.businesstoday.in/markets/stocks/story/tcs-vs-hcl-tech-how-2-it-giants-stack-up-in-the-ai-race-after-q2-results-561285-2026-10-13)
+  - [Verified] TCS-026 TCS: TCS reports annualised AI revenue of $3.1 billion (https://finance.yahoo.com/technology/ai/articles/tcs-shares-rise-ai-revenue-052911897.html)
+  - [Verified] INF-016 Infosys: Infosys achieves world's first CMMI AI Maturity Level 5 (https://finance.yahoo.com/technology/ai/articles/infosys-becomes-worlds-first-organization-095800609.html)
+  - [Verified] INF-017 Infosys: Infosys expands AI partnerships with Cognition (https://www.crn.com/news/channel-news/2026/infosys-ceo-ai-driving-business-growth)
+  - [Verified] INF-018 Infosys: Infosys launches Topaz Fabric agent services suite (https://www.crn.com/news/channel-news/2026/infosys-ceo-ai-driving-business-growth)
+  - [Verified] INF-019 Infosys: Infosys signs $1.6B deal with U.K. NHS (https://www.crn.com/news/channel-news/2026/infosys-ceo-ai-driving-business-growth)
+  - [Verified] INF-020 Infosys: Infosys reports Q3 fiscal 2025 financial results (https://www.crn.com/news/channel-news/2026/infosys-ceo-ai-driving-business-growth)
+  - [Verified] WIP-020 Wipro: Wipro partners with Factory.ai for agent-native development (https://finance.yahoo.com/news/wipro-wit-bets-ai-agents-121704684.html)
+  - [Verified] WIP-021 Wipro: Wipro reports mixed financial results for December 2025 quarter (https://finance.yahoo.com/news/wipro-wit-bets-ai-agents-121704684.html)
+  - [Verified] HCL-020 HCLTech: HCLTech explores USD 500 million AI and deeptech fund (https://www.analyticsinsight.net/news/hcltech-eyes-usd-500-million-fund-to-expand-ai-deeptech-investments)
+  - [Verified] CTS-018 Cognizant: Cognizant secured a three-year engagement with Tyro (https://www.bastillepost.com/global/article/6430243-tyro-selects-cognizant-to-unify-data-platform-and-deploy-agentic-ai-to-transform-the-merchant-experience)
+  - [Verified] CAP-015 Capgemini: Capgemini launches Resonance AI Framework (https://finance.yahoo.com/news/capgemini-unveils-strategic-ai-framework-063000916.html)
+  - [Verified] TEM-014 Tech Mahindra: Tech Mahindra Launches Forward-Deployed Engineering AI Unit (https://money.rediff.com/news/market/tech-mahindra-launches-fde-unit-with-2-000-ai-engineers/59525220261207)
