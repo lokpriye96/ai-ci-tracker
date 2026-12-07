@@ -6,7 +6,8 @@ An end-to-end competitive intelligence (CI) workflow. It uses an LLM to pull **l
 **Competitors tracked (8):** Accenture · TCS · Infosys · Wipro · HCLTech · Cognizant · Capgemini · Tech Mahindra
 **Window:** Jun 2025 – Nov 2026 · **Events:** 92 verified against their source, 10 awaiting analyst approval (updated 3 Dec 2026) · **Every event links to its source**
 
-🔗 **Live dashboard:** https://lokpriye96.github.io/ai-ci-tracker/
+🔗 **Live dashboard:** https://lokpriye96.github.io/ai-ci-tracker/  
+➡️ **Next: Project 2, Market analytics:** https://lokpriye96.github.io/genai-services-market-analytics/
 
 ![Dashboard preview](docs/dashboard_preview.png)
 
