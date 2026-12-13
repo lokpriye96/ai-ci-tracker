@@ -3,7 +3,7 @@
 ## 1. Scope
 - **Question:** How are the leading IT services firms competing in generative and agentic AI?
 - **Competitors:** Accenture, TCS, Infosys, Wipro, HCLTech, Cognizant, Capgemini, Tech Mahindra. These are the firms enterprise buyers and sourcing advisors most often benchmark against each other.
-- **Window:** 1 Jun 2025 – Nov 2026 (updated weekly).
+- **Window:** 1 Jun 2025 onward, extended with each weekly refresh (latest event: Dec 2026).
 - **In scope:** AI-related acquisitions, investments, partnerships, platform launches, talent and CoE commitments, AI-led deals and GCC takeovers, AI revenue disclosures, and portfolio moves that shape the AI strategy.
 
 ## 2. Taxonomy
@@ -43,6 +43,8 @@ The first live runs (11 and 16 Nov 2026) published rule-passed events straight t
 Result of the 22 Nov review: 79 events, all verified against their source. The analyst approval of CTS-014 on 23 Nov brought the database to 80 events.
 
 **3 Dec 2026 review.** 30 of the 40 queued events were reviewed against their sources; 10 were left for the next review. 12 were approved, several after correcting the date or moving to the original source (for example TCS–ABB, HCLTech–Cohere, Cognizant–Qualys, Tech Mahindra–Rezolve Ai). 18 were rejected: duplicates of existing events, items filed under the wrong company, awards and certifications, quarterly bookings with no AI angle, and single-source items that could not be verified. Result: 92 events.
+
+**13 Dec 2026 review.** 13 of the 28 queued events were approved after checking each against its source; 15 stay in the queue for the next review. Several were corrected first: announcement dates instead of later news dates (for example Accenture–Reflection, Infosys–Cognition, TCS–Weatherford, TCS–Rezolve Ai), the company's own release as the source where one exists, and the SKF contract reclassified as a client deal. The Accenture–Jio venture is recorded as an investment of Accenture's $240M share. Result: 105 events.
 
 Every removal, merge and rejection is listed in `data/retired_ids.csv`. Event IDs are assigned in the order events are found, not by date. One ID (WIP-012) was used twice before the ID-allocation fix of Nov 2026; both items were rejected and the log records both. New IDs are now allocated across the database, the review queue and the retired log, and a test checks that no ID appears twice.
 

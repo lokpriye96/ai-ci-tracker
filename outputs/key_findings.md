@@ -1,6 +1,6 @@
 # Key findings: the GenAI race in IT services
 
-_As of 3 Dec 2026._
+_As of 13 Dec 2026._
 
 
 ### 1. Access to frontier models is now table stakes, so the race has moved to delivery capacity
@@ -10,18 +10,18 @@ _As of 3 Dec 2026._
 
 ### 2. Talent has become the product: 'forward-deployed' and 'frontier' squads
 
-- **Evidence:** Cognizant: 25,000+ for Claude, 25,000+ for OpenAI and 18,000+ for Gemini [CTS-010, CTS-009, CTS-008]. TCS: up to 8,900 forward-deployed engineers planned [TCS-015]. Wipro: 1,500 forward-deployed engineers [WIP-008]. Capgemini: Outcome Deployed Engineer pods [CAP-004]. Accenture and HCLTech: dedicated Anthropic business units [ACN-002, HCL-013].
+- **Evidence:** Cognizant: 25,000+ for Claude, 25,000+ for OpenAI and 18,000+ for Gemini [CTS-010, CTS-009, CTS-008]. TCS: up to 8,900 forward-deployed engineers planned [TCS-015]. Wipro: 1,500 forward-deployed engineers [WIP-008]. Tech Mahindra: a Forward Deployed Engineering unit of 2,000+ [TEM-014]. Capgemini: Outcome Deployed Engineer pods [CAP-004]. Accenture and HCLTech: dedicated Anthropic business units [ACN-002, HCL-013].
 - **So what:** Expect AI work to be sold as named, certified pods priced on outcomes, not on headcount. The people-model of IT services is being repackaged rather than replaced.
 
 ### 3. Two M&A playbooks: global majors buy scale, Indian majors buy vertical depth
 
-- **Evidence:** Capgemini–WNS $3.3B [CAP-001]. Accenture: $4.9B across 17 deals in FY26 [ACN-005]. Cognizant–Astreya ~$600M and Wizeline [CTS-004, CTS-011]. Indian peers made tuck-ins: Infosys in healthcare ($465M) and insurance ($95M) [INF-004, INF-005]; Tech Mahindra in payments [TEM-002]; Wipro bought contracts and raised its insurtech stake [WIP-005, WIP-007].
+- **Evidence:** Capgemini–WNS $3.3B [CAP-001]. Accenture: $4.9B across 17 deals in FY26 [ACN-005], then a 70% stake in Volkswagen's engineering firm IAV [ACN-012]. Cognizant–Astreya ~$600M and Wizeline [CTS-004, CTS-011]. Indian peers made tuck-ins: Infosys in healthcare ($465M) and insurance ($95M) [INF-004, INF-005]; Tech Mahindra in payments [TEM-002]; Wipro bought contracts and raised its insurtech stake [WIP-005, WIP-007].
 - **So what:** WNS on its own ($3.3B) is worth more than every disclosed acquisition and stake bought by the five Indian firms in the tracker put together (about $2.6B). Indian majors are trading scale for domain credibility.
 
 ### 4. Buying a client's captive centre (GCC) has become a way to win deals
 
-- **Evidence:** HCLTech bought Guardian's India GCC for $10.5M with a 7-year deal [HCL-008]. TCS is taking over Best Buy's India GCC [TCS-008]. Infosys is building Truist's GCC [INF-009].
-- **So what:** 2 of 8 firms took over a client GCC in 2026 (HCLTech, TCS); Infosys is building one for Truist. Clients' GCC leaders now face providers offering to absorb their centres. This is a key watch area for GCC-focused intelligence teams.
+- **Evidence:** HCLTech bought Guardian's India GCC for $10.5M with a 7-year deal [HCL-008]. TCS is taking over Best Buy's India GCC [TCS-008]. Infosys is building Truist's GCC [INF-009]. Wipro is taking over bp's finance operations and about 3,000 staff [WIP-019].
+- **So what:** 2 of 8 firms took over a client GCC in 2026 (HCLTech, TCS); Infosys is building one for Truist, and Wipro is absorbing bp's finance team. Clients' GCC leaders now face providers offering to absorb their centres. This is a key watch area for GCC-focused intelligence teams.
 
 ### 5. Firms are racing to disclose AI revenue, but the numbers can't be compared directly
 
@@ -37,7 +37,7 @@ _As of 3 Dec 2026._
 
 - TCS's first AI acquisitions after saying it is eyeing them alongside its forward-deployed engineer plan [TCS-015]
 - Whether Wipro, Capgemini or Tech Mahindra announce a frontier-lab alliance (no OpenAI or Anthropic tie-up tracked for any of them)
-- Accenture's planned ~$5B of further acquisitions in FY27, beyond the OT-security deals: which AI and industry targets [ACN-005]
+- Accenture's planned ~$5B of further acquisitions in FY27: IAV (70%, with Volkswagen) is the first large one; which AI targets follow [ACN-005, ACN-012]
 - Cognizant's first deployment-ready Frontier cohort (Q4 2026) and named client results [CTS-005]
 - Q3 FY27 results (Jan 2027): AI revenue disclosures from TCS, Infosys and HCLTech [TCS-007, INF-011, HCL-011]
 - Cognizant's Wizeline integration and Accenture's Qantas transition: early tests of AI-era outsourcing [CTS-011, ACN-009]

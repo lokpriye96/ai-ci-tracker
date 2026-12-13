@@ -4,7 +4,7 @@
 An end-to-end competitive intelligence (CI) workflow. It uses an LLM to pull **launches, partnerships, acquisitions and AI disclosures** from public news, checks every event against its source, and turns the result into a **competitor database, battle cards and an interactive dashboard**.
 
 **Competitors tracked (8):** Accenture · TCS · Infosys · Wipro · HCLTech · Cognizant · Capgemini · Tech Mahindra
-**Window:** Jun 2025 – Nov 2026 · **Events:** 92 verified against their source, 28 awaiting analyst approval (updated 7 Dec 2026) · **Every event links to its source**
+**Window:** Jun 2025 – Dec 2026 · **Events:** 105 verified against their source, 15 awaiting analyst approval (updated 13 Dec 2026) · **Every event links to its source**
 
 🔗 **Live dashboard:** https://lokpriye96.github.io/ai-ci-tracker/  
 ➡️ **Next: Project 2, Market analytics:** https://lokpriye96.github.io/genai-services-market-analytics/
@@ -21,7 +21,7 @@ In 2026 every IT services firm says it is "AI-first". A CI or strategy team need
 2. **Who is allied with which model labs and platforms** (OpenAI, Anthropic, Google, Microsoft…)?
 3. **What does it mean** for positioning, deal pursuit and the next 90 days?
 
-## Key findings (as of 3 Dec 2026)
+## Key findings (as of 13 Dec 2026)
 
 | # | Finding | So what |
 |---|---|---|
@@ -128,7 +128,7 @@ ai-ci-tracker/
 
 ## Method and limitations
 
-- **Sources:** public news and company press releases only. 55% of events come from primary sources (newsroom, wire service, filing); the rest from business and trade media.
+- **Sources:** public news and company press releases only. 57% of events come from primary sources (newsroom, wire service, filing); the rest from business and trade media.
 - **Human in the loop:** the LLM collects and structures the data; an analyst verifies sources and writes all findings. Nothing the pipeline finds is published until an analyst approves it. The 22 Nov 2026 review removed 5 duplicate or mislabelled events, merged 2 split announcements, corrected dates and sources, and added 7 events: 2 the pipeline had wrongly rejected, 3 cleared from the review queue and 2 it had missed. The 3 Dec 2026 review approved 12 and rejected 18 of 30 queued events (duplicates, awards, generic bookings and unverifiable items); see `data/retired_ids.csv` and `outputs/run_log.md`.
 - **"Verified" has two meanings.** In the run log, `[Verified]` means the automated checks passed (the evidence quote was found in the article). In the database, `Verified` means an analyst approved the event after opening its source; only approved events enter `data/ci_events.csv`.
 - **Coverage, not completeness:** the tracker shows what was announced and captured in the window. It is not a complete list of every partnership a firm has.

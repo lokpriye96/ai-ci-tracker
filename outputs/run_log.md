@@ -258,3 +258,19 @@ Every automated or manual run is recorded here.
   - [Verified] CTS-018 Cognizant: Cognizant secured a three-year engagement with Tyro (https://www.bastillepost.com/global/article/6430243-tyro-selects-cognizant-to-unify-data-platform-and-deploy-agentic-ai-to-transform-the-merchant-experience)
   - [Verified] CAP-015 Capgemini: Capgemini launches Resonance AI Framework (https://finance.yahoo.com/news/capgemini-unveils-strategic-ai-framework-063000916.html)
   - [Verified] TEM-014 Tech Mahindra: Tech Mahindra Launches Forward-Deployed Engineering AI Unit (https://money.rediff.com/news/market/tech-mahindra-launches-fde-unit-with-2-000-ai-engineers/59525220261207)
+
+## Analyst review 2026-12-13
+- approved 13, rejected 0, could not apply 0, still waiting 15
+  - [Approved] TEM-013 Tech Mahindra: Tech Mahindra partners with Infinite Uptime on Physical AI for manufacturing
+  - [Approved] TCS-017 TCS: SKF awards TCS a global AI-led transformation contract
+  - [Approved] ACN-012 Accenture: Accenture to take a 70% stake in VW engineering firm IAV
+  - [Approved] TCS-020 TCS: TCS wins five-year, outcome-based AI renewal with Weatherford
+  - [Approved] TCS-021 TCS: TCS partners with Rezolve Ai to enter agentic commerce
+  - [Approved] WIP-019 Wipro: bp moves its core finance operations and ~3,000 staff to Wipro
+  - [Approved] ACN-013 Accenture: Accenture and Jio Platforms form a $480M autonomous-AI venture
+  - [Approved] ACN-014 Accenture: Accenture Federal Services partners with Reflection on open-weight AI
+  - [Approved] INF-017 Infosys: Infosys and Cognition partner to scale the Devin AI software engineer
+  - [Approved] WIP-020 Wipro: Wipro partners with Factory on agent-native software development
+  - [Approved] CTS-018 Cognizant: Tyro picks Cognizant for a three-year data and agentic AI programme
+  - [Approved] CAP-015 Capgemini: Capgemini launches its Resonance AI Framework
+  - [Approved] TEM-014 Tech Mahindra: Tech Mahindra launches a Forward Deployed Engineering unit of 2,000+ AI engineers

@@ -96,7 +96,9 @@ def build_excel(rows: list[dict]) -> Path:
     ov.sheet_view.showGridLines = False
     ov["A1"] = "AI-Powered Competitive Intelligence Tracker"
     ov["A1"].font = TITLE
-    ov["A2"] = (f"The GenAI race in IT services: 8 competitors, Jun 2025 – Nov 2026 | "
+    last = max(e["event_date"] for e in rows)
+    end = datetime.strptime(last[:7], "%Y-%m").strftime("%b %Y")
+    ov["A2"] = (f"The GenAI race in IT services: 8 competitors, Jun 2025 – {end} | "
                 f"Data updated {UPDATED} | Findings as of {AS_OF} | Public sources only")
     ov["A2"].font = SUB
     ov["A4"], ov["A4"].font = "Headline metrics (live formulas calculated from the Events sheet)", BOLD
