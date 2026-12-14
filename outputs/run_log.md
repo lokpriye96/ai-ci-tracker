@@ -405,3 +405,9 @@ Every automated or manual run is recorded here.
   - Collected: Capgemini: 8 event-like via Bing News, 3 kept, 3 with article text
   - Collected: Tech Mahindra: 12 event-like via Bing News, 4 kept, 3 with article text
   - [Rejected] TCS: TCS secures multi-year AI-led IT transformation deal with Agfa - unknown event_type ''; evidence quote not found in article (possible hallucination)
+
+## Analyst review 2026-12-14
+- approved 0, rejected 3, could not apply 0, still waiting 24
+  - [Rejected] INF-020 Infosys: Infosys reports Q3 fiscal 2025 financial results - Quarterly results with no AI-specific disclosure; Infosys AI revenue is already tracked in INF-002 and INF-011
+  - [Rejected] WIP-021 Wipro: Wipro reports mixed financial results for December 2025 quarter - Quarterly results with no AI-specific disclosure
+  - [Rejected] TEM-018 Tech Mahindra: Tech Mahindra unveils new AI engineering unit for commercial deployment - Duplicate of TEM-014: the Forward Deployed Engineering unit (7 Dec), reported again in a brokerage note
