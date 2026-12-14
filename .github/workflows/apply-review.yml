@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -31,7 +31,7 @@ jobs:
       - name: Start from the latest main
         run: git pull --ff-only origin main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -52,17 +52,28 @@ jobs:
           pip install playwright && python -m playwright install --with-deps chromium
           sudo apt-get install -y -qq fonts-inter   # the dashboard's font, so the screenshot matches what visitors see
 
+      # A layout problem must not throw away the news/decisions this run collected: the data is
+      # still committed, only the dashboard page and README stay on their last good version,
+      # and the run is marked failed at the end so the alert email still arrives.
       - name: Layout check (every tab, 5 widths, light and dark)
+        id: layout
+        continue-on-error: true
         run: python tests/check_layout.py
 
       - name: Refresh the README screenshot
+        if: steps.layout.outcome == 'success'
         run: python tools/render_preview.py
 
       - name: Commit published events
         run: |
           git config user.name "ci-tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data outputs docs README.md
+          if [ "${{ steps.layout.outcome }}" = "success" ]; then
+            git add data outputs docs README.md
+          else
+            git checkout -- docs README.md   # keep the last good page; publish the data only
+            git add data outputs
+          fi
           if git diff --cached --quiet; then
             echo "No decisions to apply."
           else
@@ -70,3 +81,9 @@ jobs:
             git pull --rebase origin main   # another run or an analyst commit may have landed first
             git push
           fi
+
+      - name: Fail the run if the layout check failed
+        if: steps.layout.outcome == 'failure'
+        run: |
+          echo "::error::Layout check failed: data was saved, the dashboard page was NOT republished. Fix the layout and push; the next run republishes it."
+          exit 1
