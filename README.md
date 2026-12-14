@@ -81,6 +81,8 @@ Every run is recorded in [`outputs/run_log.md`](outputs/run_log.md): articles re
 
 **How an analyst approves events (no code):** open [`data/review_queue.csv`](data/review_queue.csv), click the pencil (Edit) icon, check each row's `source_url`, type `Approve` or `Reject` at the start of the row (the `decision` column), add a reason in `analyst_note` if useful, and click **Commit changes**. The **Apply analyst review** workflow then publishes approved events to the database, logs rejected ones in `retired_ids.csv`, re-runs the tests and rebuilds the Excel workbook and dashboard. A row that reuses an existing event ID or source article, or breaks the taxonomy, is not published; it stays in the queue with the reason.
 
+**Live check:** after every publish, and daily at 9:00 AM IST, the **Live check** workflow fetches every file under `docs/` from the live site and compares it with the repo copy ([`tools/check_live.py`](tools/check_live.py)). If anything is stale or missing, the run fails and GitHub emails the owner.
+
 ## Run it yourself
 
 ```bash
@@ -123,6 +125,7 @@ ai-ci-tracker/
 ├── data/ci_events.csv         # the competitor database
 ├── outputs/                   # Excel + markdown deliverables
 ├── docs/                      # dashboard (GitHub Pages) + methodology
+├── tools/check_live.py        # proves the live site matches docs/
 └── tests/                     # offline tests with fixtures
 ```
 
