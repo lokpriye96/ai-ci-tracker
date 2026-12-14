@@ -118,9 +118,10 @@
   .sec-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 24px 0 10px; }
   .sec-row .sec-title { margin: 0; }
   .sec-row .legend { margin: 0; }
-  .kpi { cursor: pointer; text-align: left; font: inherit; color: inherit; transition: transform .12s, border-color .12s; }
+  .kpi { cursor: pointer; text-align: left; font: inherit; color: inherit; transition: transform .12s, border-color .12s;
+         position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
   .kpi:hover { transform: translateY(-2px); border-color: var(--s1); }
-  .kpi .go { float: right; color: var(--text-muted); font-size: 13px; }
+  .kpi .go { position: absolute; top: 14px; right: 16px; color: var(--text-muted); font-size: 13px; }
   .ftile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 12px; box-shadow: var(--shadow);
            cursor: pointer; text-align: left; font: inherit; color: inherit; display: flex; flex-direction: column; gap: 4px; min-width: 0;
            transition: transform .12s, border-color .12s, box-shadow .12s; }
