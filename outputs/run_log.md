@@ -328,3 +328,22 @@ Every automated or manual run is recorded here.
   - [Needs review] WIP-023 Wipro: Wipro partners with CrowdStrike for AI-powered security (https://www.businesswire.com/news/home/20250912533467/en/Wipro-Partners-with-CrowdStrike-to-Deliver-AI-Powered-Unified-Security-Services)
   - [Rejected] Wipro: Wipro launches Wipro ai360 innovation ecosystem - event before tracking window
   - [Rejected] Wipro: Wipro commits $1 billion investment in AI capabilities - event before tracking window
+
+## Run 2026-12-14 06:07 UTC
+- Trigger: GitHub Actions · run 49223647911
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 31 · LLM errors: 0
+- Candidate events: 17 → verified 2, needs review 2, rejected 1, duplicates skipped 12
+  - Collected: Accenture: 12 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: TCS: 10 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Infosys: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Wipro: 9 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: HCLTech: 12 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Capgemini: 8 event-like via Bing News, 3 kept, 3 with article text
+  - Collected: Tech Mahindra: 12 event-like via Bing News, 4 kept, 2 with article text
+  - [Verified] TCS-029 TCS: TCS reports nearly $2.5 billion AI annualized run rate (https://www.livemint.com/companies/news/n-chandrasekaran-says-tcs-will-have-as-many-ai-agents-as-employees-in-3-years-11780993716936.html)
+  - [Verified] TCS-030 TCS: TCS partners with AMD, AWS, Google, and OpenAI (https://www.livemint.com/companies/news/n-chandrasekaran-says-tcs-will-have-as-many-ai-agents-as-employees-in-3-years-11780993716936.html)
+  - [Needs review] HCL-023 HCLTech: HCLTech reportedly considers $500M AI and deeptech startup fund (https://techgenyz.com/business/hcltech-500m-ai-deeptech-startup-fund/)
+  - [Needs review] TEM-021 Tech Mahindra: Tech Mahindra launches new FDE unit with AI specialists (https://www.business-standard.com/technology/tech-news/tech-mahindra-launches-fde-unit-plans-to-deploy-over-2-000-ai-specialists-126120700888_1.html)
+  - [Rejected] Cognizant: Cognizant collaborates with NVIDIA to accelerate enterprise AI adoption - event before tracking window
