@@ -274,3 +274,33 @@ Every automated or manual run is recorded here.
   - [Approved] CTS-018 Cognizant: Tyro picks Cognizant for a three-year data and agentic AI programme
   - [Approved] CAP-015 Capgemini: Capgemini launches its Resonance AI Framework
   - [Approved] TEM-014 Tech Mahindra: Tech Mahindra launches a Forward Deployed Engineering unit of 2,000+ AI engineers
+
+## Run 2026-12-14 05:18 UTC
+- Trigger: GitHub Actions · run 49217513655
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 32 · LLM errors: 0
+- Candidate events: 22 → verified 13, needs review 0, rejected 3, duplicates skipped 6
+  - Collected: Accenture: 12 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: TCS: 10 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Infosys: 10 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Wipro: 8 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: HCLTech: 12 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 8 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Tech Mahindra: 11 event-like via Bing News, 4 kept, 4 with article text
+  - [Verified] ACN-015 Accenture: Intel outsources marketing operations to Accenture (https://www.techspot.com/news/108402-intel-outsource-marketing-accenture-ai-cutting-house-staff.html)
+  - [Verified] TCS-027 TCS: TCS wins multi-year AI IT transformation deal from Agfa (https://www.thehindubusinessline.com/info-tech/tcs-selected-by-agfa-to-support-the-ai-led-transformation-of-its-global-it-operations/article71800045.ece)
+  - [Verified] INF-021 Infosys: Infosys partners with TITAN Group for AI-led transformation (https://www.moneycontrol.com/news/business/companies/infosys-enters-strategic-partnership-with-titan-group-for-ai-led-digital-transformation-14098981.html)
+  - [Verified] INF-022 Infosys: Infosys launches AI first value framework (https://finance.yahoo.com/news/infosys-unveils-ai-first-value-131200803.html)
+  - [Verified] WIP-022 Wipro: Wipro Partners With Harness For AI-Native Software Delivery (https://finance.yahoo.com/sectors/technology/articles/wipro-wit-quiet-move-could-201701675.html)
+  - [Verified] HCL-021 HCLTech: HCLTech partners with du for AI-driven energy efficiency (https://developingtelecoms.com/telecom-technology/energy-sustainability/21272-uaes-du-and-hcltech-explore-ai-driven-energy-efficiency.html)
+  - [Verified] CTS-019 Cognizant: Cognizant pitches Neuro Cybersecurity platform for AI threat remediation (https://www.thehindubusinessline.com/info-tech/indian-it-sector-eyes-opportunity-in-cyber-threat-remediation-amidst-ai-led-security-threats/article71810358.ece)
+  - [Verified] CTS-020 Cognizant: Cognizant releases physical AI impact research report (https://vir.com.vn/cognizant-estimates-physical-ai-reaches-1-trillion-us-work-166882.html)
+  - [Verified] CAP-016 Capgemini: Capgemini Research Institute releases frontier AI and cybersecurity report (https://www.ad-hoc-news.de/boerse/news/corporate-news/capgemini-stock-report-warns-of-faster-ai-cyber-threats/70665167)
+  - [Verified] TEM-015 Tech Mahindra: Tech Mahindra Announces Project Helix and AI Vision at AI Day (https://www.zeebiz.com/market-news/news-tech-mahindra-stock-why-brokerages-are-divided-after-ai-day-check-target-prices-406647)
+  - [Verified] TEM-016 Tech Mahindra: Tech Mahindra Implements AI Fraud Detection Solution for Citizens Bank (https://www.zeebiz.com/market-news/news-tech-mahindra-stock-why-brokerages-are-divided-after-ai-day-check-target-prices-406647)
+  - [Verified] TEM-017 Tech Mahindra: Tech Mahindra Partners with HPE for Agentic AI Solutions (https://www.tmcnet.com/usubmit/2026/12/09/10493345.htm)
+  - [Verified] TEM-018 Tech Mahindra: Tech Mahindra unveils new AI engineering unit for commercial deployment (https://www.moneycontrol.com/news/business/markets/tech-mahindra-stock-rating-brokerages-eye-ai-led-growth-margin-expansion-after-20-rally-this-year-14098410.html)
+  - [Rejected] Wipro: Wipro commits $1 billion to AI investments - event before tracking window; article text unavailable (headline only); USD value given but article shows no USD figure
+  - [Rejected] Wipro: Wipro launches Wipro ai360 ecosystem - event before tracking window; article text unavailable (headline only)
+  - [Rejected] Capgemini: Capgemini partners with Mistral AI for generative AI adoption - event before tracking window; article text unavailable (headline only)
