@@ -347,3 +347,24 @@ Every automated or manual run is recorded here.
   - [Needs review] HCL-023 HCLTech: HCLTech reportedly considers $500M AI and deeptech startup fund (https://techgenyz.com/business/hcltech-500m-ai-deeptech-startup-fund/)
   - [Needs review] TEM-021 Tech Mahindra: Tech Mahindra launches new FDE unit with AI specialists (https://www.business-standard.com/technology/tech-news/tech-mahindra-launches-fde-unit-plans-to-deploy-over-2-000-ai-specialists-126120700888_1.html)
   - [Rejected] Cognizant: Cognizant collaborates with NVIDIA to accelerate enterprise AI adoption - event before tracking window
+
+## Run 2026-12-14 08:34 UTC
+- Trigger: GitHub Actions · run 49244448620
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 30 · LLM errors: 0
+- Candidate events: 13 → verified 5, needs review 1, rejected 1, duplicates skipped 6
+  - Collected: Accenture: 11 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: TCS: 10 event-like via Bing News, 4 kept, 1 with article text
+  - Collected: Infosys: 12 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Wipro: 8 event-like via Bing News, 3 kept, 1 with article text
+  - Collected: HCLTech: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 8 event-like via Bing News, 3 kept, 3 with article text
+  - Collected: Tech Mahindra: 12 event-like via Bing News, 4 kept, 4 with article text
+  - [Verified] HCL-024 HCLTech: HCLTech reports strong Q2 FY27 results with 78% AI revenue growth (https://www.dqindia.com/news/hcltechs-ai-revenue-jumps-78-but-ai-led-deflation-is-just-starting-12670107)
+  - [Verified] HCL-025 HCLTech: HCLTech secures USD 1.14 billion contract with Mercedes-Benz (https://www.dqindia.com/news/hcltechs-ai-revenue-jumps-78-but-ai-led-deflation-is-just-starting-12670107)
+  - [Verified] TEM-022 Tech Mahindra: Tech Mahindra launches 2,000-strong AI engineering unit (https://telecom.economictimes.indiatimes.com/news/enterprise-services/tech-mahindra-sets-up-forward-deployed-engineering-unit-with-over-2000-ai-engineers/136545475)
+  - [Verified] TEM-023 Tech Mahindra: Tech Mahindra Unveils Project Helix for AI Growth (https://www.cnbctv18.com/market/tech-mahindra-share-price-project-helix-hsbc-sees-upside-jpm-nomura-cite-ai-led-pricing-risks-20050202.htm)
+  - [Verified] TEM-024 Tech Mahindra: Tech Mahindra and HPE partner for enterprise agentic AI (https://techgenyz.com/artificial-intelligence/tech-mahindra-partnership/)
+  - [Needs review] TCS-031 TCS: TCS debuts Payer Competitive Intelligence agentic AI (https://www.newsbytesapp.com/news/science/tcs-debuts-payer-competitive-intelligence-agentic-ai-at-aws-reinvent/tldr)
+  - [Rejected] Capgemini: Capgemini launches generative AI methodology for protein engineering - event before tracking window
