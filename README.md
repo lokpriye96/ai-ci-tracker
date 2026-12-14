@@ -83,6 +83,8 @@ Every run is recorded in [`outputs/run_log.md`](outputs/run_log.md): articles re
 
 **Live check:** after every publish, and daily at 9:00 AM IST, the **Live check** workflow fetches every file under `docs/` from the live site and compares it with the repo copy ([`tools/check_live.py`](tools/check_live.py)). If anything is stale or missing, the run fails and GitHub emails the owner.
 
+**Layout and screenshot:** before anything is committed, both workflows run a visual check of every tab at five screen widths in light and dark mode ([`tests/check_layout.py`](tests/check_layout.py)) and re-take the screenshot above from the rebuilt dashboard ([`tools/render_preview.py`](tools/render_preview.py)), so the picture always shows the live numbers.
+
 ## Run it yourself
 
 ```bash
@@ -125,7 +127,7 @@ ai-ci-tracker/
 ├── data/ci_events.csv         # the competitor database
 ├── outputs/                   # Excel + markdown deliverables
 ├── docs/                      # dashboard (GitHub Pages) + methodology
-├── tools/check_live.py        # proves the live site matches docs/
+├── tools/                     # live check, README screenshot, headless browser helper
 └── tests/                     # offline tests with fixtures
 ```
 

@@ -20,7 +20,7 @@ concurrency:
 jobs:
   apply:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -39,6 +39,15 @@ jobs:
 
       - name: Rebuild outputs
         run: python build_outputs.py
+
+      - name: Set up headless Chrome
+        run: pip install playwright && python -m playwright install --with-deps chromium
+
+      - name: Layout check (every tab, 5 widths, light and dark)
+        run: python tests/check_layout.py
+
+      - name: Refresh the README screenshot
+        run: python tools/render_preview.py
 
       - name: Commit published events
         run: |
