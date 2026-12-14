@@ -304,3 +304,27 @@ Every automated or manual run is recorded here.
   - [Rejected] Wipro: Wipro commits $1 billion to AI investments - event before tracking window; article text unavailable (headline only); USD value given but article shows no USD figure
   - [Rejected] Wipro: Wipro launches Wipro ai360 ecosystem - event before tracking window; article text unavailable (headline only)
   - [Rejected] Capgemini: Capgemini partners with Mistral AI for generative AI adoption - event before tracking window; article text unavailable (headline only)
+
+## Run 2026-12-14 05:33 UTC
+- Trigger: GitHub Actions · run 49219508705
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 32 · LLM errors: 0
+- Candidate events: 18 → verified 7, needs review 1, rejected 2, duplicates skipped 8
+  - Collected: Accenture: 12 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: TCS: 11 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Infosys: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Wipro: 8 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: HCLTech: 12 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 10 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Capgemini: 8 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Tech Mahindra: 11 event-like via Bing News, 4 kept, 4 with article text
+  - [Verified] TCS-028 TCS: TCS secures AI-led IT transformation agreement with Agfa-Gevaert Group (https://www.businesstoday.in/markets/stocks/story/tcs-shares-trade-lower-as-company-bags-ai-led-transformation-mandate-from-agfa-572325-2026-12-10)
+  - [Verified] HCL-022 HCLTech: HCLTech reports $876M annualized advanced AI revenue run rate (https://www.moneycontrol.com/news/business/information-technology/hcltech-s-ai-labs-undertake-over-1-000-assignments-across-500-enterprises-as-ceos-cfos-step-in-14096394.html)
+  - [Verified] CTS-021 Cognizant: Cognizant announces acquisition of Illumifin (https://seekingalpha.com/article/4974807-cognizant-despite-m-and-a-efforts-ai-is-a-threat)
+  - [Verified] CTS-022 Cognizant: Cognizant secured a three-year data and agentic AI deal with Tyro. (https://www.bastillepost.com/global/article/6430243-tyro-selects-cognizant-to-unify-data-platform-and-deploy-agentic-ai-to-transform-the-merchant-experience)
+  - [Verified] CAP-017 Capgemini: Capgemini Reports Fourth Quarter Bookings and Financial Results (https://www.hindustantimes.com/world-news/capgemini-expects-ai-demand-to-fuel-growth-in-year-ahead-101770978517697.html)
+  - [Verified] TEM-019 Tech Mahindra: Tech Mahindra expands partnership with Google Cloud to deploy Gemini Enterprise (https://www.thefastmode.com/technology-solutions/51694-tech-mahindra-to-deploy-google-gemini-enterprise-across-50k-employees-to-accelerate-global-agentic-ai-adoption)
+  - [Verified] TEM-020 Tech Mahindra: Tech Mahindra Launches Agentic AI Platform on AWS (https://www.tmcnet.com/usubmit/2026/12/10/10494384.htm)
+  - [Needs review] WIP-023 Wipro: Wipro partners with CrowdStrike for AI-powered security (https://www.businesswire.com/news/home/20250912533467/en/Wipro-Partners-with-CrowdStrike-to-Deliver-AI-Powered-Unified-Security-Services)
+  - [Rejected] Wipro: Wipro launches Wipro ai360 innovation ecosystem - event before tracking window
+  - [Rejected] Wipro: Wipro commits $1 billion investment in AI capabilities - event before tracking window
