@@ -411,3 +411,21 @@ Every automated or manual run is recorded here.
   - [Rejected] INF-020 Infosys: Infosys reports Q3 fiscal 2025 financial results - Quarterly results with no AI-specific disclosure; Infosys AI revenue is already tracked in INF-002 and INF-011
   - [Rejected] WIP-021 Wipro: Wipro reports mixed financial results for December 2025 quarter - Quarterly results with no AI-specific disclosure
   - [Rejected] TEM-018 Tech Mahindra: Tech Mahindra unveils new AI engineering unit for commercial deployment - Duplicate of TEM-014: the Forward Deployed Engineering unit (7 Dec), reported again in a brokerage note
+
+## Run 2026-12-14 19:31 UTC
+- Trigger: GitHub Actions · run 49371778330
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 32 · LLM errors: 0
+- Candidate events: 19 → verified 4, needs review 0, rejected 0, duplicates skipped 15
+  - Collected: Accenture: 8 event-like via Bing News, 4 kept, 1 with article text
+  - Collected: TCS: 9 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Infosys: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Wipro: 10 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: HCLTech: 12 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 7 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Tech Mahindra: 12 event-like via Bing News, 4 kept, 3 with article text
+  - [Verified] TCS-032 TCS: TCS reports 130 major clients engaged for AI services (https://cio.economictimes.indiatimes.com/news/artificial-intelligence/tcs-aims-to-be-worlds-largest-ai-tech-firm/131175337)
+  - [Verified] TCS-033 TCS: TCS launches HyperVault AI infrastructure business with TPG (https://cio.economictimes.indiatimes.com/news/artificial-intelligence/tcs-aims-to-be-worlds-largest-ai-tech-firm/131175337)
+  - [Verified] WIP-024 Wipro: Wipro reports mixed financial results for December 2025 quarter (https://finance.yahoo.com/news/wipro-wit-bets-ai-agents-121704684.html)
+  - [Verified] TEM-025 Tech Mahindra: Tech Mahindra launches new AI-focused engineering initiative (https://www.moneycontrol.com/news/business/markets/tech-mahindra-stock-rating-brokerages-eye-ai-led-growth-margin-expansion-after-20-rally-this-year-14098410.html)
