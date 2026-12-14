@@ -390,3 +390,18 @@ Every automated or manual run is recorded here.
   - [Removed] TEM-022: Duplicate of published event TEM-014: Tech Mahindra launches a Forward Deployed Engineering unit of 2,000+ AI engineers
   - [Removed] TEM-023: Duplicate of queue row TEM-015: Tech Mahindra Announces Project Helix and AI Vision at AI Day
   - [Removed] TEM-024: Duplicate of queue row TEM-017: Tech Mahindra Partners with HPE for Agentic AI Solutions
+
+## Run 2026-12-14 08:52 UTC
+- Trigger: GitHub Actions · run 49247130538
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 30 · LLM errors: 0
+- Candidate events: 16 → verified 0, needs review 0, rejected 1, duplicates skipped 15
+  - Collected: Accenture: 11 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: TCS: 10 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Infosys: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Wipro: 8 event-like via Bing News, 3 kept, 1 with article text
+  - Collected: HCLTech: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 8 event-like via Bing News, 3 kept, 3 with article text
+  - Collected: Tech Mahindra: 12 event-like via Bing News, 4 kept, 3 with article text
+  - [Rejected] TCS: TCS secures multi-year AI-led IT transformation deal with Agfa - unknown event_type ''; evidence quote not found in article (possible hallucination)
