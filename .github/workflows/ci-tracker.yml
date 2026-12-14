@@ -63,7 +63,9 @@ jobs:
 
       - name: Set up headless Chrome
         if: env.HAS_KEY == 'true'
-        run: pip install playwright && python -m playwright install --with-deps chromium
+        run: |
+          pip install playwright && python -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq fonts-inter   # the dashboard's font, so the screenshot matches what visitors see
 
       - name: Layout check (every tab, 5 widths, light and dark)
         if: env.HAS_KEY == 'true'
