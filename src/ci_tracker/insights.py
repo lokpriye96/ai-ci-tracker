@@ -5,15 +5,17 @@ cited in brackets). The LLM helps collect and structure the data; the "so what"
 is human judgement. Update after each refresh.
 """
 
-AS_OF = "13 Dec 2026"
+AS_OF = "14 Dec 2026"
 
 KEY_FINDINGS = [
     {
         "title": "Access to frontier models is now table stakes, so the race has moved to delivery capacity",
         "evidence": "In the window, the same 5 of 8 firms announced both an OpenAI and an Anthropic tie-up: Accenture, "
                     "TCS, Infosys, HCLTech and Cognizant [ACN-001, ACN-002, TCS-002, TCS-006, INF-001, INF-008, "
-                    "HCL-001, HCL-013, CTS-009, CTS-010]. TCS has the widest model bench: OpenAI, Anthropic, Mistral, "
-                    "Google Cloud and AMD [TCS-001..006].",
+                    "HCL-001, HCL-013, CTS-009, CTS-010]. TCS and Cognizant have the widest model benches, five "
+                    "model, cloud and chip partners each: TCS with OpenAI, Anthropic, Mistral, Google Cloud and AMD "
+                    "[TCS-001, TCS-002, TCS-004, TCS-005, TCS-006]; Cognizant with OpenAI, Anthropic, Google Cloud, "
+                    "Microsoft and NVIDIA [CTS-002, CTS-008, CTS-009, CTS-010, CTS-012].",
         "so_what": "Saying 'we partner with OpenAI' no longer sets a firm apart. Buyers should ask who has "
                    "certified people and live production references on each model. Wipro, Capgemini and Tech "
                    "Mahindra have neither tie-up in the tracker, which leaves them exposed in model-led deals.",
@@ -87,7 +89,7 @@ BATTLE_CARDS = {
         "positioning": "Aims to be 'the world's largest AI-led technology services company'",
         "ai_assets": "HyperVault AI infrastructure (100MW with OpenAI); Claude business unit; Gemini Enterprise across its portfolio",
         "key_moves": "Weatherford outcome-based AI renewal (Aug-25); ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge, Rezolve Ai agentic commerce and SKF AI-led contract (May); Anthropic Global Premier Partner and $2.4B AI run-rate cited at the AGM (Jun); ABB AI network deal and plan for up to 8,900 forward-deployed engineers (Jul); Best Buy GCC (Oct); Enterprise AI Study (Nov)",
-        "strengths": "Broadest bench of model partners; AI revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise",
+        "strengths": "Joint-broadest bench of model partners (five, with Cognizant); AI revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise",
         "gaps": "Headline growth is slow (~2.8% YoY in constant currency in Q2 FY27); so many partners risks diluting focus",
         "how_to_win": "Present breadth as complexity. Lead with one deep, certified platform partnership and a named team the client can meet",
     },

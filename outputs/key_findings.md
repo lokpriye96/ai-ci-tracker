@@ -1,11 +1,11 @@
 # Key findings: the GenAI race in IT services
 
-_As of 13 Dec 2026._
+_As of 14 Dec 2026._
 
 
 ### 1. Access to frontier models is now table stakes, so the race has moved to delivery capacity
 
-- **Evidence:** In the window, the same 5 of 8 firms announced both an OpenAI and an Anthropic tie-up: Accenture, TCS, Infosys, HCLTech and Cognizant [ACN-001, ACN-002, TCS-002, TCS-006, INF-001, INF-008, HCL-001, HCL-013, CTS-009, CTS-010]. TCS has the widest model bench: OpenAI, Anthropic, Mistral, Google Cloud and AMD [TCS-001..006].
+- **Evidence:** In the window, the same 5 of 8 firms announced both an OpenAI and an Anthropic tie-up: Accenture, TCS, Infosys, HCLTech and Cognizant [ACN-001, ACN-002, TCS-002, TCS-006, INF-001, INF-008, HCL-001, HCL-013, CTS-009, CTS-010]. TCS and Cognizant have the widest model benches, five model, cloud and chip partners each: TCS with OpenAI, Anthropic, Mistral, Google Cloud and AMD [TCS-001, TCS-002, TCS-004, TCS-005, TCS-006]; Cognizant with OpenAI, Anthropic, Google Cloud, Microsoft and NVIDIA [CTS-002, CTS-008, CTS-009, CTS-010, CTS-012].
 - **So what:** Saying 'we partner with OpenAI' no longer sets a firm apart. Buyers should ask who has certified people and live production references on each model. Wipro, Capgemini and Tech Mahindra have neither tie-up in the tracker, which leaves them exposed in model-led deals.
 
 ### 2. Talent has become the product: 'forward-deployed' and 'frontier' squads

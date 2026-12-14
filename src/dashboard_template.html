@@ -162,6 +162,7 @@
   .mbv { font-weight: 650; font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; min-width: 52px; text-align: right; }
   .vlab { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
   .dots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  @media (max-width: 480px) { .dots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .dot { display: flex; align-items: center; gap: 5px; font-size: 11px; border: 1px dashed var(--border); border-radius: 7px; padding: 4px 6px;
          color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dot b { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--surface-2); display: inline-grid; place-items: center; font-size: 9px; color: #fff; }
@@ -790,9 +791,10 @@ function timeline() {
   const last = EV.reduce((m, e) => e.event_date > m ? e.event_date : m, '2026-11-30');
   const t0 = new Date('2025-06-01'), t1 = new Date(last); t1.setDate(t1.getDate() + 20);
   const x = d => left + (new Date(d) - t0) / (t1 - t0) * (W - left - right);
+  const qGap = (x(new Date('2025-10-01')) - x(new Date('2025-07-01'))), lblM = qGap < 60 ? [0, 6] : [0, 3, 6, 9];
   for (let m = new Date(t0); m <= t1; m.setMonth(m.getMonth() + 1)) {
     const xm = x(m); el('line', {x1: xm, x2: xm, y1: top, y2: H - 24, class: 'gridline'}, svg);
-    if ([0, 3, 6, 9].includes(m.getMonth()))
+    if (lblM.includes(m.getMonth()))
       el('text', {x: xm, y: H - 7, 'text-anchor': 'middle'}, svg).textContent =
         m.toLocaleString('en', {month: 'short'}) + " '" + String(m.getFullYear()).slice(2);
   }
@@ -946,9 +948,13 @@ function drawStrip() {
     bindTip(hit, `<b>${esc(current)}: ${m.fmt(v)}</b>${tier.t} · ${rankTxt(rk)} of ${COS.length} · peer average ${m.k === 'deal' ? money(avg) : avg.toFixed(1)}`);
     const tx = W - right + 14;
     el('text', {x: tx, y: cy + 5, class: 'val', style: `font-size:${PRINT ? 12 : 15}px`}, svg).textContent = m.fmt(v);
-    const pillX = tx + (PRINT ? 50 : 62), pw = PRINT ? 66 : 74;
-    el('rect', {x: pillX, y: cy - (PRINT ? 9 : 11), width: pw, height: PRINT ? 18 : 22, rx: PRINT ? 9 : 11, fill: css('--surface-1'), stroke: css(tier.v), 'stroke-width': 1.2}, svg);
-    el('text', {x: pillX + pw / 2, y: cy + 4, 'text-anchor': 'middle', style: `font-size:${PRINT ? 10 : 11.5}px;font-weight:700`, fill: css('--text-primary')}, svg).textContent = rankTxt(rk) + ' of ' + COS.length;
+    const pcy = narrow ? cy - 21 : cy, ph = PRINT ? 18 : 22;
+    const pr = el('rect', {y: pcy - ph / 2, height: ph, rx: ph / 2, fill: css('--surface-1'), stroke: css(tier.v), 'stroke-width': 1.2}, svg);
+    const pt = el('text', {y: pcy + 4, 'text-anchor': 'middle', style: `font-size:${PRINT ? 10 : 11.5}px;font-weight:700`, fill: css('--text-primary')}, svg);
+    pt.textContent = rankTxt(rk) + ' of ' + COS.length;
+    let tw = 0; try { tw = pt.getComputedTextLength(); } catch (e) {}
+    const pw = Math.max(PRINT ? 66 : 74, Math.ceil(tw) + 16), pillX = narrow ? W - pw - 1 : Math.min(tx + (PRINT ? 50 : 62), W - pw - 1);
+    pr.setAttribute('x', pillX); pr.setAttribute('width', pw); pt.setAttribute('x', pillX + pw / 2);
   });
 }
 function drawMix(mix) {

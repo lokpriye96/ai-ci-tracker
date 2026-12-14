@@ -1,6 +1,6 @@
 # Competitor battle cards: GenAI in IT services
 
-_As of 13 Dec 2026. 'How to compete' is written for a hypothetical mid-tier challenger. Strengths and gaps are analyst judgements based on the tracked public events ([data](../data/ci_events.csv))._
+_As of 14 Dec 2026. 'How to compete' is written for a hypothetical mid-tier challenger. Strengths and gaps are analyst judgements based on the tracked public events ([data](../data/ci_events.csv))._
 
 
 ## Accenture
@@ -23,7 +23,7 @@ _As of 13 Dec 2026. 'How to compete' is written for a hypothetical mid-tier chal
 | **Flagship AI assets** | HyperVault AI infrastructure (100MW with OpenAI); Claude business unit; Gemini Enterprise across its portfolio |
 | **Key moves** | Weatherford outcome-based AI renewal (Aug-25); ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge, Rezolve Ai agentic commerce and SKF AI-led contract (May); Anthropic Global Premier Partner and $2.4B AI run-rate cited at the AGM (Jun); ABB AI network deal and plan for up to 8,900 forward-deployed engineers (Jul); Best Buy GCC (Oct); Enterprise AI Study (Nov) |
 | **Tracked event IDs** | TCS-001, TCS-002, TCS-003, TCS-004, TCS-005, TCS-006, TCS-007, TCS-008, TCS-009, TCS-010, TCS-011, TCS-014, TCS-015, TCS-016, TCS-017, TCS-018, TCS-020, TCS-021 |
-| **Strengths** | Broadest bench of model partners; AI revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise |
+| **Strengths** | Joint-broadest bench of model partners (five, with Cognizant); AI revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise |
 | **Gaps / watch-outs** | Headline growth is slow (~2.8% YoY in constant currency in Q2 FY27); so many partners risks diluting focus |
 | **How to compete** | Present breadth as complexity. Lead with one deep, certified platform partnership and a named team the client can meet |
 

@@ -229,6 +229,7 @@ def test_database_fields_are_complete_and_in_the_schema():
     for r in rows:
         assert r["company"] in COMPANIES, r["event_id"]
         assert r["counterparty_type"] in COUNTERPARTY_TYPES, r["event_id"]
+        assert bool(r["counterparty"].strip()) == bool(r["counterparty_type"].strip()), f"{r['event_id']}: counterparty and its type must both be set or both be blank"
         assert r["date_precision"] in ("Day", "Reported"), r["event_id"]
         assert r["source_tier"] in ("Primary", "Secondary"), r["event_id"]
         assert r["validation_status"] == "Verified", r["event_id"]

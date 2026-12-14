@@ -46,6 +46,8 @@ Result of the 22 Nov review: 79 events, all verified against their source. The a
 
 **13 Dec 2026 review.** 13 of the 28 queued events were approved after checking each against its source; 15 stay in the queue for the next review. Several were corrected first: announcement dates instead of later news dates (for example Accenture–Reflection, Infosys–Cognition, TCS–Weatherford, TCS–Rezolve Ai), the company's own release as the source where one exists, and the SKF contract reclassified as a client deal. The Accenture–Jio venture is recorded as an investment of Accenture's $240M share. Result: 105 events.
 
+**14 Dec 2026 check.** Accenture now matches TCS on frontier-lab partners (adding Reflection), so the findings say TCS and Cognizant jointly have the widest model bench (five model, cloud and chip partners each). CTS-014 is Cognizant's own learning centre, so its counterparty type was cleared; a test now requires a counterparty and its type to be set together.
+
 Every removal, merge and rejection is listed in `data/retired_ids.csv`. Event IDs are assigned in the order events are found, not by date. One ID (WIP-012) was used twice before the ID-allocation fix of Nov 2026; both items were rejected and the log records both. New IDs are now allocated across the database, the review queue and the retired log, and a test checks that no ID appears twice.
 
 ## 6. Refresh cadence

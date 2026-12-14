@@ -4,7 +4,7 @@
 An end-to-end competitive intelligence (CI) workflow. It uses an LLM to pull **launches, partnerships, acquisitions and AI disclosures** from public news, checks every event against its source, and turns the result into a **competitor database, battle cards and an interactive dashboard**.
 
 **Competitors tracked (8):** Accenture · TCS · Infosys · Wipro · HCLTech · Cognizant · Capgemini · Tech Mahindra
-**Window:** Jun 2025 – Dec 2026 · **Events:** 105 verified against their source, 15 awaiting analyst approval (updated 13 Dec 2026) · **Every event links to its source**
+**Window:** Jun 2025 – Dec 2026 · **Events:** 105 verified against their source, 15 awaiting analyst approval (updated 14 Dec 2026) · **Every event links to its source**
 
 🔗 **Live dashboard:** https://lokpriye96.github.io/ai-ci-tracker/  
 ➡️ **Next: Project 2, Market analytics:** https://lokpriye96.github.io/genai-services-market-analytics/
@@ -21,11 +21,11 @@ In 2026 every IT services firm says it is "AI-first". A CI or strategy team need
 2. **Who is allied with which model labs and platforms** (OpenAI, Anthropic, Google, Microsoft…)?
 3. **What does it mean** for positioning, deal pursuit and the next 90 days?
 
-## Key findings (as of 13 Dec 2026)
+## Key findings (as of 14 Dec 2026)
 
 | # | Finding | So what |
 |---|---|---|
-| 1 | **Access to frontier models is table stakes.** 5 of 8 firms announced both an OpenAI and an Anthropic tie-up; TCS has the widest model bench. | The edge has moved from *access* to *certified delivery capacity*. |
+| 1 | **Access to frontier models is table stakes.** 5 of 8 firms announced both an OpenAI and an Anthropic tie-up; TCS and Cognizant have the widest model benches (five partners each). | The edge has moved from *access* to *certified delivery capacity*. |
 | 2 | **Talent is the product.** Cognizant has committed 25k people each to Claude and OpenAI and 18k to Gemini; TCS plans up to 8,900 forward-deployed engineers; Wipro has 1,500; Capgemini runs "Outcome Deployed Engineer" pods. | Expect AI sold as named pods priced on outcomes. |
 | 3 | **Two M&A playbooks.** Global majors buy scale (Capgemini–WNS $3.3B); Indian majors buy vertical tuck-ins. | WNS alone is worth more than every disclosed Indian acquisition in the tracker combined. |
 | 4 | **Captive takeovers win deals.** HCLTech and TCS took over client GCCs in 2026; Infosys is building one for Truist. | GCC leaders now face offers to absorb their centres. |
