@@ -368,3 +368,25 @@ Every automated or manual run is recorded here.
   - [Verified] TEM-024 Tech Mahindra: Tech Mahindra and HPE partner for enterprise agentic AI (https://techgenyz.com/artificial-intelligence/tech-mahindra-partnership/)
   - [Needs review] TCS-031 TCS: TCS debuts Payer Competitive Intelligence agentic AI (https://www.newsbytesapp.com/news/science/tcs-debuts-payer-competitive-intelligence-agentic-ai-at-aws-reinvent/tldr)
   - [Rejected] Capgemini: Capgemini launches generative AI methodology for protein engineering - event before tracking window
+
+## Analyst review 2026-12-14
+- Review queue tidy: 19 repeat(s) removed, logged in data/retired_ids.csv
+  - [Removed] WIP-018: Duplicate of published event WIP-019: bp moves its core finance operations and ~3,000 staff to Wipro
+  - [Removed] TCS-022: Duplicate of published event TCS-014: TCS wins multi-year ABB deal to run global network operations with AI
+  - [Removed] TCS-023: Duplicate of published event TCS-015: TCS plans up to 8,900 forward-deployed AI engineers and eyes AI acquisitions
+  - [Removed] TCS-024: Duplicate of published event TCS-007: TCS annualised AI revenue reaches $3.1B (>10% of revenue)
+  - [Removed] TCS-025: Headline is about HCLTech, not TCS
+  - [Removed] TCS-026: Duplicate of published event TCS-007: TCS annualised AI revenue reaches $3.1B (>10% of revenue)
+  - [Removed] INF-022: Duplicate of published event INF-003: Infosys unveils 'AI First Value Framework' ($300B+ opportunity)
+  - [Removed] TCS-028: Duplicate of queue row TCS-027: TCS wins multi-year AI IT transformation deal from Agfa
+  - [Removed] HCL-022: Duplicate of published event HCL-011: HCLTech's annualised 'Advanced AI' revenue reaches $876M
+  - [Removed] CTS-022: Duplicate of published event CTS-018: Tyro picks Cognizant for a three-year data and agentic AI programme
+  - [Removed] CAP-017: Duplicate of published event CAP-003: Capgemini: GenAI/agentic >10% of Q4 bookings
+  - [Removed] TCS-029: Duplicate of published event TCS-018: TCS chairman cites $2.4B annualised AI revenue for Q4 FY26
+  - [Removed] HCL-023: Duplicate of queue row HCL-020: HCLTech explores USD 500 million AI and deeptech fund
+  - [Removed] TEM-021: Duplicate of published event TEM-014: Tech Mahindra launches a Forward Deployed Engineering unit of 2,000+ AI engineers
+  - [Removed] HCL-024: Duplicate of published event HCL-011: HCLTech's annualised 'Advanced AI' revenue reaches $876M
+  - [Removed] HCL-025: Duplicate of published event HCL-005: HCLTech wins $1.14B AI operating-model deal
+  - [Removed] TEM-022: Duplicate of published event TEM-014: Tech Mahindra launches a Forward Deployed Engineering unit of 2,000+ AI engineers
+  - [Removed] TEM-023: Duplicate of queue row TEM-015: Tech Mahindra Announces Project Helix and AI Vision at AI Day
+  - [Removed] TEM-024: Duplicate of queue row TEM-017: Tech Mahindra Partners with HPE for Agentic AI Solutions

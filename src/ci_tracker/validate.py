@@ -69,6 +69,10 @@ def validate_event(ev: dict, today: date | None = None) -> dict:
     if not company:
         hard.append("company not in tracked list")
     ev["company"] = company or ev.get("company", "")
+    other = other_company_in_headline(ev) if company else None
+    if other:
+        # e.g. an article comparing TCS and HCLTech: the HCLTech news must not be filed under TCS
+        hard.append(f"headline is about {other}, not {company}")
 
     if ev.get("event_type") not in EVENT_TYPES:
         hard.append(f"unknown event_type '{ev.get('event_type')}'")
@@ -126,42 +130,155 @@ def validate_event(ev: dict, today: date | None = None) -> dict:
 ONE_OFF_TYPES = {"Acquisition", "Investment", "Divestiture"}
 
 
-def is_duplicate(ev: dict, existing: list[dict], window_days: int = 30) -> bool:
-    """Same company + type + counterparty (or near-identical headline) within N days.
+# words too common in this domain to tell two announcements apart
+_GENERIC = {"ai", "agentic", "genai", "generative", "new", "enterprise", "enterprises", "global", "unit",
+            "engineering", "platform", "services", "deal", "multi", "year", "launches", "launch",
+            "partners", "partner", "partnership", "announces", "unveils", "reports", "revenue", "s",
+            "help", "helps", "q1", "q2", "q3", "q4"}
 
-    Two rules ignore the date window: a deal (acquisition, investment, divestiture) with the
-    same counterparty happens once, so a later article that mentions it again is a repeat;
-    and one source article with the same counterparty is one announcement, counted once."""
+
+def _cp_aliases(cp: str) -> set[str]:
+    """'Hewlett Packard Enterprise (HPE)' -> {'hewlett packard enterprise', 'hpe'} (name, bracket, initials)."""
+    out = set()
+    for part in re.split(r"[()]", (cp or "").lower()):
+        p = re.sub(r"[^a-z0-9 ]+", " ", part).split()
+        if p:
+            out.add(" ".join(p))
+            if len(p) >= 2:
+                out.add("".join(w[0] for w in p))
+    return {a for a in out if len(a) >= 2}
+
+
+def _same_cp(a: str, b: str) -> bool:
+    return any(x == y or (min(len(x), len(y)) >= 4 and (x in y or y in x))
+               for x in _cp_aliases(a) for y in _cp_aliases(b))
+
+
+def _money_m(r: dict) -> set[int]:
+    """USD amounts in the headline and summary, in $M ('$3.1 billion' -> 3100)."""
+    s = f"{r.get('headline', '')} {r.get('summary', '')}".lower()
+    out = set()
+    for m in re.finditer(r"(?:\$|usd|us\$)\s?([\d.,]+)\s*(billion|bn|b|million|mn|m)\b", s):
+        try:
+            v = float(m.group(1).replace(",", "").rstrip("."))
+        except ValueError:
+            continue
+        out.add(round(v * (1000 if m.group(2).startswith("b") else 1)))
+    return out
+
+
+def _bigrams(r: dict) -> set[tuple[str, str]]:
+    company_words = set(_words(str(r.get("company", ""))))
+    w = [t.strip(".") for t in _words(f"{r.get('headline', '')} {r.get('summary', '')}")]
+    skip = _STOP | company_words
+    return {(x, y) for x, y in zip(w, w[1:])
+            if x and y and x not in skip and y not in skip and not {x, y} <= _GENERIC}
+
+
+def _value(r: dict) -> float | None:
+    try:
+        v = float(r.get("deal_value_usd_m") or 0)
+    except (TypeError, ValueError):
+        return None
+    return v or None
+
+
+def is_duplicate(ev: dict, existing: list[dict], window_days: int = 30) -> bool:
+    """True when `ev` repeats an announcement already in `existing` (same company only).
+
+    - a deal (acquisition, investment, divestiture) with the same counterparty happens once;
+    - one source article with the same counterparty is one announcement;
+    - a priced deal with the same counterparty and the same USD value is one deal, at any date;
+    - same counterparty within 30 days, whatever type the model gave it ('Deal' vs 'Partnership');
+      counterparty names match on full name, bracketed short name or initials (HPE);
+    - two financial disclosures within 10 days are one results release, or within 90 days
+      when they quote the same USD figure ($876M);
+    - near-identical headline, or same type with matching summaries, within the window;
+    - within 7 days, at least three shared distinctive two-word phrases ('forward deployed'),
+      or, same type within 3 days, two phrases found in no other event ('project helix')."""
     try:
         d = datetime.strptime(ev["event_date"], "%Y-%m-%d").date()
     except (KeyError, ValueError, TypeError):
         return False
-    cp = (ev.get("counterparty") or "").lower().split(" (")[0].strip()
+    cp = ev.get("counterparty") or ""
     head = set(_words(ev.get("headline", "")))
-    for old in existing:
-        if old.get("company") != ev.get("company"):
-            continue
+    pool = [o for o in existing if o.get("company") == ev.get("company")]
+    phrase_df: dict = {}
+    for o in pool + [ev]:
+        for b in _bigrams(o):
+            phrase_df[b] = phrase_df.get(b, 0) + 1
+    ev_phrases = _bigrams(ev)
+    ev_money = _money_m(ev)
+    for old in pool:
         try:
             od = datetime.strptime(str(old["event_date"]), "%Y-%m-%d").date()
         except (KeyError, ValueError):
             continue
-        old_cp = str(old.get("counterparty") or "").lower().split(" (")[0].strip()
-        same_cp = cp and old_cp and (cp in old_cp or old_cp in cp)
+        gap = abs((od - d).days)
+        same_cp = bool(cp and old.get("counterparty") and _same_cp(cp, str(old.get("counterparty"))))
+        same_type = old.get("event_type") == ev.get("event_type")
+        same_url = bool(ev.get("source_url")) and ev.get("source_url") == old.get("source_url")
         if same_cp and ev.get("event_type") in ONE_OFF_TYPES and old.get("event_type") in ONE_OFF_TYPES:
             return True
-        if same_cp and ev.get("source_url") and ev.get("source_url") == old.get("source_url"):
+        if same_cp and same_url:
             return True
-        if abs((od - d).days) > window_days:
+        if same_cp and _value(ev) and (_value(ev) == _value(old) or ev_money & _money_m(old)):
+            return True   # a priced deal with one client is signed once, whenever an article repeats it
+        if same_type and ev.get("event_type") == "Financial disclosure" and (
+                gap <= 10 or (gap <= 90 and ev_money & _money_m(old))):
+            return True
+        if gap > window_days:
             continue
+        if same_cp:
+            return True
         old_head = set(_words(str(old.get("headline", ""))))
         overlap = len(head & old_head) / max(1, len(head | old_head))
-        same_type = old.get("event_type") == ev.get("event_type")
-        same_url = ev.get("source_url") and ev.get("source_url") == old.get("source_url")
         summ_a = set(_words(ev.get("summary", ""))) - _STOP
         summ_b = set(_words(str(old.get("summary", "")))) - _STOP
         summ_overlap = len(summ_a & summ_b) / max(1, min(len(summ_a), len(summ_b)))
-        if (same_cp and same_type) or overlap > 0.6 or (same_url and same_type):
+        if overlap > 0.6 or (same_url and same_type):
             return True
-        if same_type and abs((od - d).days) <= 14 and summ_overlap >= 0.5:
+        if same_type and gap <= 14 and summ_overlap >= 0.5:
+            return True
+        shared = {b for b in ev_phrases & _bigrams(old) if phrase_df.get(b, 0) <= 4}
+        if gap <= 7 and len(shared) >= 3:
+            return True
+        if same_type and gap <= 3 and len({b for b in shared if phrase_df.get(b, 0) <= 2}) >= 2:
             return True
     return False
+
+
+def other_company_in_headline(ev: dict) -> str | None:
+    """Name of another tracked competitor the headline is about, when it never names `ev`'s own company."""
+    head = str(ev.get("headline", ""))
+    def named(aliases):
+        return any(re.search(rf"(?<![A-Za-z]){re.escape(a)}(?![A-Za-z])", head,
+                             0 if a.isupper() else re.I) for a in aliases)
+    if named(COMPANIES.get(ev.get("company"), [])):
+        return None
+    for company, aliases in COMPANIES.items():
+        if company != ev.get("company") and named(aliases):
+            return company
+    return None
+
+
+def queue_repeats(queue: list[dict], db: list[dict]) -> dict[str, str]:
+    """Undecided review-queue rows that repeat a published event or an earlier queue row,
+    or that belong to another competitor. Returns {event_id: reason}. Rows that already
+    carry an analyst decision or note (including 'Not applied: ...') are left for the analyst."""
+    out, seen = {}, []
+    for row in queue:
+        if (row.get("decision") or "").strip() or (row.get("analyst_note") or "").strip():
+            seen.append(row)
+            continue
+        other = other_company_in_headline(row)
+        match = next((o for o in db if is_duplicate(row, [o])), None) or \
+            next((o for o in seen if is_duplicate(row, [o])), None)
+        if other:
+            out[row["event_id"]] = f"Headline is about {other}, not {row.get('company')}"
+        elif match:
+            where = "published event" if match in db else "queue row"
+            out[row["event_id"]] = f"Duplicate of {where} {match['event_id']}: {match.get('headline', '').strip()}"
+        else:
+            seen.append(row)
+    return out

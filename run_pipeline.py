@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 from ci_tracker.collect import Article, collect_all, fetch_text  # noqa: E402
 from ci_tracker.extract import extract_events  # noqa: E402
 from ci_tracker.validate import canonical_company, is_duplicate, validate_event  # noqa: E402
+from ci_tracker.queue_hygiene import prune_queue  # noqa: E402
 
 try:
     from dotenv import load_dotenv
@@ -216,6 +217,12 @@ def main() -> None:
     if rejected:
         append_csv(REJECTED, rejected, ["company", "event_date", "event_type", "headline",
                                         "source_url", "checks"])
+    tidy = prune_queue(REVIEW, DB, RETIRED)
+    if tidy:
+        print("\n".join(tidy))
+        if not args.demo:
+            with (ROOT / "outputs" / "run_log.md").open("a", encoding="utf-8") as f:
+                f.write("\n".join(tidy) + "\n")
     print("Done. Rebuild outputs with:  python build_outputs.py")
 
 

@@ -195,7 +195,8 @@ def test_apply_review_publishes_approved_and_blocks_bad_rows(tmp_path, monkeypat
     same_article = dict(good, event_id="TEST-002", headline="Second event, same article")
     reused = dict(good, event_id="TEST-003", source_url=db[0]["source_url"])
     bad = dict(good, decision="Reject", event_id="TEST-004", analyst_note="Mislabelled company")
-    waiting = dict(good, decision="", event_id="TEST-005", source_url="https://example.com/other")
+    waiting = dict(good, decision="", event_id="TEST-005", source_url="https://example.com/other",
+                   event_type="Launch", headline="Unrelated launch still waiting for review")
     q_fields = ["decision", "analyst_note"] + db_fields
     with (tmp_path / "review_queue.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=q_fields, extrasaction="ignore")
@@ -239,3 +240,82 @@ def test_database_fields_are_complete_and_in_the_schema():
         if r["deal_value_usd_m"]:
             assert r["value_note"].strip(), f"{r['event_id']}: value without a note"
 
+
+
+# --- repeats that slipped through before 14 Dec 2026 (real cases from the review queue) ---
+
+def _ev(**kw):
+    base = {"company": "Tech Mahindra", "event_date": "2026-12-09", "event_type": "Partnership",
+            "counterparty": "", "headline": "", "summary": "", "source_url": "https://a.example/1",
+            "deal_value_usd_m": ""}
+    base.update(kw)
+    return base
+
+
+def test_counterparty_initials_and_other_type_are_one_announcement():
+    old = _ev(counterparty="HPE", headline="Tech Mahindra Partners with HPE for Agentic AI Solutions")
+    new = _ev(counterparty="Hewlett Packard Enterprise (HPE)", source_url="https://b.example/2",
+              headline="Tech Mahindra and HPE partner for enterprise agentic AI")
+    assert is_duplicate(new, [old])
+    deal = _ev(company="TCS", event_type="Deal / GCC", counterparty="Agfa-Gevaert Group",
+               headline="TCS wins multi-year AI IT transformation deal from Agfa")
+    part = _ev(company="TCS", event_type="Partnership", counterparty="Agfa-Gevaert Group",
+               source_url="https://b.example/3", headline="TCS secures agreement with Agfa-Gevaert")
+    assert is_duplicate(part, [deal])
+
+
+def test_results_release_reported_twice_is_one_event():
+    old = _ev(company="TCS", event_type="Financial disclosure", event_date="2026-10-08",
+              headline="TCS annualised AI revenue reaches $3.1B")
+    new = _ev(company="TCS", event_type="Financial disclosure", event_date="2026-10-12",
+              headline="TCS Announces Annualised AI Revenue Reaching $3.1 Billion")
+    later = _ev(company="HCLTech", event_type="Financial disclosure", event_date="2026-12-04",
+                headline="HCLTech reports $876M annualized advanced AI revenue")
+    first = _ev(company="HCLTech", event_type="Financial disclosure", event_date="2026-10-12",
+                headline="HCLTech's annualised 'Advanced AI' revenue reaches $876M")
+    assert is_duplicate(new, [old]) and is_duplicate(later, [first])
+
+
+def test_same_priced_deal_months_later_is_a_repeat():
+    old = _ev(company="HCLTech", event_type="Deal / GCC", event_date="2026-07-03", deal_value_usd_m="1140",
+              counterparty="Europe-HQ Fortune Global 50 firm (reported as Mercedes-Benz)",
+              headline="HCLTech wins $1.14B AI operating-model deal")
+    new = _ev(company="HCLTech", event_type="Client proof point", event_date="2026-10-12",
+              deal_value_usd_m="1140.0", counterparty="Mercedes-Benz",
+              headline="HCLTech secures USD 1.14 billion contract with Mercedes-Benz")
+    assert is_duplicate(new, [old])
+
+
+def test_distinctive_phrases_catch_reworded_launch():
+    old = _ev(event_type="Launch", event_date="2026-12-07",
+              headline="Tech Mahindra launches a Forward Deployed Engineering unit of 2,000+ AI engineers",
+              summary="New unit embeds 2,000+ AI-native engineers within client organisations.")
+    new = _ev(event_type="Launch", event_date="2026-12-07", source_url="https://b.example/4",
+              headline="Tech Mahindra launches 2,000-strong AI engineering unit",
+              summary="A forward-deployed engineering unit of over 2,000 AI-native specialists embedded within client organisations.")
+    other = _ev(event_type="Launch", event_date="2026-12-08", source_url="https://c.example/5",
+                headline="Tech Mahindra launches agentic AI platform on AWS",
+                summary="A platform for enterprises to build and run agents on AWS.")
+    assert is_duplicate(new, [old]) and not is_duplicate(other, [old])
+
+
+def test_news_about_another_competitor_is_rejected():
+    ev = {"company": "TCS", "event_date": "2026-10-12", "date_precision": "Day", "event_type": "Partnership",
+          "counterparty": "Anthropic", "counterparty_type": "AI lab",
+          "headline": "HCLTech and Anthropic Form Global Premier Partnership for Agentic AI",
+          "summary": "x", "strategic_theme": "Agentic AI", "source_url": "https://www.businesstoday.in/x",
+          "evidence_quote": "", "confidence": "High"}
+    out = validate_event(ev, TODAY)
+    assert out["validation_status"] == "Rejected" and "about HCLTech" in out["checks"]
+
+
+def test_queue_repeats_keep_first_and_decided_rows():
+    from ci_tracker.validate import queue_repeats
+    db = [_ev(event_id="TEM-014", event_type="Launch", event_date="2026-12-07",
+              headline="Tech Mahindra launches Project Helix", summary="Project Helix growth programme at AI Day")]
+    q = [_ev(event_id="TEM-030", event_type="Launch", event_date="2026-12-08", source_url="https://q/1",
+             headline="Tech Mahindra unveils Project Helix at AI Day", summary="Project Helix growth at AI Day"),
+         _ev(event_id="TEM-031", decision="Approve", event_type="Launch", event_date="2026-12-08",
+             source_url="https://q/2", headline="Tech Mahindra unveils Project Helix", summary="Project Helix")]
+    out = queue_repeats(q, db)
+    assert list(out) == ["TEM-030"] and "TEM-014" in out["TEM-030"]

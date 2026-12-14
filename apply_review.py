@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 from ci_tracker.config import COMPANIES, EVENT_TYPES, STRATEGIC_THEMES  # noqa: E402
+from ci_tracker.queue_hygiene import prune_queue  # noqa: E402
 
 DB = ROOT / "data" / "ci_events.csv"
 REVIEW = ROOT / "data" / "review_queue.csv"
@@ -115,6 +116,13 @@ def main() -> int:
         lines += [f"  - [Not applied] {r['event_id']}: {r['analyst_note']}" for r in held]
         with RUN_LOG.open("a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
+    # an approval can make other waiting rows repeats of it: take those out too
+    tidy = prune_queue(REVIEW, DB, RETIRED)
+    if tidy:
+        print("\n".join(tidy))
+        with RUN_LOG.open("a", encoding="utf-8") as f:
+            f.write(("" if approved or rejected or held else f"\n## Analyst review {date.today().isoformat()}\n")
+                    + "\n".join(tidy) + "\n")
     return 0
 
 
