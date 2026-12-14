@@ -23,6 +23,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Runs are queued one at a time (concurrency group); a queued run must start from what the
+      # previous run committed, not from the commit that triggered it, or their commits would clash.
+      - name: Start from the latest main
+        run: git pull --ff-only origin main
 
       - uses: actions/setup-python@v5
         with:
