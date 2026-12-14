@@ -43,6 +43,20 @@ def _data_updated():
 UPDATED = _data_updated()
 
 
+
+def _normalise_xlsx(path):
+    """Make the workbook byte-identical when its content is unchanged: openpyxl stamps the save time
+    into docProps/core.xml and every zip entry, so each rebuild looked like a new file and was re-committed."""
+    import zipfile
+    stamp = datetime.strptime(_data_updated(), "%d %b %Y").strftime("%Y-%m-%dT00:00:00Z")
+    with zipfile.ZipFile(path) as z:
+        items = [(i.filename, z.read(i.filename)) for i in z.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in items:
+            if name == "docProps/core.xml":
+                data = re.sub(rb"(<dcterms:(?:created|modified)[^>]*>)[^<]*(<)", lambda m: m.group(1) + stamp.encode() + m.group(2), data)
+            z.writestr(zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
+
 def review_queue() -> list[dict]:
     """Events found by the pipeline that are still waiting for the analyst's decision."""
     path = ROOT / "data" / "review_queue.csv"
@@ -327,6 +341,7 @@ def build_excel(rows: list[dict]) -> Path:
     out = ROOT / "outputs/CI_Tracker.xlsx"
     out.parent.mkdir(exist_ok=True)
     wb.save(out)
+    _normalise_xlsx(out)
     return out
 
 
