@@ -17,6 +17,8 @@ from browser import block_analytics, launch  # noqa: E402
 
 WIDTHS = [360, 390, 768, 1024, 1440]
 VIEWS = ["overview", "brief", "evidence"]
+# Each view is also checked with a wide fallback font, as a visitor (or GitHub's runner) without Inter would see it.
+FONTS = [None, '"DejaVu Sans", "Liberation Sans", Arial, sans-serif']
 PROBE = """() => {
  const vis = e => e.offsetParent !== null, out = [];
  document.querySelectorAll('svg').forEach(sv => {
@@ -49,32 +51,39 @@ async def main():
     except ImportError:
         print("layout check skipped: Playwright not installed")
         return
-    url = (ROOT / "docs" / "index.html").as_uri()
+    import tempfile
+    page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    tmp = Path(tempfile.mkdtemp())
     problems = []
     async with async_playwright() as p:
         b = await launch(p)
-        for scheme in ("light", "dark"):
+        for font in FONTS:
+          for scheme in ("light", "dark"):
             for w in WIDTHS:
                 pg = await b.new_page(viewport={"width": w, "height": 900}, color_scheme=scheme)
                 errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
                 await block_analytics(pg)
-                await pg.goto(url)
+                html = page if not font else page.replace("</head>", f"<style>body, svg text {{ font-family: {font} !important; }}</style></head>", 1)
+                f = tmp / ("wide.html" if font else "index.html")
+                f.write_text(html, encoding="utf-8")
+                await pg.goto(f.as_uri())
                 await pg.wait_for_timeout(500)
+                tag = f"{scheme} {w}px" + (" wide-font" if font else "")
                 for v in VIEWS:
                     btn = pg.locator(f'[data-view="{v}"]').first
                     if await btn.count():
                         await btn.click()
                         await pg.wait_for_timeout(300)
-                    problems += [f"{scheme} {w}px {v}: {x}" for x in await pg.evaluate(PROBE)]
-                problems += [f"{scheme} {w}px: script error {e}" for e in errs]
+                    problems += [f"{tag} {v}: {x}" for x in await pg.evaluate(PROBE)]
+                problems += [f"{tag}: script error {e}" for e in errs]
                 await pg.close()
         await b.close()
     for x in problems:
         print(x)
     if problems:
         sys.exit(f"layout check FAILED: {len(problems)} problem(s)")
-    print(f"layout check passed: {len(WIDTHS)} widths x {len(VIEWS)} views x light/dark")
+    print(f"layout check passed: {len(WIDTHS)} widths x {len(VIEWS)} views x light/dark x 2 fonts")
 
 
 if __name__ == "__main__":
