@@ -429,3 +429,24 @@ Every automated or manual run is recorded here.
   - [Verified] TCS-033 TCS: TCS launches HyperVault AI infrastructure business with TPG (https://cio.economictimes.indiatimes.com/news/artificial-intelligence/tcs-aims-to-be-worlds-largest-ai-tech-firm/131175337)
   - [Verified] WIP-024 Wipro: Wipro reports mixed financial results for December 2025 quarter (https://finance.yahoo.com/news/wipro-wit-bets-ai-agents-121704684.html)
   - [Verified] TEM-025 Tech Mahindra: Tech Mahindra launches new AI-focused engineering initiative (https://www.moneycontrol.com/news/business/markets/tech-mahindra-stock-rating-brokerages-eye-ai-led-growth-margin-expansion-after-20-rally-this-year-14098410.html)
+
+## Run 2026-12-21 10:48 UTC
+- Trigger: GitHub Actions · run 50782478139
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 29 · LLM errors: 0
+- Candidate events: 13 → verified 6, needs review 0, rejected 1, duplicates skipped 6
+  - Collected: Accenture: 10 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: TCS: 10 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Infosys: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Wipro: 1 event-like via GDELT, 1 kept, 1 with article text
+  - Collected: HCLTech: 12 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Capgemini: 7 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Tech Mahindra: 9 event-like via Bing News, 4 kept, 3 with article text
+  - [Verified] ACN-016 Accenture: Accenture launches 22 specialized AI agents for app development (https://www.crn.com/news/ai/2026/accenture-s-22-ai-agents-show-where-managed-services-is-headed)
+  - [Verified] ACN-017 Accenture: Accenture reports first-quarter fiscal 2027 financial results (https://www.crn.com/news/ai/2026/accenture-s-22-ai-agents-show-where-managed-services-is-headed)
+  - [Verified] WIP-025 Wipro: Wipro Releases AI Proof Research Survey Report (https://news.webindia123.com/news/Articles/Business/20261217/4534041.html)
+  - [Verified] CTS-023 Cognizant: Cognizant launches Agent Optimization for Google Cloud's Gemini for CX (https://finance.yahoo.com/technology/ai/articles/cognizant-collaborates-google-cloud-bring-170000993.html)
+  - [Verified] CTS-024 Cognizant: Cognizant and VodafoneThree partner for AI services in UK (https://www.thehindubusinessline.com/info-tech/cognizant-vodafonethree-partner-to-deliver-ai-services-for-uk-enterprises/article71827047.ece)
+  - [Verified] CAP-018 Capgemini: Capgemini subsidiary modernizes MBRHE cloud platform (https://www.prnewswire.com/news-releases/mohammed-bin-rashid-housing-establishment-builds-a-unified-cloud-and-ai-ready-foundation-for-citizen-services-with-cloud4c-part-of-capgemini-302968839.html)
+  - [Rejected] TCS: Accenture reports Q1FY27 revenue of $19.43 billion - headline is about Accenture, not TCS
