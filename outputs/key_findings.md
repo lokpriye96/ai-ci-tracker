@@ -23,10 +23,10 @@ _As of 14 Dec 2026._
 - **Evidence:** HCLTech bought Guardian's India GCC for $10.5M with a 7-year deal [HCL-008]. TCS is taking over Best Buy's India GCC [TCS-008]. Infosys is building Truist's GCC [INF-009]. Wipro is taking over bp's finance operations and about 3,000 staff [WIP-019].
 - **So what:** 2 of 8 firms took over a client GCC in 2026 (HCLTech, TCS); Infosys is building one for Truist, and Wipro is absorbing bp's finance team. Clients' GCC leaders now face providers offering to absorb their centres. This is a key watch area for GCC-focused intelligence teams.
 
-### 5. Firms are racing to disclose AI revenue, but the numbers can't be compared directly
+### 5. Firms are racing to disclose AI services revenue, but the numbers can't be compared directly
 
 - **Evidence:** TCS: $3.1B annualised, more than 10% of revenue [TCS-007]. HCLTech: 'Advanced AI' up from $620M to $876M annualised in two quarters [HCL-003, HCL-011]. Infosys: 10.5% of quarterly revenue in Sep-26, up from 5.5% in Dec-25 [INF-011, INF-002]. Capgemini: more than 10% of Q4 2025 bookings [CAP-003].
-- **So what:** Each firm defines 'AI revenue' differently: run-rate, bookings or a share of the quarter. Normalise the definitions before benchmarking, or the league table misleads.
+- **So what:** Each firm defines 'AI services revenue' differently: run-rate, bookings or a share of the quarter. Normalise the definitions before benchmarking, or the league table misleads.
 
 ### 6. Sovereign and India-built AI is a new axis of competition
 
@@ -39,5 +39,5 @@ _As of 14 Dec 2026._
 - Whether Wipro, Capgemini or Tech Mahindra announce a frontier-lab alliance (no OpenAI or Anthropic tie-up tracked for any of them)
 - Accenture's planned ~$5B of further acquisitions in FY27: IAV (70%, with Volkswagen) is the first large one; which AI targets follow [ACN-005, ACN-012]
 - Cognizant's first deployment-ready Frontier cohort (Q4 2026) and named client results [CTS-005]
-- Q3 FY27 results (Jan 2027): AI revenue disclosures from TCS, Infosys and HCLTech [TCS-007, INF-011, HCL-011]
+- Q3 FY27 results (Jan 2027): AI services revenue disclosures from TCS, Infosys and HCLTech [TCS-007, INF-011, HCL-011]
 - Cognizant's Wizeline integration and Accenture's Qantas transition: early tests of AI-era outsourcing [CTS-011, ACN-009]

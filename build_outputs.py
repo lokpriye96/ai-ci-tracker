@@ -326,7 +326,7 @@ def build_excel(rows: list[dict]) -> Path:
         "counterparty_type": "Category of counterparty (frontier model lab, hyperscaler, client, etc.).",
         "headline / summary": "Analyst-written in own words (no copied text).",
         "strategic_theme": "Fixed taxonomy used for the heat map (see Themes sheet).",
-        "deal_value_usd_m": "USD millions, only when stated in USD: the deal value for acquisitions, stakes and contracts, or the disclosed figure for financial disclosures (e.g. annualised AI revenue). Other currencies stay in value_note.",
+        "deal_value_usd_m": "USD millions, only when stated in USD: the deal value for acquisitions, stakes and contracts, or the disclosed figure for financial disclosures (e.g. annualised AI services revenue). Other currencies stay in value_note.",
         "source_tier": "Primary = company newsroom, wire service, exchange filing or a verbatim republication of a company release; Secondary = business/trade media.",
         "validation_status": "Verified = analyst approved the event after checking its source ; only approved events enter this file.",
         "confidence": "High / Medium / Low: clarity and specificity of the source.",

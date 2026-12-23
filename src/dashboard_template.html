@@ -189,8 +189,7 @@
   .key.me { background: var(--accent); } .key.peer { border: 1.5px solid var(--text-muted); } .key.cm { border: 2.5px solid var(--cmp); }
   .bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   @media (max-width: 860px) { .bgrid { grid-template-columns: 1fr; gap: 0; } }
-  .ptiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  @media (max-width: 560px) { .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ptiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }  /* columns follow the card width so a partner name is never cut */
   .ptile { border: 1px dashed var(--border); background: transparent; border-radius: 10px; padding: 9px 10px; text-align: left; font: inherit; color: var(--text-muted);
            display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .ptile.on { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); cursor: pointer; transition: transform .12s; }
@@ -461,7 +460,7 @@
     </details>
     <a class="card nextcard" id="nextP2" href="https://lokpriye96.github.io/genai-services-market-analytics/?ref=p1-dashboard" target="_blank" rel="noopener">
       <span><span class="eyebrow">Next · Project 2</span><b>What shows up as revenue</b>
-      <span class="sub">The same eight firms: market sizing, AI revenue pool, positioning and 2030 scenarios</span></span>
+      <span class="sub">The same eight firms: market sizing, AI services revenue pool, positioning and 2030 scenarios</span></span>
       <span class="go">Open Project 2 ↗</span>
     </a>
   </section>
@@ -642,7 +641,7 @@ const FVIZ = [
     big: () => COS.filter(c => byCo(c).some(r => r.strategic_theme === 'GCC / captive takeover')).length + ' of ' + COS.length,
     sub: 'firms used a GCC takeover or build to win a deal',
     viz: () => dots(c => byCo(c).some(r => r.strategic_theme === 'GCC / captive takeover'), '✓ = took over or is building a client’s GCC') },
-  { s: 'AI revenue has no common yardstick',
+  { s: 'AI services revenue has no common yardstick',
     big: () => '3 yardsticks', sub: 'used by the 4 firms that put a number on AI',
     viz: () => `<div class="ys">${[['TCS', '$3.1B', 'annual run-rate'], ['HCLTech', '$876M', "'Advanced AI' run-rate"], ['Infosys', '10.5%', 'of revenue'], ['Capgemini', '>10%', 'of bookings']]
       .map(([c, v, u]) => `<div class="y" data-co="${c}"><span class="yc">${c}</span><b>${v}</b><span class="yu">${u}</span></div>`).join('')}</div>` },

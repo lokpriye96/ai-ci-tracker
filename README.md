@@ -4,7 +4,7 @@
 An end-to-end competitive intelligence (CI) workflow. It uses an LLM to pull **launches, partnerships, acquisitions and AI disclosures** from public news, checks every event against its source, and turns the result into a **competitor database, battle cards and an interactive dashboard**.
 
 **Competitors tracked (8):** Accenture · TCS · Infosys · Wipro · HCLTech · Cognizant · Capgemini · Tech Mahindra
-**Window:** Jun 2025 – Dec 2026 · **Events:** 105 verified against their source, 34 awaiting analyst approval (updated 21 Dec 2026) · **Every event links to its source**
+**Window:** Jun 2025 – Dec 2026 · **Events:** 105 verified against their source, 34 awaiting analyst approval (updated 23 Dec 2026) · **Every event links to its source**
 
 🔗 **Live dashboard:** https://lokpriye96.github.io/ai-ci-tracker/  
 ➡️ **Next: Project 2, Market analytics:** https://lokpriye96.github.io/genai-services-market-analytics/
@@ -29,7 +29,7 @@ In 2026 every IT services firm says it is "AI-first". A CI or strategy team need
 | 2 | **Talent is the product.** Cognizant has committed 25k people each to Claude and OpenAI and 18k to Gemini; TCS plans up to 8,900 forward-deployed engineers; Wipro has 1,500; Capgemini runs "Outcome Deployed Engineer" pods. | Expect AI sold as named pods priced on outcomes. |
 | 3 | **Two M&A playbooks.** Global majors buy scale (Capgemini–WNS $3.3B); Indian majors buy vertical tuck-ins. | WNS alone is worth more than every disclosed Indian acquisition in the tracker combined. |
 | 4 | **Captive takeovers win deals.** HCLTech and TCS took over client GCCs in 2026; Infosys is building one for Truist. | GCC leaders now face offers to absorb their centres. |
-| 5 | **AI revenue disclosures can't be compared directly.** TCS reports $3.1B annualised (>10%); HCLTech $876M annualised; Infosys 10.5% of quarterly revenue (Q2 FY27). | Normalise the definitions before benchmarking. |
+| 5 | **AI services revenue disclosures can't be compared directly.** TCS reports $3.1B annualised (>10%); HCLTech $876M annualised; Infosys 10.5% of quarterly revenue (Q2 FY27). | Normalise the definitions before benchmarking. |
 | 6 | **Sovereign / India AI** is a new axis (HCLTech–Sarvam and HCLTech–Cohere, TCS HyperVault, TechM–BharatGPT). | Regulated and public-sector buyers will weigh data location. |
 
 Full write-up: [`outputs/key_findings.md`](outputs/key_findings.md) · Battle cards: [`outputs/battle_cards.md`](outputs/battle_cards.md)

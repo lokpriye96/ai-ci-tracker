@@ -23,7 +23,7 @@ _As of 14 Dec 2026. 'How to compete' is written for a hypothetical mid-tier chal
 | **Flagship AI assets** | HyperVault AI infrastructure (100MW with OpenAI); Claude business unit; Gemini Enterprise across its portfolio |
 | **Key moves** | Weatherford outcome-based AI renewal (Aug-25); ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge, Rezolve Ai agentic commerce and SKF AI-led contract (May); Anthropic Global Premier Partner and $2.4B AI run-rate cited at the AGM (Jun); ABB AI network deal and plan for up to 8,900 forward-deployed engineers (Jul); Best Buy GCC (Oct); Enterprise AI Study (Nov) |
 | **Tracked event IDs** | TCS-001, TCS-002, TCS-003, TCS-004, TCS-005, TCS-006, TCS-007, TCS-008, TCS-009, TCS-010, TCS-011, TCS-014, TCS-015, TCS-016, TCS-017, TCS-018, TCS-020, TCS-021 |
-| **Strengths** | Joint-broadest bench of model partners (five, with Cognizant); AI revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise |
+| **Strengths** | Joint-broadest bench of model partners (five, with Cognizant); AI services revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise |
 | **Gaps / watch-outs** | Headline growth is slow (~2.8% YoY in constant currency in Q2 FY27); so many partners risks diluting focus |
 | **How to compete** | Present breadth as complexity. Lead with one deep, certified platform partnership and a named team the client can meet |
 
@@ -33,10 +33,10 @@ _As of 14 Dec 2026. 'How to compete' is written for a hypothetical mid-tier chal
 |---|---|
 | **Positioning** | AI-first services firm targeting a $300B+ AI services opportunity |
 | **Flagship AI assets** | Infosys Topaz and Topaz Fabric; AI First Value Framework (6 value pools); Anthropic CoE (telecom); Columbia Enterprise AI Center |
-| **Key moves** | Cognition Devin (Jan); Anthropic, AI revenue at 5.5% and AI First Value Framework (Feb); Optimum Healthcare ($465M) and Stratus ($95M) (Mar); OpenAI Codex and Google Cloud (Apr); Columbia centre and Truist GCC (Oct); AI revenue at 10.5% of revenue (Oct) |
+| **Key moves** | Cognition Devin (Jan); Anthropic, AI services revenue at 5.5% and AI First Value Framework (Feb); Optimum Healthcare ($465M) and Stratus ($95M) (Mar); OpenAI Codex and Google Cloud (Apr); Columbia centre and Truist GCC (Oct); AI services revenue at 10.5% of revenue (Oct) |
 | **Tracked event IDs** | INF-001, INF-002, INF-003, INF-004, INF-005, INF-006, INF-007, INF-008, INF-009, INF-011, INF-017 |
 | **Strengths** | Clear AI service taxonomy that buyers can follow; new depth in healthcare and P&C insurance; Finacle as a ready channel for banking AI |
-| **Gaps / watch-outs** | FY27 growth guidance cut to 1-2% despite AI revenue at 10.5%; two healthcare and insurance acquisitions still to integrate |
+| **Gaps / watch-outs** | FY27 growth guidance cut to 1-2% despite AI services revenue at 10.5%; two healthcare and insurance acquisitions still to integrate |
 | **How to compete** | In healthcare and insurance, expect Optimum and Stratus references. Counter with outcome-priced pilots and platform-neutral delivery |
 
 ## Wipro

@@ -48,12 +48,12 @@ KEY_FINDINGS = [
                    "to absorb their centres. This is a key watch area for GCC-focused intelligence teams.",
     },
     {
-        "title": "Firms are racing to disclose AI revenue, but the numbers can't be compared directly",
+        "title": "Firms are racing to disclose AI services revenue, but the numbers can't be compared directly",
         "evidence": "TCS: $3.1B annualised, more than 10% of revenue [TCS-007]. HCLTech: 'Advanced AI' up from "
                     "$620M to $876M annualised in two quarters [HCL-003, HCL-011]. Infosys: 10.5% of quarterly "
                     "revenue in Sep-26, up from 5.5% in Dec-25 [INF-011, INF-002]. Capgemini: more than 10% of "
                     "Q4 2025 bookings [CAP-003].",
-        "so_what": "Each firm defines 'AI revenue' differently: run-rate, bookings or a share of the "
+        "so_what": "Each firm defines 'AI services revenue' differently: run-rate, bookings or a share of the "
                    "quarter. Normalise the definitions before benchmarking, or the league table misleads.",
     },
     {
@@ -71,7 +71,7 @@ WATCH_LIST = [
     "Whether Wipro, Capgemini or Tech Mahindra announce a frontier-lab alliance (no OpenAI or Anthropic tie-up tracked for any of them)",
     "Accenture's planned ~$5B of further acquisitions in FY27: IAV (70%, with Volkswagen) is the first large one; which AI targets follow [ACN-005, ACN-012]",
     "Cognizant's first deployment-ready Frontier cohort (Q4 2026) and named client results [CTS-005]",
-    "Q3 FY27 results (Jan 2027): AI revenue disclosures from TCS, Infosys and HCLTech [TCS-007, INF-011, HCL-011]",
+    "Q3 FY27 results (Jan 2027): AI services revenue disclosures from TCS, Infosys and HCLTech [TCS-007, INF-011, HCL-011]",
     "Cognizant's Wizeline integration and Accenture's Qantas transition: early tests of AI-era outsourcing [CTS-011, ACN-009]",
 ]
 
@@ -89,16 +89,16 @@ BATTLE_CARDS = {
         "positioning": "Aims to be 'the world's largest AI-led technology services company'",
         "ai_assets": "HyperVault AI infrastructure (100MW with OpenAI); Claude business unit; Gemini Enterprise across its portfolio",
         "key_moves": "Weatherford outcome-based AI renewal (Aug-25); ListEngage $72.8M (Oct-25) and Coastal Cloud (Dec-25, largest TCS deal); AMD (Jan); OpenAI and HyperVault (Feb); ServiceNow (Feb); Google Cloud (Apr); Mistral Forge, Rezolve Ai agentic commerce and SKF AI-led contract (May); Anthropic Global Premier Partner and $2.4B AI run-rate cited at the AGM (Jun); ABB AI network deal and plan for up to 8,900 forward-deployed engineers (Jul); Best Buy GCC (Oct); Enterprise AI Study (Nov)",
-        "strengths": "Joint-broadest bench of model partners (five, with Cognizant); AI revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise",
+        "strengths": "Joint-broadest bench of model partners (five, with Cognizant); AI services revenue of $3.1B, more than 10% of the total; huge delivery scale; strong BFSI franchise",
         "gaps": "Headline growth is slow (~2.8% YoY in constant currency in Q2 FY27); so many partners risks diluting focus",
         "how_to_win": "Present breadth as complexity. Lead with one deep, certified platform partnership and a named team the client can meet",
     },
     "Infosys": {
         "positioning": "AI-first services firm targeting a $300B+ AI services opportunity",
         "ai_assets": "Infosys Topaz and Topaz Fabric; AI First Value Framework (6 value pools); Anthropic CoE (telecom); Columbia Enterprise AI Center",
-        "key_moves": "Cognition Devin (Jan); Anthropic, AI revenue at 5.5% and AI First Value Framework (Feb); Optimum Healthcare ($465M) and Stratus ($95M) (Mar); OpenAI Codex and Google Cloud (Apr); Columbia centre and Truist GCC (Oct); AI revenue at 10.5% of revenue (Oct)",
+        "key_moves": "Cognition Devin (Jan); Anthropic, AI services revenue at 5.5% and AI First Value Framework (Feb); Optimum Healthcare ($465M) and Stratus ($95M) (Mar); OpenAI Codex and Google Cloud (Apr); Columbia centre and Truist GCC (Oct); AI services revenue at 10.5% of revenue (Oct)",
         "strengths": "Clear AI service taxonomy that buyers can follow; new depth in healthcare and P&C insurance; Finacle as a ready channel for banking AI",
-        "gaps": "FY27 growth guidance cut to 1-2% despite AI revenue at 10.5%; two healthcare and insurance acquisitions still to integrate",
+        "gaps": "FY27 growth guidance cut to 1-2% despite AI services revenue at 10.5%; two healthcare and insurance acquisitions still to integrate",
         "how_to_win": "In healthcare and insurance, expect Optimum and Stratus references. Counter with outcome-priced pilots and platform-neutral delivery",
     },
     "Wipro": {

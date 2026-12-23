@@ -41,7 +41,7 @@ STRATEGIC_THEMES = [
     "Vertical / domain depth", "GCC / captive takeover", "Intelligent operations",
     "AI infrastructure", "Sovereign / India AI", "Data & analytics",
     "AI in software engineering", "Engineering & physical AI", "Large AI-led deal",
-    "AI revenue & scale", "Platform / IP-led model", "Thought leadership / R&D",
+    "AI services revenue & scale", "Platform / IP-led model", "Thought leadership / R&D",
     "New segment / GTM", "Portfolio reshaping",
 ]
 

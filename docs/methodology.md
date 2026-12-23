@@ -4,7 +4,7 @@
 - **Question:** How are the leading IT services firms competing in generative and agentic AI?
 - **Competitors:** Accenture, TCS, Infosys, Wipro, HCLTech, Cognizant, Capgemini, Tech Mahindra. These are the firms enterprise buyers and sourcing advisors most often benchmark against each other.
 - **Window:** 1 Jun 2025 onward, extended with each weekly refresh (latest event: Dec 2026).
-- **In scope:** AI-related acquisitions, investments, partnerships, platform launches, talent and CoE commitments, AI-led deals and GCC takeovers, AI revenue disclosures, and portfolio moves that shape the AI strategy.
+- **In scope:** AI-related acquisitions, investments, partnerships, platform launches, talent and CoE commitments, AI-led deals and GCC takeovers, AI services revenue disclosures, and portfolio moves that shape the AI strategy.
 
 ## 2. Taxonomy
 | Field | Values |
@@ -37,7 +37,7 @@ The first live runs (11 and 16 Nov 2026) published rule-passed events straight t
 - **Removed (5):** two repeat mentions of old deals (WNS, the $1.14B HCLTech deal), an award logged as a partnership, a 2024-25 case study outside the window, and a report about an AI-citation controversy logged as a partnership.
 - **Merged (2):** two announcements the LLM had split into two events each (Tech Mahindra–Google Cloud, Wipro–Labelbox).
 - **Corrected:** dates and sources moved to the original announcement (for example HCLTech FY26 results, Sarvam AI, Infosys–OpenAI, Wipro–Aggne), with primary sources where available.
-- **Added:** real events the pipeline had rejected because the LLM left the company blank (Accenture–Qantas, Cognizant–Wizeline), cleared review-queue items (Cognizant Claude group, Tech Mahindra–Uniphore, HCLTech $876M AI run-rate), and gaps found in checking (HCLTech–Anthropic, Infosys Q2 FY27 AI revenue).
+- **Added:** real events the pipeline had rejected because the LLM left the company blank (Accenture–Qantas, Cognizant–Wizeline), cleared review-queue items (Cognizant Claude group, Tech Mahindra–Uniphore, HCLTech $876M AI run-rate), and gaps found in checking (HCLTech–Anthropic, Infosys Q2 FY27 AI services revenue).
 - **Pipeline fixes:** rule-passed events now wait for approval; the duplicate check covers the review queue and repeat mentions of old deals; IDs are never reused. Each fix has a regression test.
 
 Result of the 22 Nov review: 79 events, all verified against their source. The analyst approval of CTS-014 on 23 Nov brought the database to 80 events.
@@ -53,4 +53,4 @@ Every removal, merge and rejection is listed in `data/retired_ids.csv`. Event ID
 ## 6. Refresh cadence
 Automated weekly in GitHub Actions (Mondays) using the Gemini API. The analyst clears `data/review_queue.csv` after each run by typing Approve or Reject in each row's `decision` column and committing; the *Apply analyst review* workflow (`apply_review.py`) publishes the decisions and rebuilds all outputs. Findings are re-written monthly.
 
-**14 Dec 2026 queue tidy.** News sites re-report one announcement for days (results, brokerage notes, trade press), and four refreshes on 14 Dec took the queue from 15 to 46 items. 19 were repeats: 14 of published events (for example TCS's $3.1B AI revenue, HCLTech's $876M run-rate and $1.14B deal, Tech Mahindra's forward-deployed engineering unit), 4 of other queued items, and 1 HCLTech–Anthropic item filed under TCS. They were removed and logged, the duplicate check was widened to catch them, and the queue is now tidied automatically. 27 items wait for analyst review; the 105 published events are unchanged.
+**14 Dec 2026 queue tidy.** News sites re-report one announcement for days (results, brokerage notes, trade press), and four refreshes on 14 Dec took the queue from 15 to 46 items. 19 were repeats: 14 of published events (for example TCS's $3.1B AI services revenue, HCLTech's $876M run-rate and $1.14B deal, Tech Mahindra's forward-deployed engineering unit), 4 of other queued items, and 1 HCLTech–Anthropic item filed under TCS. They were removed and logged, the duplicate check was widened to catch them, and the queue is now tidied automatically. 27 items wait for analyst review; the 105 published events are unchanged.

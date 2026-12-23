@@ -41,7 +41,13 @@ PROBE = """() => {
    if (vis(e) && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible') out.push('cut off: "' + e.textContent.trim().slice(0, 30) + '"');
  });
  if (document.documentElement.scrollWidth > innerWidth + 1) out.push('page wider than screen');
- return [...new Set(out)];
+   // text cut short with an ellipsis ("…") is a visible flaw too
+  document.querySelectorAll('body *').forEach(e => {
+    if (e.offsetParent === null || !e.textContent.trim()) return;
+    const cs = getComputedStyle(e);
+    if (cs.textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 1) out.push('text cut off with "…": "' + e.textContent.trim().slice(0, 40) + '"');
+  });
+  return [...new Set(out)];
 }"""
 
 
