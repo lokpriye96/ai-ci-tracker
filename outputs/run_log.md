@@ -450,3 +450,23 @@ Every automated or manual run is recorded here.
   - [Verified] CTS-024 Cognizant: Cognizant and VodafoneThree partner for AI services in UK (https://www.thehindubusinessline.com/info-tech/cognizant-vodafonethree-partner-to-deliver-ai-services-for-uk-enterprises/article71827047.ece)
   - [Verified] CAP-018 Capgemini: Capgemini subsidiary modernizes MBRHE cloud platform (https://www.prnewswire.com/news-releases/mohammed-bin-rashid-housing-establishment-builds-a-unified-cloud-and-ai-ready-foundation-for-citizen-services-with-cloud4c-part-of-capgemini-302968839.html)
   - [Rejected] TCS: Accenture reports Q1FY27 revenue of $19.43 billion - headline is about Accenture, not TCS
+
+## Run 2026-12-23 12:02 UTC
+- Trigger: GitHub Actions · run 51325831797
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 32 · LLM errors: 0
+- Candidate events: 17 → verified 5, needs review 0, rejected 1, duplicates skipped 11
+  - Collected: Accenture: 8 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: TCS: 9 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Infosys: 9 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Wipro: 9 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: HCLTech: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Cognizant: 10 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 8 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Tech Mahindra: 11 event-like via Bing News, 4 kept, 3 with article text
+  - [Verified] ACN-018 Accenture: Accenture invests heavily in cybersecurity and operational technology acquisitions (https://www.fool.com/earnings/takeaways/2026/12/17/3-things-long-term-investors-should-know-about-accenture-earnings/)
+  - [Verified] TCS-034 TCS: TCS continues annual AI employee training investment (https://yourstory.com/ai-story/tcs-abb-ai-deal-hiring-acquisitions)
+  - [Verified] HCL-026 HCLTech: HCLTech opens AMD AI Factory Hub in Chennai (https://www.dqindia.com/business-technologies/hcltech-opens-amd-ai-factory-hub-to-scale-enterprise-ai-12937019)
+  - [Verified] CTS-025 Cognizant: Cognizant Expands Palo Alto Networks Partnership for AI Security (https://www.wvgazettemail.com/online_features/press_releases/cognizant-expands-palo-alto-networks-collaboration-to-secure-ai-across-the-ai-lifecycle/article_63ec1639-65a5-5f12-8b9c-6b691929a0a7.html)
+  - [Verified] TEM-026 Tech Mahindra: Tech Mahindra partners with CynLr for AI-powered robotics (https://www.moneycontrol.com/technology/cynlr-partners-with-tech-mahindra-to-bring-ai-powered-robotics-to-global-markets-article-14108731.html)
+  - [Rejected] Wipro: Wipro publishes research on global enterprise AI adoption and spending - unknown event_type 'Thought leadership / R&D'
