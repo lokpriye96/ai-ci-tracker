@@ -1,7 +1,8 @@
 """
 Terminology guard (23 Dec 2026). The three projects use one vocabulary, so a reader understands them in one go:
   * "AI services revenue": revenue from AI work clients pay for (never a bare "AI revenue" in our own text);
-  * "traditional services revenue": total revenue minus AI services revenue (never "core", "core revenue" or "core AI").
+  * "traditional services revenue": total revenue minus AI services revenue (never "core", "core revenue" or "core AI");
+  * "revenue" (or the exact metric), never "money", in business wording (25 Dec 2026). "post-money"/"pre-money" valuations are fine.
 A company's own metric name stays as the company uses it (HCLTech's and Accenture's "advanced AI revenue").
 This test fails the build if the old terms come back in the projects' own analysis text.
 """
@@ -10,8 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = "README.md docs/methodology.md src/ci_tracker/insights.py src/dashboard_template.html outputs/key_findings.md outputs/battle_cards.md".split()
+NO_MONEY_CHECK = {"src/dashboard_template.html"}  # "money" there is only a code name for the dollar formatter, never shown as text
 DECKS = "".split()
 CORE = re.compile(r"\bcore\b(?!\.xml)", re.I)
+MONEY = re.compile(r"(?<![A-Za-z-])money\b", re.I)
 AI_REV = re.compile(r"(?<![A-Za-z-])(?<!advanced )(?<!Advanced )(?<!agentic )(?<!Agentic )AI revenue\b")
 
 
@@ -35,8 +38,11 @@ def _deck_text(p):
 
 def _hits(name, text):
     bad = []
+    skip_money = name in globals().get("NO_MONEY_CHECK", set())
     for i, line in enumerate(text.split("\n"), 1):
-        for rx, what in ((CORE, "core"), (AI_REV, "bare 'AI revenue'")):
+        for rx, what in ((CORE, "core"), (AI_REV, "bare 'AI revenue'"), (MONEY, "money")):
+            if what == "money" and skip_money:
+                continue
             for m in rx.finditer(line):
                 bad.append(f"{name}:{i}: {what}: ...{line[max(0, m.start() - 40):m.end() + 40].strip()}...")
     return bad
