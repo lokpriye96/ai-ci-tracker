@@ -470,3 +470,21 @@ Every automated or manual run is recorded here.
   - [Verified] CTS-025 Cognizant: Cognizant Expands Palo Alto Networks Partnership for AI Security (https://www.wvgazettemail.com/online_features/press_releases/cognizant-expands-palo-alto-networks-collaboration-to-secure-ai-across-the-ai-lifecycle/article_63ec1639-65a5-5f12-8b9c-6b691929a0a7.html)
   - [Verified] TEM-026 Tech Mahindra: Tech Mahindra partners with CynLr for AI-powered robotics (https://www.moneycontrol.com/technology/cynlr-partners-with-tech-mahindra-to-bring-ai-powered-robotics-to-global-markets-article-14108731.html)
   - [Rejected] Wipro: Wipro publishes research on global enterprise AI adoption and spending - unknown event_type 'Thought leadership / R&D'
+
+## Run 2026-12-28 11:43 UTC
+- Trigger: GitHub Actions · run 52286813065
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 28 · LLM errors: 0
+- Candidate events: 13 → verified 3, needs review 0, rejected 1, duplicates skipped 9
+  - Collected: Accenture: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: TCS: 11 event-like via Bing News, 4 kept, 1 with article text
+  - Collected: Infosys: 11 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Wipro: 1 event-like via GDELT, 0 kept, 0 with article text
+  - Collected: HCLTech: 9 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Cognizant: 12 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 10 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Tech Mahindra: 12 event-like via Bing News, 4 kept, 2 with article text
+  - [Verified] CTS-026 Cognizant: Cognizant AI Lab secures three new U.S. patents (https://finance.yahoo.com/sectors/technology/articles/cognizant-ai-lab-earns-three-130000796.html)
+  - [Verified] TEM-027 Tech Mahindra: Tech Mahindra introduces vector squad-based pricing structure (https://www.analyticsinsight.net/artificial-intelligence/wipro-ltimindtree-tech-mahindra-how-ai-is-changing-it-deal-pricing)
+  - [Verified] TEM-028 Tech Mahindra: Tech Mahindra secures healthcare deal tied to measurable outcomes (https://www.analyticsinsight.net/artificial-intelligence/wipro-ltimindtree-tech-mahindra-how-ai-is-changing-it-deal-pricing)
+  - [Rejected] Tech Mahindra: Wipro adopts AI consumption-based pricing models - headline is about Wipro, not Tech Mahindra
