@@ -366,3 +366,62 @@ Every step the verification agent took, newest run last.
   - repeated an action
   - answer sent back: TEM-014 ("Tech Mahindra launches a Forward Deployed Engineering unit of 2,000+ AI engineers") does not look like the same announcement
   - searched "Tech Mahindra AI engineering unit press release" (8 results)
+
+## Test on past events 2027-01-01 (test)
+- **TCS-015** → approve, 3 steps: TCS announced plans to build a team of 8,900 forward-deployed engineers for AI integration.
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "TCS 8900 forward deployed engineers press release" (6 results)
+- **HCL-016** → approve, 4 steps: Verified official press release announcing the HCLTech and Cohere partnership for sovereign AI.
+  - opened finance.yahoo.com (official release)
+  - repeated an action
+- **TCS-016** → approve, 5 steps: TCS published an official global enterprise AI study examining workplace productivity and adoption.
+  - searched "TCS Enterprise AI Study Intelligence Real" (14 results)
+  - searched "TCS Enterprise AI Study 84 say productivity is AIs top benefit" (5 results)
+  - searched "TCS Enterprise AI Study 84 say productivity is AIs top benefit site:tcs.com" (11 results)
+- **CTS-015** → approve, 7 steps: Cognizant and Pearson published their joint AI workforce study on June 18, 2026, establishing a verified thought leadership launch.
+  - checked the tracker for "Pearson"
+  - searched "Cognizant Pearson study AI Workforce Pulse" (9 results)
+  - could not open www.hrdive.com
+  - searched "PR Newswire Cognizant Pearson AI Workforce Pulse" (6 results)
+  - searched "Cognizant Pearson Entry Level Work Remains Essential PR Newswire" (9 results)
+  - opened finance.yahoo.com (official release)
+- **CTS-016** → reject (RESULTS_NO_AI), 6 steps: Quarterly financial results with no AI-specific revenue disclosure; AI is mentioned only as a general tailwind across broad service lines.
+  - searched "Cognizant Reports Third Quarter 2026 Results" (7 results)
+  - could not open www.theglobeandmail.com
+  - opened www.thehindubusinessline.com
+  - checked the tracker for "Financial disclosure"
+- **TCS-017** → ask, 7 steps: Article text is unavailable and no readable source verifies the SKF contract.
+  - searched "TCS SKF AI transformation partnership" (8 results)
+  - searched "TCS press release SKF business transformation contract" (5 results)
+  - checked the tracker for "SKF"
+  - searched "site:moneycontrol.com TCS SKF contract" (15 results)
+  - answer sent back: source_url must be a page you opened successfully
+- **TCS-020** → approve, 5 steps: TCS expanded its outsourcing partnership with Weatherford International through an AI-driven outcome-based contract.
+  - searched "TCS Extends Partnership with Weatherford International to Enable AI Driven Business Transformation" (5 results)
+  - repeated an action
+  - repeated an action
+- **WIP-019** → ask, 8 steps: Wipro partnered with BP to transform finance operations using AI and automation, absorbing 3,000 employees.
+  - could not open www.marketscreener.com
+  - could not open www.reuters.com
+  - opened www.moneycontrol.com
+  - repeated an action
+  - repeated an action
+  - answer sent back: the page does not mention BP: it may be another announcement
+  - checks: the page does not mention BP: it may be another announcement
+- **ACN-014** → approve, 4 steps: Accenture Federal Services partnered with Reflection to deploy open-weight AI models for federal agencies.
+  - could not open www.streetinsider.com
+  - second look: An earlier article exists: 2026-11-30 "Accenture Federal Services Partners with Databricks to Launch Lakehouse Lab to Deliver Mission-ready SI Across Government
+  - checks: checks passed; note: An earlier article exists: 2026-11-30 "Accenture Federal Services Partners with Databricks to Launch Lakehouse Lab to Deliver Mission-ready SI Across Government - Business Wire", published by Business Wire itself
+- **CTS-018** → approve, 2 steps: Cognizant announced a three-year engagement with Tyro to unify data and deploy agentic AI.
+- **HCL-014** → ask, 4 steps: Duplicate of published event HCL-011 covering HCLTech's Q2 FY27 AI revenue.
+  - answer sent back: HCL-011 ("HCLTech's annualised 'Advanced AI' revenue reaches $876M") does not look like the same announcement
+  - opened www.moneycontrol.com
+  - answer sent back: it looks like a repeat of HCL-011 ("HCLTech's annualised 'Advanced AI' revenue reaches $876M"): reject as DUPLICATE, or ask the analyst if it is different
+  - checks: HCL-011 ("HCLTech's annualised 'Advanced AI' revenue reaches $876M") does not look like the same announcement
+- **INF-013** → ask, 8 steps: Source article inaccessible; analyst must verify the AI scope and announcement date for the Crocs partnership.
+  - searched "Infosys Crocs 10-year agreement press release" (5 results)
+  - searched "Infosys Crocs Enterprise Times" (6 results)
+  - searched "Infosys Crocs agreement August 2026" (5 results)
+  - checked the tracker for "Crocs"
+  - repeated an action
+  - answer sent back: source_url must be a page you opened successfully
