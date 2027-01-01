@@ -164,7 +164,7 @@ def search_web(query: str) -> list[dict]:
             d = sorted(dates_in(it.findtext("pubDate") or ""))
             extra.append({"title": html.unescape(it.findtext("title") or "")[:140], "source": it.findtext("source") or "",
                           "date": d[0] if d else "", "url": ""})
-        out += sorted(extra[:20], key=lambda x: x["date"] or "9")[:5]
+        out += extra[:25]
     except (requests.RequestException, ET.ParseError):
         pass
     return out
@@ -424,7 +424,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
     opening: dict[str, dict] = {}
     for q in dict.fromkeys([ev["headline"][:120], f"{company} {partner or ev['headline'][:60]} press release"]):
         opening.update({h["url"] or h["title"]: h for h in search(q)})
-    near_hits = _rank([h for h in opening.values() if related(h["title"], ev)], ev)[:12]
+    near_hits = _rank([h for h in opening.values() if related(h["title"], ev)], ev)[:16]
     hits_seen.update({h["url"] or h["title"]: h for h in near_hits})
     shown |= {h["url"] for h in near_hits if h["url"]}
     history.append("[0] Opening search, done for you:\n" + ("\n".join(map(_hit, near_hits)) or "No related results."))
@@ -470,7 +470,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
 
         if action == "search":
             q = str(inp.get("query") or "")[:150]
-            hits = _rank(search(q), ev)
+            hits = _rank(search(q), ev)[:14]
             searches += 1
             shown |= {h["url"] for h in hits if h["url"]}
             hits_seen.update({h["url"] or h["title"]: h for h in hits})
