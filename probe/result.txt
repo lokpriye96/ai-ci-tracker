@@ -1,0 +1,134 @@
+
+## Infosys NHS Business Services Authority workforce contract
+- bingweb 200 10
+    Infosys - Consulting | IT Services | Digital Transformation | https://www.infosys.com/ | Thu, 31 Dec 2026 21:00:00 GMT
+    Infosys Careers Americas | https://www.infosys.com/careers/americas.html | Thu, 31 Dec 2026 16:00:00 GMT
+    Infosys - Wikipedia | https://en.wikipedia.org/wiki/Infosys | Thu, 31 Dec 2026 18:23:00 GMT
+    Infosys Careers | Move Forward. Take the World with You. | https://career.infosys.com/ | Thu, 31 Dec 2026 23:45:00 GMT
+    Infosys BPM | https://www.infosysbpm.com/ | Thu, 31 Dec 2026 17:11:00 GMT
+- bingnews 200 6
+    Infosys Bags Rs 14,000 Crore Contract From UK-Based NHS To Modernise Workforce M | https://www.msn.com/en-in/money/topstories/infosys-bags-rs-14-000-crore-contract-from-uk-based-nhs-to-modernis | Tue, 14 Oct 2025 05:04:00 GMT
+    Infosys Chosen by NHSBSA to Deliver a New Workforce Management Solution for the  | https://finance.yahoo.com/news/infosys-chosen-nhsbsa-deliver-workforce-100200973.html | Tue, 14 Oct 2025 03:02:00 GMT
+    Infosys secures over ₹14,000 crore, 15-year NHS contract for workforce managemen | https://www.msn.com/en-in/money/topstories/infosys-secures-over-14-000-crore-15-year-nhs-contract-for-workforc | Tue, 14 Oct 2025 04:52:00 GMT
+    India's Infosys wins $1.6 billion deal from UK's National Health Service | https://www.reuters.com/world/india/indias-infosys-wins-16-billion-deal-uks-national-health-service-2025-10-14 | Mon, 13 Oct 2025 22:09:00 GMT
+    Infosys Chosen by NHSBSA to Deliver a New Workforce Management Solution for the  | https://finance.yahoo.com/news/infosys-chosen-nhsbsa-deliver-workforce-092500840.html | Tue, 14 Oct 2025 02:26:00 GMT
+- gnews 200 14
+    Infosys Bags £1.2 Billion NHS Deal | Key Details & Impact - Kotak Neo | https://news.google.com/rss/articles/CBMiekFVX3lxTE5rZUVzY1JUR21ONjZkZi16d3JGWFNhbVNJZ3VIazdzbjQxODRROGV2Tm11W | Fri, 22 May 2026 07:00:00 GMT
+    Infosys wins ₹14K cr deal from UK's NHS for workforce management solution - Busi | https://news.google.com/rss/articles/CBMi1AFBVV95cUxQek9oeGRvYWM1ZjBvNzhSNGRGMllxQVZJTFBiSjVnc3c1OTdFQURTcVlic | Tue, 14 Oct 2025 07:00:00 GMT
+    Infosys bags £1.2 bn contract from NHS of U.K. - The Hindu | https://news.google.com/rss/articles/CBMinAFBVV95cUxOTk1wUjdFNFZRcy1Rb012eUtPa2JpUGUtaGh1RzFmeEFMYmM5YTJ4OHhoV | Tue, 14 Oct 2025 07:00:00 GMT
+    Infosys multiplies UK public sector revenue by 160 with £1.2bn NHS deal - Comput | https://news.google.com/rss/articles/CBMitgFBVV95cUxPMXlWUzJicG52SmI3cl9oUzNrNjZUc0Qyb2hzMVV6eEg0TTNkdHZlV29BS | Tue, 14 Oct 2025 07:00:00 GMT
+    infosys won a 15 year contract from nhsbsa to build a new workforce management p | https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX0w1Ukd3dzQtQ005eVdyRFFQYmRUb1hYSFByNTJSWVVaX2MzeW5yMlZXQ | Wed, 15 Oct 2025 04:23:40 GMT
+- ddg 202 0 []
+
+## Infosys Topaz Fabric launch
+- bingweb 200 10
+    Infosys - Consulting | IT Services | Digital Transformation | https://www.infosys.com/ | Thu, 31 Dec 2026 21:00:00 GMT
+    Infosys Careers Americas | https://www.infosys.com/careers/americas.html | Thu, 31 Dec 2026 16:00:00 GMT
+    Infosys - Wikipedia | https://en.wikipedia.org/wiki/Infosys | Thu, 31 Dec 2026 18:23:00 GMT
+    Infosys Careers | Move Forward. Take the World with You. | https://career.infosys.com/ | Thu, 31 Dec 2026 23:45:00 GMT
+    Infosys BPM | https://www.infosysbpm.com/ | Thu, 31 Dec 2026 17:11:00 GMT
+- bingnews 200 6
+    Launching Today: Infosys Topaz Fabric™ - Composable Stack of AI Agents, Services | https://finance.yahoo.com/news/launching-today-infosys-topaz-fabric-113700799.html | Mon, 03 Nov 2025 03:37:00 GMT
+    Infosys launches composable stack of AI agents, services, and models | https://www.msn.com/en-in/money/news/infosys-launches-composable-stack-of-ai-agents-services-and-models/ar-AA1 | Mon, 03 Nov 2025 06:59:00 GMT
+    Infosys shares in focus following strategic AI partnership with Cognition | https://www.msn.com/en-in/technology/tech-companies/infosys-shares-in-focus-following-strategic-ai-partnership | Wed, 07 Jan 2026 20:08:41 GMT
+    Infosys and Formula E Launch AI-Powered Race Centre, Taking Fan Experience to Po | https://www.theautochannel.com/news/2026/03/20/1647258-infosys-and-formula-e-launch-ai-powered-race-centre-tak | Thu, 19 Mar 2026 16:59:00 GMT
+    Infosys CEO: AI Driving Business Growth | https://www.crn.com/news/channel-news/2026/infosys-ceo-ai-driving-business-growth | Wed, 14 Jan 2026 13:12:00 GMT
+- gnews 200 8
+    Launching Today - Infosys | https://news.google.com/rss/articles/CBMihwFBVV95cUxOOGhtMkdKbERQLWxJV3VQYllPb3I2V2JFakpiRmdhZ2ZQNkhBUzNHVTd2W | Mon, 03 Nov 2025 08:00:00 GMT
+    Infosys Launches Topaz Fabric, a Modular AI Stack to Transform Enterprise IT Ope | https://news.google.com/rss/articles/CBMizAFBVV95cUxORldZRUw2T3ptLTJQOHFlMHZEemtnQmh0Nk1namhua2FtRlZqR1J3YzEwN | Tue, 04 Nov 2025 08:00:00 GMT
+    Infosys launches composable stack of AI agents, services, and models - The Econo | https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaTVrUVlwZDR0emRtenQ4emkxN0U1T0Jza200cTYxVTlXejRfX1VLSkt2R | Mon, 03 Nov 2025 08:00:00 GMT
+    Infosys and Columbia University Launch Strategic Collaboration Across Deep Resea | https://news.google.com/rss/articles/CBMirAFBVV95cUxNMEktZmxvMlNKSzdsTWZrVGxCbm1MSmxCUzlHMFNkdE0yNG13d2l4alZ1d | Thu, 01 Oct 2026 07:00:00 GMT
+    Infosys and Cursor announce Strategic Collaboration to Accelerate Software Engin | https://news.google.com/rss/articles/CBMivAFBVV95cUxQQ3lNRjl1Q1JkdHc2bmt6Y1JkX3U3Q3lzVGduTzNJRjA3a2h3azBpVV9sa | Tue, 27 Jan 2026 08:00:00 GMT
+- ddg 202 0 []
+
+## Tech Mahindra HPE agentic AI partnership
+- bingweb 200 10
+    TechCrunch | Startup and Technology News | https://techcrunch.com/ | Fri, 01 Jan 2027 05:00:00 GMT
+    TechRadar | the technology experts | https://www.techradar.com/ | Fri, 01 Jan 2027 04:31:00 GMT
+    Tech - The Verge | https://www.theverge.com/tech | Fri, 01 Jan 2027 00:21:00 GMT
+    The Latest News in Technology | PCMag | https://www.pcmag.com/news | Fri, 01 Jan 2027 04:38:00 GMT
+    WIRED - The Latest in Technology, Science, Culture and Business | https://www.wired.com/ | Fri, 01 Jan 2027 05:00:00 GMT
+- bingnews 200 3
+    Hewlett Packard Enterprise (HPE) Ties New AI Partnership To Factory And Telecom  | https://finance.yahoo.com/technology/ai/articles/hewlett-packard-enterprise-hpe-ties-090914645.html | Sat, 19 Dec 2026 01:09:00 GMT
+    Tech Mahindra Partners with HPE to Take Agentic AI From Pilot to Production Acro | https://finance.yahoo.com/technology/ai/articles/tech-mahindra-partners-hpe-agentic-112400642.html | Wed, 09 Dec 2026 03:24:00 GMT
+    Tech Mahindra Partners with HPE to Take Agentic AI From Pilot to Production Acro | https://www.morningstar.com/news/pr-newswire/20261209io15877/tech-mahindra-partners-with-hpe-to-take-agentic-a | Tue, 08 Dec 2026 19:24:00 GMT
+- gnews 200 35
+    Tech Mahindra, HPE Collaborate to Develop Industry-Specific Agentic AI Solutions | https://news.google.com/rss/articles/CBMi5AFBVV95cUxPLVNDSEV2djBmdmVwLWw4YmV1MlpRSzdha3JHdHRIblg2LS1oNm44TUt2b | Wed, 09 Dec 2026 08:00:00 GMT
+    Tech Mahindra, HPE Partner to scale agentic AI across industries | Tap to know m | https://news.google.com/rss/articles/CBMiqwFBVV95cUxPN0JpUVNYdVlVQWZkVjFXYnowaGExd082R3RNS2ZHSnlfS0I0QW5VOC1NT | Sat, 12 Dec 2026 08:00:00 GMT
+    Tech Mahindra & HPE team up on agentic AI for industry - IT Brief UK | https://news.google.com/rss/articles/CBMihwFBVV95cUxPcTJpa3IxVVpCZWh0VWRpOTMzT0tZS2FvbXotS3pGY1NfOXRiQlh2T0cya | Fri, 18 Dec 2026 08:00:00 GMT
+    Tech Mahindra, HPE to develop industry-specific agentic AI services for enterpri | https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOFZobTVibVhBMnVxZUI1eGt6NUhERnZINlNBNHUwN1o5b1BHLTgwSnZDV | Wed, 09 Dec 2026 08:00:00 GMT
+    Tech Mahindra and HPE Plan Industry-Specific Agentic AI Systems - Unite.AI | https://news.google.com/rss/articles/CBMijgFBVV95cUxPLUF3SXZ2d1lrU0YyQ0pKSkE1REVVUTdLNzVZb3FSWlNnb2hja2I1OHd4T | Wed, 09 Dec 2026 08:00:00 GMT
+- ddg 202 0 []
+
+## Cognizant illumifin acquisition
+- bingweb 200 10
+    AI Builders Bridging the Gap from AI to Impact | Cognizant | https://www.cognizant.com/us/en | Thu, 31 Dec 2026 02:16:00 GMT
+    About Cognizant | https://www.cognizant.com/us/en/about-cognizant | Thu, 31 Dec 2026 21:00:00 GMT
+    Cognizant - Wikipedia | https://en.m.wikipedia.org/wiki/Cognizant | Thu, 31 Dec 2026 21:50:00 GMT
+    The future is yours to build - Careers at Cognizant | https://careers.cognizant.com/india-en/ | Tue, 29 Dec 2026 04:06:00 GMT
+    COGNIZANT Definition & Meaning - Merriam-Webster | https://www.merriam-webster.com/dictionary/cognizant | Thu, 31 Dec 2026 12:32:00 GMT
+- bingnews 200 10
+    Cognizant acquires insurance-tech firm illumifin | https://www.thehindubusinessline.com/info-tech/cognizant-acquires-insurance-tech-firm-illumifin/article7176929 | Wed, 02 Dec 2026 01:52:00 GMT
+    Cognizant Finalizes Acquisition of illumifin, Expanding Long-Term Care Insurance | https://kalkinemedia.com/us/news/announcements/cognizant-finalizes-acquisition-of-illumifin-expanding-long-ter | Thu, 03 Dec 2026 04:28:00 GMT
+    Cognizant Completes Illumifin Acquisition | https://www.rttnews.com/3719845/cognizant-completes-illumifin-acquisition.aspx | Wed, 02 Dec 2026 05:50:00 GMT
+    Cognizant: Despite M&A Efforts, AI Is A Threat | https://seekingalpha.com/article/4974807-cognizant-despite-m-and-a-efforts-ai-is-a-threat | Fri, 04 Dec 2026 05:00:00 GMT
+    Cognizant Buys Illumifin to Bring Agentic AI to Insurance Operations | https://www.unite.ai/cognizant-buys-illumifin-to-bring-agentic-ai-to-insurance-operations/ | Wed, 02 Dec 2026 03:19:00 GMT
+- gnews 200 31
+    Cognizant Acquires illumifin, Extending its AI Builder Strategy into Agentic Ope | https://news.google.com/rss/articles/CBMimgJBVV95cUxQZ085UnBkd0R3eHhNUXdseHl3YXhPMURfeERxQkZNbkVkRkQtU0lNSEhzS | Wed, 02 Dec 2026 08:00:00 GMT
+    Cognizant acquires insurance-tech firm illumifin - BusinessLine | https://news.google.com/rss/articles/CBMitgFBVV95cUxPdy1qTWJfV0NEMGE4VUdwVVJMck9SaFY5N0VzV0NFNjU1VjdlcHlSQ0VvX | Wed, 02 Dec 2026 08:00:00 GMT
+    Cognizant buys illumifin to push AI into insurance back offices - Dealroom | https://news.google.com/rss/articles/CBMingFBVV95cUxQcXVLY2RIZTJXZnNLbmhDQUw0MDRUM2wxQ1B0bUZDQ29SOEFGNU9IOHM2Z | Wed, 02 Dec 2026 11:31:06 GMT
+    Cognizant (CTSH) Completes illumifin Acquisition; Terms Undisclosed - TradingVie | https://news.google.com/rss/articles/CBMixAFBVV95cUxPZG9KamRTWW9HMC1RWlAzcmNyeW1LZjhXdnJrdDZlUGYyeTMydHlwUUk5V | Wed, 02 Dec 2026 08:00:00 GMT
+    Cognizant acquires insurance technology firm illumifin - NJBIZ | https://news.google.com/rss/articles/CBMidkFVX3lxTFBqTnp1N3ZFLVBWbmloUjF3dE45N3NxVFhiWFB6cHZleG9Ia0Qxb0dicHZWR | Mon, 07 Dec 2026 08:00:00 GMT
+- ddg 202 0 []
+
+## TCS Agfa transformation
+- bingweb 200 10
+    Tata Consultancy Services: Infrastructure to Intelligence | https://www.tcs.com/ | Thu, 31 Dec 2026 22:19:00 GMT
+    Welcome to TCS | https://www.tcsexpress.com/ | Thu, 31 Dec 2026 06:34:00 GMT
+    TCS Careers: Find Active Job Vacancy and Build Your Future | https://www.tcs.com/careers | Fri, 01 Jan 2027 00:28:00 GMT
+    TCS Fuel | We Have the Best Fuel Card for Truckers | https://www.tcsfuel.com/ | Thu, 31 Dec 2026 19:06:00 GMT
+    Train Control Systems Inc | The Home of WOW Sound | P.O. Box 341 ... | https://www.tcsdcc.com/ | Thu, 31 Dec 2026 19:06:00 GMT
+- bingnews 200 11
+    TCS signs multi-year IT transformation deal with Belgium's Agfa-Gevaert | https://www.business-standard.com/companies/news/tcs-agfa-gevaert-multi-year-global-it-transformation-ai-deal- | Wed, 09 Dec 2026 23:45:00 GMT
+    TCS bags AI-led transformation mandate from Agfa, check stock reaction | https://www.businesstoday.in/markets/stocks/story/tcs-shares-trade-lower-as-company-bags-ai-led-transformation | Wed, 09 Dec 2026 23:22:00 GMT
+    Agfa Selects TCS to Support the AI-Led Transformation of its Global IT Operation | https://whattheythink.com/news/132786-agfa-selects-tcs-support-ai-led-transformation-global-it-operations/ | Thu, 10 Dec 2026 16:00:00 GMT
+    TCS stock wins multi-year Agfa IT transformation agreement | https://www.ad-hoc-news.de/boerse/news/nebenwerte/tcs-stock-wins-multi-year-agfa-it-transformation-agreement/7 | Thu, 10 Dec 2026 18:58:00 GMT
+    TCS To Modernise Agfa-Gevaert's Global IT Operations With AI | https://www.businessworld.in/article/tcs-to-modernise-agfa-gevaert-s-global-it-operations-with-ai-637641 | Wed, 09 Dec 2026 16:00:00 GMT
+- gnews 200 39
+    TCS selected by Agfa to support the AI-led transformation of its global IT opera | https://news.google.com/rss/articles/CBMixwFBVV95cUxPMTY3T3d4WkIzeVJqcWxnLWtueGVFOFVPTVB1d0EtWWp2RmFJRGdDSElMa | Thu, 10 Dec 2026 08:00:00 GMT
+    TCS signs multi-year IT transformation deal with Belgium's Agfa-Gevaert - Busine | https://news.google.com/rss/articles/CBMiyAFBVV95cUxQREVoQW5BMHhMUmtjM1Q3N0pZSjhlckFHSDF5TWY5OUJlVWJ4UGkyOFJqV | Thu, 10 Dec 2026 08:00:00 GMT
+    TCS signs multi-year AI-led IT transformation deal with Belgium's Agfa-Gevaert - | https://news.google.com/rss/articles/CBMi5gFBVV95cUxPMWViMHBGczVuM1E1LW9faWNOXzhJQ1J6QjdGdjlIcnlsMmlGNWZFQTJtd | Fri, 11 Dec 2026 08:00:00 GMT
+    TCS selected by Agfa to support the AI-led transformation of its global IT opera | https://news.google.com/rss/articles/CBMi5wFBVV95cUxONVhxd2NfZDFHX3BGYVBONTJNbU5GcVd2V1FIUVd0R3l5LUtzUkpfWXVGL | Thu, 10 Dec 2026 08:00:00 GMT
+    TCS bags AI-led transformation mandate from Agfa, check stock reaction - Busines | https://news.google.com/rss/articles/CBMi3wFBVV95cUxQeUd3NE1yWjlTQjZrVTg3S2xReElldWkySXp0Y21fOUtMcmxFZ29JYnFNS | Thu, 10 Dec 2026 08:00:00 GMT
+- ddg 202 0 []
+
+## pages
+bot 403 478 [] https://www.infosys.com/newsroom/press-releases/2025/deliver-new-workforce-management-solution.
+browser 403 478 [] https://www.infosys.com/newsroom/press-releases/2025/deliver-new-workforce-management-solution.
+bot 403 451 [] https://www.infosys.com/newsroom/press-releases/2025/launching-topaz-fabric.html
+browser 403 451 [] https://www.infosys.com/newsroom/press-releases/2025/launching-topaz-fabric.html
+bot 403 394 [] https://www.tcs.com/who-we-are/newsroom
+browser 403 394 [] https://www.tcs.com/who-we-are/newsroom
+bot ERR HTTPSConnectionPool(host='www.hcltech.com', port=443): Read timed out. (read tim https://www.hcltech.com/press-releases
+browser 200 137749 [] https://www.hcltech.com/press-releases
+bot 200 134195 [] https://news.cognizant.com/
+browser 403 5186 [] https://news.cognizant.com/
+bot 404 2894 [] https://www.techmahindra.com/insights/press-releases/
+browser 404 2894 [] https://www.techmahindra.com/insights/press-releases/
+bot 200 109784 [] https://www.wipro.com/newsroom/press-releases/
+browser 200 109784 [] https://www.wipro.com/newsroom/press-releases/
+bot 200 4636 [] https://newsroom.accenture.com/
+browser 200 4636 [] https://newsroom.accenture.com/
+bot 200 255917 ['2022-02-10T06:23:55+00:00', '2022-02-10T06:23:55+00:00'] https://www.capgemini.com/news/press-releases/
+browser 200 255917 ['2022-02-10T06:23:55+00:00', '2022-02-10T06:23:55+00:00'] https://www.capgemini.com/news/press-releases/
+bot 200 187524 ['2025-11-03T09:37:00Z', '2025-11-03T09:37:00Z'] https://www.prnewswire.com/news-releases/launching-today-infosys-topaz-fabric--composable-stack
+browser 200 187524 ['2025-11-03T09:37:00Z', '2025-11-03T09:37:00Z'] https://www.prnewswire.com/news-releases/launching-today-infosys-topaz-fabric--composable-stack
+bot 200 914843 ['2026-02-13T12:17:04+00:00'] https://finance.yahoo.com/news/wipro-wit-bets-ai-agents-121704684.html
+browser 200 914444 ['2026-02-13T12:17:04+00:00'] https://finance.yahoo.com/news/wipro-wit-bets-ai-agents-121704684.html
+bot 200 250673 [] https://www.thehindubusinessline.com/
+browser 200 250673 [] https://www.thehindubusinessline.com/
+bot 403 383 [] https://www.business-standard.com/
+browser 403 383 [] https://www.business-standard.com/
+
+## models
+['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemma-4-26b-a4b-it', 'gemma-4-31b-it', 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-pro-latest', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-flash-image', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-flash-lite-preview', 'gemini-3.1-flash-lite', 'gemini-3-pro-image-preview', 'gemini-3-pro-image', 'nano-banana-pro-preview', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image', 'gemini-nano-banana-2.1', 'gemini-nano-banana-3', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-omni-flash-preview', 'gemini-omni-1.1-flash', 'gemini-omni-1.2-flash', 'gemini-3.5-transcribe', 'gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-3.8-flash', 'gemini-4-argon', 'gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-4-neon', 'gemini-helium', 'gemini-4-helium', 'lyria-3-clip-preview', 'lyria-3-pro-preview', 'lyria-3.5', 'lyria-4', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-robotics-er-2-preview', 'gemini-2.5-computer-use-preview-10-2025', 'gemini-transcribe-1', 'antigravity-preview-05-2026', 'antigravity-preview-09-2026', 'antigravity-preview-latest', 'deep-research-max-preview-04-2026', 'deep-research-preview-04-2026']
