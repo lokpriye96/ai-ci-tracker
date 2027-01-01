@@ -75,7 +75,8 @@ def write_brief(root: Path) -> None:
                 d = r["event_date"] + (f" (was {q['event_date']})" if r["event_date"] != q["event_date"] else "")
                 src = f"[{cell(r['source_name']) or 'source'}]({r['source_url']}), " + (
                     "official" if r["source_tier"] == "Primary" else "media")
-                out.append(f"| {r['event_id']} | {what} | {d} | {src} | {cell(r['reason'])} |")
+                note = f" **Check:** {cell(r['checks'].split('note: ')[1])}." if "note: " in r["checks"] else ""
+                out.append(f"| {r['event_id']} | {what} | {d} | {src} | {cell(r['reason'])}{note} |")
             else:
                 code = f"{r['reason_code']}{' of ' + r['duplicate_of'] if r['duplicate_of'] else ''}: " if r["reason_code"] else ""
                 extra = f" Checks: {cell(r['checks'])}." if r["checks"] not in ("", "all checks passed") else ""
