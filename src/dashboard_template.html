@@ -624,7 +624,7 @@ const ev = id => EV.find(e => e.event_id === id) || {};
 const FVIZ = [
   { s: 'Frontier models are table stakes',
     big: () => COS.filter(c => has(c, 'OpenAI') && has(c, 'Anthropic')).length + ' of ' + COS.length,
-    sub: 'firms have both OpenAI and Anthropic tie-ups',
+    sub: 'firms announced both OpenAI and Anthropic tie-ups',
     viz: () => dots(c => has(c, 'OpenAI') && has(c, 'Anthropic'), '✓ = both an OpenAI and an Anthropic tie-up announced') },
   { s: 'Talent has become the product',
     big: () => '25,000', sub: 'people in the largest named AI squad (Cognizant, Claude)',
