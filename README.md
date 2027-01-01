@@ -79,7 +79,7 @@ Collection, extraction and publishing are a fixed workflow, because they must gi
 | **Proof** | Plain code checks its answer: the page was really opened, the quote is really on it, the date is really supported, the duplicate ID is real. A failed check goes back to the agent, then to the analyst. |
 | **Control** | The agent only recommends, in [`outputs/agent_brief.md`](outputs/agent_brief.md). Nothing is published until the analyst decides, and every step it took is in [`outputs/agent_log.md`](outputs/agent_log.md). |
 
-@@RESULTS@@
+**Tested on past decisions (1 Jan 2027).** The agent was given 43 past events exactly as the pipeline first extracted them, with the analyst's answers hidden. It gave a clear answer on 32 and left 11 to the analyst. All 32 matched his decision, and 14 of the 15 approved dates were exact (9 of 15 before the agent). In its first run on 31 waiting events, a source check of 13 answers found 3 wrong; two came from a check that overruled a correct answer. The causes were fixed and each case is now a test. This is why it recommends and never publishes.
 
 It runs on a free API tier: at most 8 steps per event and a cap on calls per run. If the quota ends, the remaining events wait for the next run.
 
