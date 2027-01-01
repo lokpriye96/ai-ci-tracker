@@ -1,6 +1,6 @@
 # Analyst brief: events waiting for a decision
 
-40 events waiting · 38 checked by the verification agent · 2 not checked yet.
+44 events waiting · 38 checked by the verification agent · 6 not checked yet.
 
 The agent only recommends. To decide, open `data/review_queue.csv` and type in the `decision` column: **Accept** (take the recommendation below, with its date and source), **Approve** (publish the row as it is) or **Reject**. 
 
@@ -59,5 +59,5 @@ The agent could not settle these, or the checks did not accept its answer.
 | TEM-027 | [Tech Mahindra introduces vector squad-based pricing structure](https://www.analyticsinsight.net/artificial-intelligence/wipro-ltimindtree-tech-mahindra-how-ai-is-changing-it-deal-pricing) | UNVERIFIABLE: The article is a general industry analysis piece and does not constitute a formal announcement of a new pricing structure by Tech Mahindra. |
 | TEM-028 | [Tech Mahindra secures healthcare deal tied to measurable outcomes](https://www.analyticsinsight.net/artificial-intelligence/wipro-ltimindtree-tech-mahindra-how-ai-is-changing-it-deal-pricing) | UNVERIFIABLE: The source article is an industry analysis piece on pricing models and does not announce a specific healthcare deal for Tech Mahindra. |
 
-## Not checked yet (2)
-INF-018, INF-019
+## Not checked yet (6)
+INF-018, INF-019, TCS-035, HCL-028, CAP-019, CAP-020
