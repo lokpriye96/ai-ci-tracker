@@ -1,0 +1,52 @@
+    Gemini model selected: gemini-3.5-flash-lite
+  CTS-010: want approve 2026-11-10 | got approve   2026-11-10 Primary (2) Cognizant formed a 25,000-person Claude Frontier Capability Group with Anthropic. | all checks passed
+  TEM-005: want approve 2026-08-27 | got approve   2026-08-27 Secondary (6) Tech Mahindra and Uniphore partnered to establish an Agentic AI Factory for enterprise solutions. | all checks passed
+  HCL-011: want approve 2026-10-12 | got approve   2026-10-12 Secondary (5) HCLTech reported $219 million in advanced AI revenue for Q2FY27 on October 12, 2026. | all checks passed
+  ACN-010: want approve 2026-11-05 | got approve   2026-11-05 Secondary (7) Accenture and Mondelēz partnered to redesign the Order-to-Cash process using agentic AI. | all checks passed
+  TCS-014: want approve 2026-07-13 | got approve   2026-07-13 Secondary (7) TCS expanded its AI partnership with ABB to manage global network operations using AI. | all checks passed
+  TCS-015: want approve 2026-07-12 | got ask    Secondary (5) Sources disagree on the exact announcement date between July 12 and July 13, 2026. | all checks passed
+  HCL-016: want approve 2026-11-17 | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  CTS-012: want approve 2026-11-18 | got approve   2026-11-18 Primary (4) Cognizant launched Patient Hub Operations using NVIDIA accelerated computing and AI agents to streamline patient support workflows. | all checks passed
+  CTS-014: want approve 2026-11-19 | got approve   2026-11-19 Secondary (4) Cognizant opened a dedicated AI training facility in Chennai to certify 15,000 employees. | all checks passed
+  TEM-010: want approve 2026-08-28 | got approve   2026-08-28 Primary (7) Tech Mahindra and Rezolve Ai formed a global strategic alliance to deploy agentic commerce solutions for enterprises. | all checks passed
+  TEM-011: want approve 2026-10-22 | got approve   2026-10-22 Secondary (4) Tech Mahindra announced a partnership with AI coding platform SpaceXSI for AI-assisted software engineering. | all checks passed
+  TCS-016: want approve 2026-11-04 | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  CTS-015: want approve 2026-06-18 | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  TCS-018: want approve 2026-06-09 | got approve   2026-06-09 Secondary (4) TCS disclosed during its AGM that its AI annualised run rate reached nearly $2.5 billion. | all checks passed
+  CTS-016: want approve 2026-10-29 | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  TEM-013: want approve 2026-09-29 | got approve   2026-09-29 Secondary (3) Tech Mahindra partnered with Infinite Uptime to scale Physical AI in manufacturing operations. | all checks passed
+  TCS-017: want approve 2026-05-27 | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  TCS-020: want approve 2025-08-05 | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  WIP-019: want approve 2026-11-25 | got ask    Secondary (8) Analyst should weigh whether AI is central enough to this outsourcing and finance transformation deal. | all checks passed
+  ACN-013: want approve 2026-12-02 | got approve   2026-12-02 Primary (3) Accenture and Jio Platforms formed a $480 million joint venture to deliver autonomous enterprise AI solutions. | all checks passed
+  ACN-014: want approve 2026-12-02 | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  CTS-018: want approve 2026-12-07 | got approve   2026-12-06 Primary (2) Cognizant secured a three-year deal with Tyro to unify its data platform and deploy agentic AI solutions. | all checks passed
+  CAP-015: want approve 2025-07-03 | got approve   2025-07-03 Secondary (3) Capgemini officially launched its Resonance AI Framework to scale enterprise AI adoption. | all checks passed
+  TEM-014: want approve 2026-12-07 | got approve   2026-12-07 Secondary (8) Tech Mahindra launched a Forward Deployed Engineering unit with 2,000+ AI engineers. | all checks passed
+  INF-010: want reject  | got reject INTERNAL    (1) General fresher hiring plans are internal workforce management rather than a specific market-facing AI initiative. | all checks passed
+  TEM-009: want reject  | got reject DUPLICATE TEM-005   (2) This partnership was already published as TEM-005. | all checks passed
+  TCS-012: want reject  | got reject WRONG_COMPANY    (1) The event is attributed to TCS, but the content and headline explicitly report on HCLTech's financial results. | all checks passed
+  TCS-013: want reject  | got reject WRONG_COMPANY    (1) The announcement describes a partnership involving HCLTech, not TCS. | all checks passed
+  WIP-014: want reject  | got reject DUPLICATE WIP-003   (1) This announcement is a duplicate of WIP-003, which was already published. | all checks passed
+  WIP-015: want reject  | got reject UNVERIFIABLE    (4) The deal involves an unnamed client and relies on a single trade article without an official announcement. | all checks passed
+  HCL-014: want reject  | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  ACN-011: want reject  | got reject RESULTS_NO_AI    (1) Quarterly or annual financial results with no AI-specific revenue disclosure. | all checks passed
+  INF-012: want reject  | got reject RESULTS_NO_AI    (1) Quarterly results reporting total large deal wins without a specific individual deal announcement. | all checks passed
+  INF-013: want reject  | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  WIP-017: want reject  | got reject RECOGNITION    (1) This is an award or recognition, not a tracked event type like a partnership or acquisition. | all checks passed
+  HCL-017: want reject  | got reject DUPLICATE HCL-011   (1) Duplicate: Q2 FY27 Advanced AI revenue ($219M, $876M annualised) already recorded as HCL-011. | all checks passed
+  HCL-018: want reject  | got reject DUPLICATE HCL-005   (4) Duplicate of HCL-005; this results article refers back to the July 2026 Mercedes-Benz deal. | all checks passed
+  HCL-019: want reject  | got reject UNVERIFIABLE    (3) Unnamed client in a quarterly results article with no standalone announcement found. | all checks passed
+  TCS-019: want reject  | got reject BUNDLE    (3) The article is an AGM speech summarizing broad AI strategy and existing partnerships rather than announcing a new standalone partnership. | all checks passed
+  INF-015: want reject  | got reject INTERNAL    (4) Internal IT project described in an annual report, with no offer to the market. | all checks passed
+  INF-020: want reject  | got reject RESULTS_NO_AI    (3) Quarterly results with no AI-specific disclosure. | all checks passed
+  WIP-021: want reject  | got reject RESULTS_NO_AI    (2) Quarterly financial results with no AI-specific revenue disclosure. | all checks passed
+  TEM-018: want reject  | got reject UNVERIFIABLE    (8) Single broker report mentioning a new AI engineering unit without a matching official press release. | all checks passed
+# Agent test on past events (2027-01-01, test set)
+
+- Events: 43 · model calls: 195 · average steps: 4.5
+- Gave a clear answer: 32 of 43 (the rest go to the analyst as "ask")
+- Clear answers that match the analyst: 32 of 32
+- Approvals with the exact announcement date: 14 of 15 (the pipeline alone: 9)
+- Approvals with an official source: 5 of 15
+
