@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from ci_tracker.collect import Article, collect_all, fetch_text  # noqa: E402
 from ci_tracker.extract import extract_events  # noqa: E402
-from ci_tracker.validate import canonical_company, is_duplicate, validate_event  # noqa: E402
+from ci_tracker.validate import canonical_company, decided_before, is_duplicate, validate_event  # noqa: E402
 from ci_tracker.queue_hygiene import prune_queue  # noqa: E402
 
 try:
@@ -148,7 +148,7 @@ def main() -> None:
     else:
         articles = collect_all(args.days, args.per_query, max_per_company=args.max_per_company,
                                skip_urls={r.get("source_url", "") for r in
-                                          db + read_csv(REVIEW) + read_csv(REJECTED)})
+                                          db + read_csv(REVIEW) + read_csv(REJECTED) + read_csv(RETIRED)})
     print(f"    {len(articles)} articles")
 
     print("2/3 Extracting events with LLM ...")
@@ -188,7 +188,7 @@ def main() -> None:
         if ev["validation_status"] == "Rejected":
             rejected.append(ev)
             continue
-        if is_duplicate(ev, db + read_csv(REVIEW) + verified + review):
+        if is_duplicate(ev, db + read_csv(REVIEW) + verified + review) or decided_before(ev, read_csv(RETIRED)):
             dupes += 1
             continue
         ev["event_id"] = next_id(ev["company"], db + verified + review)

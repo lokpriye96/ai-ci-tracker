@@ -319,3 +319,55 @@ def test_queue_repeats_keep_first_and_decided_rows():
              source_url="https://q/2", headline="Tech Mahindra unveils Project Helix", summary="Project Helix")]
     out = queue_repeats(q, db)
     assert list(out) == ["TEM-030"] and "TEM-014" in out["TEM-030"]
+
+
+# --- decision memory: rejected items came back after the 14 Dec 2026 review (real cases) ---
+
+def test_rejected_story_is_not_queued_again():
+    from ci_tracker.validate import decided_before
+    url = "https://www.moneycontrol.com/tech-mahindra-brokerages"
+    past = _ev(event_id="TEM-018", action="Rejected at review", reason="Duplicate of TEM-014", source_url=url,
+               event_type="Launch", event_date="2026-12-08",
+               headline="Tech Mahindra unveils new AI engineering unit for commercial deployment",
+               summary="A new AI-focused engineering unit to help enterprises move AI projects from experimentation to commercial deployment.")
+    again = _ev(event_id="TEM-025", source_url=url, event_type="Launch", event_date="2026-12-08",
+                headline="Tech Mahindra launches new AI-focused engineering initiative",
+                summary="A new AI-focused engineering initiative to help enterprises transition AI projects from experimentation to commercial deployment.")
+    other = _ev(event_id="TEM-090", source_url=url, event_type="Launch", event_date="2026-12-08",
+                headline="Tech Mahindra opens quantum lab in Helsinki", summary="A research lab for quantum algorithms.")
+    assert decided_before(again, [past]) is past
+    assert decided_before(other, [past]) is None          # new story, same article
+    assert decided_before(dict(again, source_url="https://other.example/a"), [past]) is past   # another site, same month
+    unproven = dict(past, reason="Not verifiable: single article, no company announcement found")
+    assert decided_before(dict(again, source_url="https://other.example/a"), [unproven]) is None  # new proof may arrive
+
+
+def test_duplicate_of_a_waiting_row_does_not_remove_the_original():
+    from ci_tracker.validate import decided_before
+    row = _ev(event_id="TEM-017", counterparty="HPE", headline="Tech Mahindra partners with HPE for agentic AI",
+              summary="Agentic AI solutions with HPE.")
+    removed = dict(row, event_id="TEM-024", action="Removed from review queue", source_url="https://b.example/2",
+                   reason="Duplicate of queue row TEM-017")
+    assert decided_before(row, [removed]) is None
+
+
+def test_every_decision_is_remembered_in_full():
+    from run_pipeline import read_csv, RETIRED, REVIEW
+    from ci_tracker.validate import decided_before
+    log = read_csv(RETIRED)
+    assert all(r["company"] and r["headline"] and r["source_url"] and r["reason"] for r in log)
+    back = [r["event_id"] for r in read_csv(REVIEW)
+            if not r["decision"].strip() and not r["analyst_note"].strip() and decided_before(r, log)]
+    assert not back, f"already decided, waiting again: {back}"
+
+
+def test_source_with_only_known_articles_falls_through(monkeypatch):
+    from ci_tracker import collect
+    a = lambda u: collect.Article("Wipro", "Wipro launches AI platform", u, "2026-12-28", "x")
+    monkeypatch.setattr(collect, "COMPANIES", {"Wipro": ["Wipro"]})
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    monkeypatch.setattr(collect, "search_gdelt", lambda c, days: [a("https://known.example")])
+    monkeypatch.setattr(collect, "search_bing", lambda c: [a("https://new.example")])
+    monkeypatch.setattr(collect, "search_news", lambda *x, **k: [])
+    out = collect.collect_all(with_text=False, skip_urls={"https://known.example"})
+    assert [x.url for x in out] == ["https://new.example"]

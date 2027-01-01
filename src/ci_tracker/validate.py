@@ -262,6 +262,37 @@ def other_company_in_headline(ev: dict) -> str | None:
     return None
 
 
+def _overlap(a: dict, b: dict) -> float:
+    """Share of the shorter event's distinctive words (headline + summary) found in the other."""
+    drop = _STOP | set(_words(str(a.get("company", ""))))
+    wa, wb = (set(_words(f"{r.get('headline', '')} {r.get('summary', '')}")) - drop for r in (a, b))
+    return len(wa & wb) / max(1, min(len(wa), len(wb)))
+
+
+def decided_before(ev: dict, decided: list[dict]) -> dict | None:
+    """The past rejection or removal that `ev` repeats, if any.
+
+    - the same article telling the same story again (at least half of the distinctive words match;
+      another event from the same article is a new event and stays);
+    - the same story from another site within 30 days of one the analyst rejected. Items rejected
+      as "Not verifiable" are the exception: a new source may be the proof that was missing."""
+    for old in decided:
+        if old.get("company") != ev.get("company") or _overlap(ev, old) < 0.5:
+            continue
+        if old.get("source_url") and old.get("source_url") == ev.get("source_url"):
+            return old
+        if old.get("action") != "Rejected at review" or "not verifiable" in (old.get("reason") or "").lower():
+            continue
+        try:
+            gap = abs((datetime.strptime(str(ev["event_date"]), "%Y-%m-%d")
+                       - datetime.strptime(str(old["event_date"]), "%Y-%m-%d")).days)
+        except (KeyError, ValueError):
+            continue
+        if gap <= 30:
+            return old
+    return None
+
+
 def queue_repeats(queue: list[dict], db: list[dict]) -> dict[str, str]:
     """Undecided review-queue rows that repeat a published event or an earlier queue row,
     or that belong to another competitor. Returns {event_id: reason}. Rows that already

@@ -4,7 +4,7 @@
 An end-to-end competitive intelligence (CI) workflow. It uses an LLM to pull **launches, partnerships, acquisitions and AI disclosures** from public news, checks every event against its source, and turns the result into a **competitor database, battle cards and an interactive dashboard**.
 
 **Competitors tracked (8):** Accenture · TCS · Infosys · Wipro · HCLTech · Cognizant · Capgemini · Tech Mahindra
-**Window:** Jun 2025 – Dec 2026 · **Events:** 105 verified against their source, 42 awaiting analyst approval (updated 28 Dec 2026) · **Every event links to its source**
+**Window:** Jun 2025 – Dec 2026 · **Events:** 105 verified against their source, 38 awaiting analyst approval (updated 1 Jan 2027) · **Every event links to its source**
 
 🔗 **Live dashboard:** https://lokpriye96.github.io/ai-ci-tracker/  
 ➡️ **Next: Project 2, Market analytics:** https://lokpriye96.github.io/genai-services-market-analytics/
@@ -61,7 +61,7 @@ flowchart LR
 | Model confidence low · article text unavailable | **Review** |
 | Headline is about another tracked competitor (e.g. an HCLTech deal in a TCS-vs-HCLTech article) | **Reject** |
 | Same counterparty within 30 days (name, short name or initials, any event type) · same results release · same priced deal or source article at any date · matching distinctive phrases | **De-duplicate** |
-| A queued item that repeats a published event or an earlier queued item | **Removed from queue** after every refresh and review, with the reason logged |
+| A queued item that repeats a published event, an earlier queued item or a story the analyst already rejected | **Removed from queue** after every refresh and review, with the reason logged |
 | Company newsroom / wire service / exchange filing vs media | **Source tier** (Primary / Secondary) |
 
 The test suite feeds in a deliberately **hallucinated acquisition**. The validator catches it and sends it to review (`tests/test_pipeline.py`).

@@ -181,18 +181,21 @@ def collect_all(days: int = 14, per_query: int = 8, with_text: bool = True,
     skip_urls = skip_urls or set()
     articles = []
     for company in COMPANIES:
-        found, source = [], "none"
+        found, source, candidates = [], "none", []
         for name, fn in (("GDELT", lambda: search_gdelt(company, days=days)),
                          ("Bing News", lambda: search_bing(company)),
                          ("Google News", lambda: search_news(company, days=days, per_query=per_query))):
+            if name == "Google News" and found:
+                break  # last resort only: its links are redirects, so article text is rarely available
             try:
-                found = [a for a in fn() if looks_like_event(a)]
+                hits = [a for a in fn() if looks_like_event(a)]
             except (requests.RequestException, ET.ParseError, ValueError):
-                found = []
-            if found:
-                source = name
-                break
-        candidates = [a for a in found if a.url not in skip_urls]
+                hits = []
+            if hits:
+                found, source = hits, name
+                candidates = [a for a in hits if a.url not in skip_urls]
+            if candidates:
+                break  # a source that returns only known articles is not an answer: try the next one
         picked = candidates[:max_per_company]
         if with_text:
             for a in picked:

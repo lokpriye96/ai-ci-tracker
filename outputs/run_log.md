@@ -488,3 +488,10 @@ Every automated or manual run is recorded here.
   - [Verified] TEM-027 Tech Mahindra: Tech Mahindra introduces vector squad-based pricing structure (https://www.analyticsinsight.net/artificial-intelligence/wipro-ltimindtree-tech-mahindra-how-ai-is-changing-it-deal-pricing)
   - [Verified] TEM-028 Tech Mahindra: Tech Mahindra secures healthcare deal tied to measurable outcomes (https://www.analyticsinsight.net/artificial-intelligence/wipro-ltimindtree-tech-mahindra-how-ai-is-changing-it-deal-pricing)
   - [Rejected] Tech Mahindra: Wipro adopts AI consumption-based pricing models - headline is about Wipro, not Tech Mahindra
+
+## Analyst review 2027-01-01
+- Review queue tidy: 4 repeat(s) removed, logged in data/retired_ids.csv
+  - [Removed] INF-016: Already decided as INF-014: Out of scope: a certification/recognition (CMMI AI Maturity Level 5), not a tracked event type
+  - [Removed] TCS-030: Already decided as TCS-019: Duplicate: restates partnerships already recorded (TCS-001, TCS-002, TCS-004)
+  - [Removed] WIP-024: Already decided as WIP-021: Quarterly results with no AI-specific disclosure
+  - [Removed] TEM-025: Already decided as TEM-018: Duplicate of TEM-014: the Forward Deployed Engineering unit (7 Dec), reported again in a brokerage note

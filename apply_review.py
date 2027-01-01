@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 from ci_tracker.config import COMPANIES, EVENT_TYPES, STRATEGIC_THEMES  # noqa: E402
-from ci_tracker.queue_hygiene import prune_queue  # noqa: E402
+from ci_tracker.queue_hygiene import log_retired, prune_queue  # noqa: E402
 
 DB = ROOT / "data" / "ci_events.csv"
 REVIEW = ROOT / "data" / "review_queue.csv"
@@ -71,7 +71,6 @@ def main() -> int:
     for f in DECISION_FIELDS[::-1]:
         if f not in q_fields:
             q_fields.insert(0, f)
-    ret_fields, _ = read(RETIRED)
 
     approved, rejected, held, keep = [], [], [], []
     for row in queue:
@@ -95,11 +94,8 @@ def main() -> int:
         with DB.open("a", encoding="utf-8", newline="") as f:
             csv.DictWriter(f, fieldnames=db_fields, extrasaction="ignore").writerows(approved)
     if rejected:
-        with RETIRED.open("a", encoding="utf-8", newline="") as f:
-            w = csv.writer(f)
-            for r in rejected:
-                w.writerow([r["event_id"], "Rejected at review",
-                            r.get("analyst_note") or "Rejected by analyst"])
+        log_retired(RETIRED, [(r, "Rejected at review", r.get("analyst_note") or "Rejected by analyst")
+                              for r in rejected])
     with REVIEW.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=q_fields, extrasaction="ignore")
         w.writeheader()
