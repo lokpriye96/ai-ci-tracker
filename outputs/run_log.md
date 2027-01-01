@@ -569,3 +569,29 @@ Every automated or manual run is recorded here.
   - [Rejected] HCL-028 HCLTech: HCLTech AI Labs engage over 500 global enterprises - Not an event: a cumulative client count since 2023 quoted in a feature article
   - [Rejected] CAP-019 Capgemini: Capgemini secures over €600M intelligent operations contract - Duplicate: the EUR 600M+ intelligent operations contract is already recorded in CAP-003
   - [Rejected] CAP-020 Capgemini: Capgemini expands data sovereignty offerings via hyperscaler partnerships - Not a single event: a results article listing existing hyperscaler partnerships
+
+## Run 2027-01-01 09:28 UTC
+- Trigger: GitHub Actions · run 53118621171
+- LLM: gemini / gemini-3.1-flash-lite · look-back 14 days
+- Articles sent to LLM: 31 · LLM errors: 0
+- Candidate events: 20 → verified 3, needs review 2, rejected 7, duplicates skipped 8
+  - Collected: Accenture: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: TCS: 10 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Infosys: 8 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Wipro: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: HCLTech: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Cognizant: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 10 event-like via Bing News, 3 kept, 3 with article text
+  - Collected: Tech Mahindra: 11 event-like via Bing News, 4 kept, 3 with article text
+  - [Verified] WIP-026 Wipro: Wipro reports metrics on Microsoft 365 Copilot usage and agent deployment (https://finance.yahoo.com/technology/ai/articles/wipro-ai-metrics-distinguishing-activity-143417044.html)
+  - [Verified] HCL-030 HCLTech: HCLTech showcases AI-native telecom solutions at MWC 2026 (https://finance.yahoo.com/news/hcltech-drive-dialogues-ai-native-165200802.html)
+  - [Verified] CAP-021 Capgemini: Capgemini to hire 45,000 employees with focus on AI skills (https://www.financialexpress.com/life/technology-capgemini-india-to-hire-up-to-45000-in-2025-to-prioritise-ai-ready-workforce-3934551/)
+  - [Needs review] HCL-029 HCLTech: HCLTech plans to launch a 500 million dollar deeptech investment fund (https://www.msn.com/en-in/news/other/hcltech-eyes-500-million-deeptech-fund-amid-fears-of-ai-disruption/ar-AA2j2iP2)
+  - [Needs review] CTS-027 Cognizant: Cognizant launches agentic AI solution for Oracle finance systems (https://www.msn.com/en-us/news/other/cognizant-introduces-agentic-ai-offering-for-oracle-enterprise-finance/ar-AA2k894O)
+  - [Rejected] Accenture: Accenture and Google launch Gemini Enterprise Business Group - unknown event_type ''
+  - [Rejected] TCS: Infosys reports growth in AI services revenue contribution - headline is about Infosys, not TCS; unknown event_type ''
+  - [Rejected] TCS: TCS reports over $3.1 billion in annualised AI-related service revenue - unknown event_type ''
+  - [Rejected] Infosys: Infosys reports growth in AI services revenue contribution - unknown event_type ''
+  - [Rejected] Capgemini: Capgemini Research Institute publishes report on AI-driven cybersecurity challenges - unknown event_type ''
+  - [Rejected] Tech Mahindra: Tech Mahindra and ServiceNow expand partnership for enterprise AI deployment - unknown event_type ''
+  - [Rejected] Tech Mahindra: Tech Mahindra to launch AI and Innovation Center of Excellence - unknown event_type ''; theme outside taxonomy

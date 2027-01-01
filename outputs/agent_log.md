@@ -623,3 +623,19 @@ Every step the verification agent took, newest run last.
   - opened finance.yahoo.com (official release)
   - repeated an action
 - **HCL-027** → approve, 1 steps: HCLTech is acquiring Guardian's India GCC to accelerate AI-powered modernization and technology transformation, which is a significant strategic move in scope.
+
+## Run 2027-01-01 09:29 UTC
+- 6 of 6 events checked · 16 model calls
+- **TCS-035** → approve, 3 steps: TCS launched an AI-focused talent development program in partnership with the University of Cincinnati and Salesforce to build an AI-ready workforce.
+  - second look: An earlier article exists: 2026-04-14 "TCS Partners with University of Cincinnati to Launch 'My First AI Job' Skills Training Program - scanx.trade" (scanx.trad
+  - checks: checks passed; note: An earlier article exists: 2026-04-14 "TCS Partners with University of Cincinnati to Launch 'My First AI Job' Skills Training Program - scanx.trade" (scanx.trade)
+- **WIP-026** → ask, 4 steps: The event relies on a third-party commentary piece; no official Wipro press release or filing confirms these specific internal metrics.
+  - searched "Wipro 29,000 end-user agents Microsoft 365 Copilot" (14 results)
+  - answer sent back: an official announcement exists: "Wipro Collaborates with Microsoft to Launch a Suite of Generative AI-Powered Virtual Assistants for Financial Services - Wipro" (Wipro, 2024-05-06). A page that does not open is not an unverifiable event: recommend "ask" and point the analyst to it
+- **HCL-030** → reject (NO_AI_ANGLE), 2 steps: This is a trade show presence showcasing existing solutions, which is marketing and positioning rather than a strategic event that would trigger a competitive response.
+- **CAP-021** → reject (INTERNAL), 1 steps: General hiring plans, even with a stated focus on AI skills, are considered internal operational matters rather than specific AI talent commitments.
+- **HCL-029** → reject (DUPLICATE of HCL-020), 1 steps: This event is a duplicate of HCL-020, which covers the same $500 million AI and deeptech investment fund announcement.
+- **CTS-027** → approve, 5 steps: Cognizant officially launched an agentic AI offering for Oracle finance systems on 2026-12-21, which is a market-facing move involving AI.
+  - opened www.prnewswire.com (official release)
+  - repeated an action
+  - repeated an action
