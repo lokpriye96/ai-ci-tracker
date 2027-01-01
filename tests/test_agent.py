@@ -75,7 +75,7 @@ def test_a_failed_check_goes_back_to_the_agent_and_can_be_fixed():
 def test_duplicate_must_name_a_real_matching_event():
     dup = lambda i: {"recommendation": "reject", "reason_code": "DUPLICATE", "duplicate_of": i, "reason": "x"}
     assert "not an existing event" in ag.check_finish(dup("INF-999"), EV, {}, MEM, 0, TODAY)[0]
-    assert "does not look like" in ag.check_finish(dup("INF-003"), EV, {}, MEM, 0, TODAY)[0]
+    assert "worded differently" in ag.check_finish(dup("INF-003"), EV, {}, MEM, 0, TODAY)[0]
     real = {**EV, "event_id": "INF-050"}
     assert ag.check_finish(dup("INF-050"), EV, {}, {**MEM, "published": [real]}, 0, TODAY) == []
     assert ag.check_finish({"recommendation": "reject", "reason_code": "UNVERIFIABLE"}, EV, {}, MEM, 1, TODAY)
@@ -231,3 +231,53 @@ def test_short_partner_names_and_other_partners_are_told_apart():
     pg = ag.Page(url=URL, title="Accenture Federal Services partners with Reflection to deliver AI for government",
                  published="2026-12-03", text="x", official=False)
     assert "earlier" not in ag.second_look({**GOOD, "event_date": "2026-12-03"}, afs, {URL: pg}, other, 3)
+
+
+# --- mistakes found when the analyst's side checked the first real run (1 Jan 2027) ---
+NONE = {"published": [], "waiting": [], "decided": []}
+
+
+def _dup(i):
+    return {"recommendation": "reject", "reason_code": "DUPLICATE", "duplicate_of": i, "reason": "same launch"}
+
+
+def test_duplicate_with_other_wording_is_accepted_when_close_in_time_or_insisted_on():
+    ev = {**EV, "company": "Capgemini", "event_id": "CAP-014", "counterparty": "", "event_date": "2025-07-02", "event_type": "Launch", "source_tier": "Primary",
+          "headline": "Capgemini launches strategic AI framework for enterprises", "summary": "A framework for business value."}
+    old = {**ev, "event_id": "CAP-015", "event_date": "2025-07-03", "headline": "Capgemini launches its Resonance AI Framework",
+           "summary": "Resonance helps firms scale."}
+    assert ag.check_finish(_dup("CAP-015"), ev, {}, {**NONE, "published": [old]}, 2, TODAY) == []
+    far = {**old, "event_date": "2026-03-01", "headline": "Resonance goes live", "summary": ""}
+    mem = {**NONE, "published": [far]}
+    r = ag.investigate(ev, mem, llm=scripted(act("finish", **_dup("CAP-015")), act("finish", **_dup("CAP-015"))),
+                       search=lambda q: [], open_page=page, today=TODAY)
+    assert r.recommendation == "reject" and "please compare" in r.checks
+
+
+def test_a_page_that_does_not_open_is_not_an_unverifiable_event():
+    ev = {**EV, "company": "Wipro", "counterparty": "CrowdStrike", "headline": "Wipro partners with CrowdStrike for AI-powered security",
+          "source_url": "https://www.businesswire.com/news/home/1/en"}
+    ans = {"recommendation": "reject", "reason_code": "UNVERIFIABLE", "reason": "page did not open"}
+    assert any("official announcement exists" in b for b in ag.check_finish(ans, ev, {}, NONE, 3, TODAY))
+
+
+def test_a_recap_article_is_traced_back_to_the_original_announcement():
+    ev = {**EV, "company": "TCS", "counterparty": "TPG", "event_date": "2026-05-19", "event_type": "Partnership",
+          "headline": "TCS launches HyperVault AI infrastructure business with TPG", "summary": ""}
+    hits = {str(i): {"title": f"TCS, TPG partner to invest in HyperVault AI data centre {i}", "source": f"Outlet {i}",
+                     "date": "2025-11-20", "url": f"https://n.example/{i}"} for i in range(2)}
+    late = ag.Page(url=URL, title="TCS aims to be the largest AI tech firm", published="2026-05-19",
+                   text="TCS launched HyperVault with TPG, an AI infrastructure business, it said in the annual report.")
+    ans = {**GOOD, "event_date": "2026-05-19", "evidence_quote": "TCS launched HyperVault with TPG, an AI infrastructure business"}
+    mem = {**NONE, "published": [{**OLD, "company": "TCS"}]}
+    assert "2025-11-20" in ag.second_look(ans, ev, {URL: late}, hits, 3, mem)
+    assert ag.check_finish({**ans, "event_date": "2025-11-20"}, ev, {URL: late}, mem, 3, TODAY, hits) == []
+
+
+def test_possible_repeat_of_a_published_event_is_questioned():
+    ev = {**EV, "company": "Capgemini", "counterparty": "", "headline": "Capgemini launches strategic AI framework", "summary": ""}
+    old = {**OLD, "company": "Capgemini", "event_id": "CAP-015", "event_date": "2025-07-03",
+           "headline": "Capgemini launches its Resonance AI Framework"}
+    pg = ag.Page(url=URL, title="Capgemini unveils AI framework", published="2025-07-02", text="x", official=True)
+    ans = {**GOOD, "event_date": "2025-07-02", "reason": "Capgemini launched its Resonance AI Framework."}
+    assert ag.second_look(ans, ev, {URL: pg}, {}, 3, {**NONE, "published": [old]}).startswith("A repeat? CAP-015")

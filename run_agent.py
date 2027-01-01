@@ -35,6 +35,7 @@ from ci_tracker.validate import _overlap  # noqa: E402
 AGENT = ROOT / "data" / "agent_review.csv"
 GOLD = ROOT / "tests" / "fixtures" / "agent_gold.csv"
 LOG = ROOT / "outputs" / "agent_log.md"
+BACKUP_MODEL = "gemini-3.1-flash-lite"
 
 
 class Budget:
@@ -51,7 +52,14 @@ class Budget:
             time.sleep(wait)
         self.last = time.time()
         self.left, self.used = self.left - 1, self.used + 1
-        return call_llm(prompt, **kw)
+        try:
+            return call_llm(prompt, **kw)
+        except QuotaExhausted:      # each free model has its own daily quota: switch once to the backup
+            if os.getenv("CI_LLM_PROVIDER", "gemini") != "gemini" or os.getenv("CI_LLM_MODEL") == BACKUP_MODEL:
+                raise
+            print(f"  daily quota used up, continuing with {BACKUP_MODEL}", flush=True)
+            os.environ["CI_LLM_MODEL"] = BACKUP_MODEL
+            return call_llm(prompt, **kw)
 
 
 def log_run(title: str, results: list, note: str = "") -> None:

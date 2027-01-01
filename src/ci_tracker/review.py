@@ -79,7 +79,8 @@ def write_brief(root: Path) -> None:
                 out.append(f"| {r['event_id']} | {what} | {d} | {src} | {cell(r['reason'])}{note} |")
             else:
                 code = f"{r['reason_code']}{' of ' + r['duplicate_of'] if r['duplicate_of'] else ''}: " if r["reason_code"] else ""
-                extra = f" Checks: {cell(r['checks'])}." if r["checks"] not in ("", "all checks passed") else ""
+                extra = ("" if r["checks"] in ("", "all checks passed") else
+                         f" **Check:** {cell(r['checks'].split('note: ')[-1])}.")
                 out.append(f"| {r['event_id']} | {what} | {code}{cell(r['reason'])}{extra} |")
     if left:
         out += ["", f"## Not checked yet ({len(left)})", ", ".join(left)]

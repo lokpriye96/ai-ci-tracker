@@ -13,7 +13,7 @@ on:
     branches: [main]
     # only news-collection code: a style or wording change (dashboard_template.html, insights.py) must not start a news run
     paths: ["src/ci_tracker/collect.py", "src/ci_tracker/extract.py", "src/ci_tracker/llm.py", "src/ci_tracker/validate.py",
-            "src/ci_tracker/config.py", "prompts/**", "run_pipeline.py"]
+            "src/ci_tracker/config.py", "prompts/extract_event.md", "run_pipeline.py"]
   schedule:
     - cron: "17 3 * * 1"   # every Monday 03:17 UTC (08:47 IST)
 
@@ -63,6 +63,19 @@ jobs:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python run_pipeline.py --days "${{ github.event.inputs.days || '14' }}" --max-per-company 4
+
+      # The agent checks the new waiting events and writes its advice for the analyst. It cannot publish.
+      # If it fails or the free quota ends, the refresh still goes through and the rest waits for next week.
+      - name: Verification agent (advice only)
+        if: env.HAS_KEY == 'true'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          CI_LLM_PROVIDER: gemini
+          CI_AGENT_MAX_CALLS: "120"
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python run_agent.py
 
       - name: Rebuild outputs
         if: env.HAS_KEY == 'true'

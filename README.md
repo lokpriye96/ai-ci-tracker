@@ -42,10 +42,15 @@ Full write-up: [`outputs/key_findings.md`](outputs/key_findings.md) · Battle ca
 flowchart LR
     A[Collect<br/>GDELT news API, then Bing News,<br/>then Google News, or press-release URLs] --> B[Extract<br/>LLM to fixed JSON schema<br/>+ evidence quote]
     B --> C{Validate<br/>rule checks}
-    C -->|pass or soft fail| E[Human review queue]
+    C -->|pass or soft fail| E[Review queue]
     C -->|hard fail| F[Rejected log]
-    E -->|analyst approves| D[(Competitor database<br/>ci_events.csv)]
-    E -->|analyst rejects| J[Retired-IDs log]
+    E --> V[Verification agent<br/>searches, opens sources,<br/>recommends with proof]
+    V --> K{Code checks<br/>the agent's proof}
+    K -->|not proven| V
+    K -->|advice| N[Analyst decides]
+    N -->|approves| D[(Competitor database<br/>ci_events.csv)]
+    N -->|rejects| J[Decision memory<br/>retired_ids.csv]
+    J -.->|past decisions guide| V
     D --> G[Excel workbook<br/>live formulas]
     D --> H[Interactive dashboard]
     D --> I[Analyst findings<br/>+ battle cards]
@@ -64,6 +69,20 @@ flowchart LR
 | A queued item that repeats a published event, an earlier queued item or a story the analyst already rejected | **Removed from queue** after every refresh and review, with the reason logged |
 | Company newsroom / wire service / exchange filing vs media | **Source tier** (Primary / Secondary) |
 
+### The verification agent
+
+Collection, extraction and publishing are a fixed workflow, because they must give the same result every time. Checking an event is different: each one needs its own path to the original announcement. That step is an **AI agent**. It gets a goal, chooses its own next action (search, open a page, look up past records, finish) and stops when it can prove an answer.
+
+| Layer | What it does |
+|---|---|
+| **Judgment** | The agent follows the analyst's written rules ([`prompts/analyst_judgment.md`](prompts/analyst_judgment.md)) and sees how he decided the most similar past cases. |
+| **Proof** | Plain code checks its answer: the page was really opened, the quote is really on it, the date is really supported, the duplicate ID is real. A failed check goes back to the agent, then to the analyst. |
+| **Control** | The agent only recommends, in [`outputs/agent_brief.md`](outputs/agent_brief.md). Nothing is published until the analyst decides, and every step it took is in [`outputs/agent_log.md`](outputs/agent_log.md). |
+
+@@RESULTS@@
+
+It runs on a free API tier: at most 8 steps per event and a cap on calls per run. If the quota ends, the remaining events wait for the next run.
+
 The test suite feeds in a deliberately **hallucinated acquisition**. The validator catches it and sends it to review (`tests/test_pipeline.py`).
 
 ## Outputs
@@ -81,7 +100,7 @@ The pipeline runs in **GitHub Actions** every Monday, and on demand from the Act
 The LLM step uses the **Gemini API**; its key is stored as an encrypted GitHub secret and never appears in the code.
 Every run is recorded in [`outputs/run_log.md`](outputs/run_log.md): articles read, events extracted, verified, held for review and rejected, each with its source. New events from automated runs, including those that pass every rule check, wait in `data/review_queue.csv`. Only analyst-approved events enter the database, Excel and dashboard. Removed or merged event IDs are logged with the reason in [`data/retired_ids.csv`](data/retired_ids.csv) and are never reused.
 
-**How an analyst approves events (no code):** open [`data/review_queue.csv`](data/review_queue.csv), click the pencil (Edit) icon, check each row's `source_url`, type `Approve` or `Reject` at the start of the row (the `decision` column), add a reason in `analyst_note` if useful, and click **Commit changes**. The **Apply analyst review** workflow then publishes approved events to the database, logs rejected ones in `retired_ids.csv`, re-runs the tests and rebuilds the Excel workbook and dashboard. A row that reuses an existing event ID or source article, or breaks the taxonomy, is not published; it stays in the queue with the reason.
+**How an analyst approves events (no code):** open [`data/review_queue.csv`](data/review_queue.csv), click the pencil (Edit) icon, check each row's `source_url`, type `Accept` (take the agent's recommendation, with the date and source it found), `Approve` (publish the row as it stands) or `Reject` at the start of the row (the `decision` column), add a reason in `analyst_note` if useful, and click **Commit changes**. The **Apply analyst review** workflow then publishes approved events to the database, logs rejected ones in `retired_ids.csv`, re-runs the tests and rebuilds the Excel workbook and dashboard. A row that reuses an existing event ID or source article, or breaks the taxonomy, is not published; it stays in the queue with the reason.
 
 **Live check:** after every publish, and daily at 9:00 AM IST, the **Live check** workflow fetches every file under `docs/` from the live site and compares it with the repo copy ([`tools/check_live.py`](tools/check_live.py)). If anything is stale or missing, the run fails and GitHub emails the owner.
 
@@ -116,14 +135,18 @@ Switch LLM provider with `CI_LLM_PROVIDER=gemini | anthropic | openai` in `.env`
 ```
 ai-ci-tracker/
 ├── run_pipeline.py            # collect → extract → validate → store
+├── run_agent.py               # verification agent on the waiting events; --eval tests it
+├── apply_review.py            # publishes the analyst's decisions
 ├── build_outputs.py           # Excel, markdown, dashboard
-├── prompts/extract_event.md   # the extraction prompt (versioned like code)
+├── prompts/                   # extraction prompt, agent prompts, the analyst's judgment rules
 ├── src/ci_tracker/
 │   ├── config.py              # competitors, taxonomy, source rules
 │   ├── collect.py             # GDELT / Bing News / Google News + article text
 │   ├── llm.py                 # Gemini / Claude / OpenAI adapters (plain REST)
 │   ├── extract.py             # article → structured events
-│   ├── validate.py            # guard-rails + de-duplication
+│   ├── validate.py            # guard-rails, de-duplication, decision memory
+│   ├── agent.py               # the verification agent and the checks on its answers
+│   ├── review.py              # agent brief, Accept, and the agent's scorecard
 │   └── insights.py            # analyst findings and battle cards
 ├── src/dashboard_template.html
 ├── data/ci_events.csv         # the competitor database

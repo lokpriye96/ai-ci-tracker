@@ -259,6 +259,37 @@ class Result:
     trace: list[str] = field(default_factory=list)
 
 
+def _alike(a: dict, b: dict) -> bool:
+    return (_same_cp(a.get("counterparty") or "", b.get("counterparty") or "") or _overlap(a, b) >= 0.25
+            or is_duplicate(a, [b]))
+
+
+def _near(a: dict, b: dict, days: int) -> bool:
+    try:
+        return abs((date.fromisoformat(a["event_date"]) - date.fromisoformat(b["event_date"])).days) <= days
+    except (KeyError, ValueError):
+        return False
+
+
+def rare_words(text: str, memory: dict) -> set[str]:
+    """Names that single out one story ('hypervault', 'resonance'): long words the tracker's other events hardly use."""
+    rows = memory["published"] + memory["decided"]
+    used: dict[str, int] = {}
+    for r in rows:
+        for w in set(_words(f"{r.get('headline', '')} {r.get('summary', '')}")):
+            used[w] = used.get(w, 0) + 1
+    return {w for w in _words(text) if len(w) >= 7 and w.isalpha() and used.get(w, 0) <= 1}
+
+
+def reported_dates(hits: dict[str, dict], ev: dict) -> set[str]:
+    """Dates on which at least two different outlets ran a headline naming the firm, the partner and the story."""
+    seen: dict[str, set[str]] = {}
+    for h in hits.values():
+        if h["date"] and related(h["title"], ev):
+            seen.setdefault(h["date"], set()).add(h["source"].lower())
+    return {d for d, who in seen.items() if len(who) >= 2}
+
+
 def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, searches: int,
                  today: date | None = None, hits: dict[str, dict] | None = None) -> list[str]:
     """Plain-code checks on the agent's answer. An empty list means it may be shown to the analyst."""
@@ -280,9 +311,15 @@ def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, sear
                 bad.append("duplicate_of is not an existing event ID")
             elif o.get("company") != ev["company"]:
                 bad.append(f"{o['event_id']} belongs to {o.get('company')}, not {ev['company']}")
-            elif not (_same_cp(ev.get("counterparty") or "", o.get("counterparty") or "")
-                      or _overlap(ev, o) >= 0.25 or is_duplicate(ev, [o])):
-                bad.append(f"{o['event_id']} (\"{o.get('headline')}\") does not look like the same announcement")
+            elif not _alike(ev, o):
+                if not _near(ev, o, 30):
+                    bad.append(f"{o['event_id']} (\"{o.get('headline')}\") is worded differently and far apart in time. "
+                               f"If it is the same announcement, give the same answer again")
+        proof = list(official_dates(hits or {}, ev).values())
+        if code == "UNVERIFIABLE" and (proof or is_official(ev.get("source_url") or "")):
+            where = f"\"{proof[0]['title']}\" ({proof[0]['source']}, {proof[0]['date']})" if proof else ev["source_url"]
+            bad.append(f"an official announcement exists: {where}. A page that does not open is not an unverifiable "
+                       f"event: recommend \"ask\" and point the analyst to it")
         if code == "UNVERIFIABLE" and searches < 2:
             bad.append("search at least twice with different words before calling an event unverifiable")
         return bad
@@ -307,7 +344,7 @@ def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, sear
     if d < TRACKING_START:
         bad.append("event_date is before 1 June 2025: reject as OUT_OF_WINDOW")
     if d.isoformat() not in dates_in(page.text) | short_dates_in(page.text, page.published) | {page.published} \
-            | set(official_dates(hits or {}, ev)):
+            | set(official_dates(hits or {}, ev)) | reported_dates(hits or {}, ev):
         bad.append(f"the page does not show {d.isoformat()} as its date (published: {page.published or 'not shown'})")
     own = dateline(page.text)
     if own and own != d.isoformat():
@@ -327,7 +364,8 @@ def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, sear
     return bad
 
 
-def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dict], searches: int) -> str:
+def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dict], searches: int,
+                memory: dict | None = None) -> str:
     """Questions a careful analyst would ask before approving. Each is put to the agent once; it may then
     improve its answer or confirm it."""
     page = pages.get(ans.get("source_url") or "")
@@ -336,13 +374,16 @@ def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dic
     tried = set(pages)
     mine = [h for h in hits.values() if related(h["title"], ev)
             and any(re.search(rf"(?<![A-Za-z]){re.escape(a)}(?![A-Za-z])", h["title"]) for a in COMPANIES[ev["company"]])]
+    memory = memory or {"published": [], "decided": []}
+    names = rare_words(f"{ev['headline']} {ev.get('summary', '')}", memory) if memory["published"] else set()
+    age = lambda h: (date.fromisoformat(ans["event_date"]) - date.fromisoformat(h["date"])).days
     early = sorted((h for h in mine if h["date"] and h["date"] < ans["event_date"]
-                    and (date.fromisoformat(ans["event_date"]) - date.fromisoformat(h["date"])).days <= 60),
-                   key=lambda h: h["date"])
+                    and (age(h) <= 60 or names & set(_words(h["title"])))), key=lambda h: h["date"])
     # an official release states its own date; an earlier blog or teaser does not change it
     partner = {w for w in _words(re.sub(r"\(.*?\)", "", ev.get("counterparty") or "")) if len(w) > 1} - _STOP - {"group", "inc"}
     early = [h for h in early if same_story(h["title"], page.title or ev["headline"], ev)
-             and (not partner or partner & set(_words(h["title"])))]
+             and (not partner or partner & set(_words(h["title"])))
+             or names & set(_words(h["title"]))]
     if early and not (page.official and ans["event_date"] in {dateline(page.text)} | dates_in(page.text) | {page.published}):
         h = early[0]
         if h["date"] in official_dates(hits, ev):
@@ -351,6 +392,14 @@ def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dic
         return (f"An earlier article exists: {h['date']} \"{h['title']}\" ({h['source']}). If it is the same "
                 f"announcement, the date should be {h['date']} or earlier: open "
                 f"{h['url'] or 'a page about it'} and correct your answer. If not, finish again.")
+    told = f"{page.title} {ans.get('reason', '')} {ans.get('evidence_quote', '')}"
+    for o in memory["published"]:
+        if o["company"] == ev["company"] and _near({"event_date": ans["event_date"]}, o, 45):
+            same = rare_words(o["headline"], memory) & set(_words(told)) - set(_words(ev.get("counterparty") or ""))
+            if same:
+                return (f"A repeat? {o['event_id']} \"{o['headline']}\" ({o['event_date']}) is already published and also "
+                        f"about {', '.join(sorted(same))}. If it is the same announcement, reject as DUPLICATE of "
+                        f"{o['event_id']}. If not, finish again.")
     if not page.official:
         better = next((h for h in hits.values() if h["url"] and h["url"] not in tried and is_official(h["url"])
                        and related(h["title"], ev)), None)
@@ -405,6 +454,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
     done: set[str] = set()
     searches, sent_back, nudge = 1, 0, ""      # the opening search counts as the first
     hits_seen: dict[str, dict] = {}
+    insisted, doubt = ("", ""), ""
     asked: set[str] = set()
     best: tuple[dict, str] | None = None      # last answer that passed every check
 
@@ -459,7 +509,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
             continue
         if action != "finish" and (key in done or (action == "open" and inp.get("url") in pages)
                                    or (action == "search" and searches >= 4)):
-            if best and not best[1].startswith("An earlier article"):
+            if best and not best[1].startswith(("An earlier article", "A repeat?")):
                 break         # going round in circles with a proven answer in hand: stop here
             repeats += 1
             closing = repeats >= 2 or (action == "search" and searches >= 4)
@@ -502,13 +552,21 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
         elif action == "finish":
             ans = {k: str(v if v is not None else "").strip() for k, v in inp.items()}
             bad = check_finish(ans, ev, pages, others, searches, today, hits_seen)
+            claim = (ans.get("reason_code"), ans.get("duplicate_of"))
+            if bad and claim == insisted and all("worded differently" in b for b in bad):
+                bad, doubt = [], f"worded differently from {ans['duplicate_of']}, please compare"
+            insisted = claim
+            twin = next((r for k in ("published", "waiting", "decided") for r in others[k]
+                         if r["event_id"] == ans.get("duplicate_of")), None)
+            if not bad and ans.get("reason_code") == "DUPLICATE" and twin and not _alike(ev, twin):
+                doubt = f"worded differently from {ans['duplicate_of']}, please compare"
             if bad and not best and left > 1 and sent_back < 2:
                 sent_back += 1
                 problem = f"\nYour last answer was not accepted: {'; '.join(bad)}. Correct exactly that.\n"
                 history.append(f"{label}\nNot accepted by the checks: {'; '.join(bad)}. Fix it, or use \"ask\".")
                 res.trace.append(f"answer sent back: {'; '.join(bad)}")
                 continue
-            look = "" if bad else second_look(ans, ev, pages, hits_seen, searches)
+            look = "" if bad else second_look(ans, ev, pages, hits_seen, searches, others)
             if not bad:
                 best = (ans, look)
             elif best:        # a later attempt failed: keep the answer that was proven
@@ -520,7 +578,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
                 history.append(f"{label}\nBefore this goes to the analyst: {look}")
                 res.trace.append(f"second look: {look[:160]}")
                 continue
-            return _close(res, ans, pages, bad, look)
+            return _close(res, ans, pages, bad, look, doubt)
         else:
             history.append(f"{label}\nUnknown action. Use search, open, records or finish.")
     if best:
@@ -530,10 +588,12 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
     return res
 
 
-def _close(res: Result, ans: dict, pages: dict[str, Page], bad: list[str], look: str) -> Result:
+def _close(res: Result, ans: dict, pages: dict[str, Page], bad: list[str], look: str, doubt: str = "") -> Result:
     _fill(res, ans, pages, bad)
-    if look.startswith("An earlier article"):
-        res.checks = "checks passed; note: " + re.split(r"\. (?:If it is|That is)", look)[0]
+    if look.startswith(("An earlier article", "A repeat?")):
+        doubt = re.split(r"\. (?:If it is|That is)", look)[0]
+    if doubt and not bad:
+        res.checks = "checks passed; note: " + doubt
     return res
 
 
