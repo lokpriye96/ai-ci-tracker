@@ -371,3 +371,11 @@ def test_source_with_only_known_articles_falls_through(monkeypatch):
     monkeypatch.setattr(collect, "search_news", lambda *x, **k: [])
     out = collect.collect_all(with_text=False, skip_urls={"https://known.example"})
     assert [x.url for x in out] == ["https://new.example"]
+
+
+def test_bing_feed_times_are_pacific_not_gmt():
+    from ci_tracker.collect import bing_date
+    # real case: Morningstar/PR Newswire copy of the 9 Dec 2026 Tech Mahindra-HPE release
+    assert bing_date("Tue, 08 Dec 2026 19:24:00 GMT") == "2026-12-09"
+    assert bing_date("Tue, 14 Oct 2025 03:02:00 GMT") == "2025-10-14"   # summer time, same day
+    assert bing_date("not a date") == ""
