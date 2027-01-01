@@ -26,7 +26,7 @@ OLD = {"event_id": "INF-003", "company": "Infosys", "event_date": "2026-02-18", 
 MEM = {"published": [OLD], "waiting": [EV], "decided": []}
 GOOD = {"recommendation": "approve", "reason_code": "", "duplicate_of": "", "event_date": "2025-10-14", "source_url": URL,
         "source_name": "PR Newswire", "evidence_quote": "it has been awarded a 15-year contract by the NHS Business Services Authority",
-        "reason": "Original release found; the January article only mentioned the deal."}
+        "ai_role": "central", "reason": "Original release found; the January article only mentioned the deal."}
 
 
 def scripted(*turns):
@@ -58,6 +58,7 @@ def test_agent_finds_the_original_announcement():
     ({"evidence_quote": "Infosys will replace every payroll system in the whole of Europe"}, "not copied exactly"),
     ({"source_url": "https://www.infosys.com/never-opened"}, "a page you opened"),
     ({"event_date": "2025-05-01"}, "before 1 June 2025"),
+    ({"ai_role": "positioning"}, "reject as NO_AI_ANGLE"),
 ])
 def test_an_unproven_answer_never_reaches_the_analyst_as_approve(wrong, why):
     bad = act("finish", **{**GOOD, **wrong})
@@ -110,3 +111,23 @@ def test_known_answer_set_matches_the_published_data():
         assert (g["true_decision"] == "approve") == (g["event_id"] in pub)
         if g["event_id"] in pub:
             assert g["true_date"] == pub[g["event_id"]]["event_date"]
+
+
+def test_an_earlier_article_makes_the_agent_look_again():
+    media = "https://news.example/late"
+    hits = [{"title": "Infosys wins NHS contract", "source": "Reuters", "date": "2025-10-14", "url": URL},
+            {"title": "Infosys NHS deal explained", "source": "Blog", "date": "2025-10-16", "url": media}]
+    late = lambda u, c: page(u, c) if u == URL else ag.Page(
+        url=u, title="Infosys", published="2025-10-16", text=TEXT.replace("Oct. 14, 2025 /PRNewswire/", ""))
+    first = act("finish", **{**GOOD, "source_url": media, "event_date": "2025-10-16"})
+    r = ag.investigate(EV, MEM, llm=scripted(act("search", query="a"), act("open", url=media), first,
+                                             act("open", url=URL), act("finish", **GOOD)),
+                       search=lambda q: hits, open_page=late, today=TODAY)
+    assert r.event_date == "2025-10-14" and r.source_tier == "Primary"
+
+
+def test_dates_without_a_year_and_links_on_a_page():
+    assert ag.short_dates_in("announced on January 28 with Factory", "2026-02-13") == {"2026-01-28"}
+    assert ag.short_dates_in("announced on 20 December", "2027-01-01") == {"2026-12-20"}
+    body = '<a href="/pr/wipro-factory">Wipro and Factory partner to accelerate agent-native development</a>'
+    assert ag.parse_page("https://www.wipro.com/newsroom/", body, "Wipro").links[0][1] == "https://www.wipro.com/pr/wipro-factory"

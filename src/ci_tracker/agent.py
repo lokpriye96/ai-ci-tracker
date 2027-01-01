@@ -23,7 +23,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 
@@ -61,6 +61,26 @@ def dates_in(text: str) -> set[str]:
     return out
 
 
+def short_dates_in(text: str, published: str) -> set[str]:
+    """Dates written without a year ('on January 28'), read as the last such day before the article."""
+    if not published:
+        return set()
+    pub, out = date.fromisoformat(published), set()
+    mon = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+    pairs = [(m, d) for m, d in re.findall(rf"\b{mon}\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?!,?\s+20\d\d)", text, re.I)]
+    pairs += [(m, d) for d, m in re.findall(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+{mon}(?!\w|,?\s+20\d\d)", text, re.I)]
+    for m, d in pairs:
+        for y in (pub.year, pub.year - 1):
+            try:
+                day = date(y, MONTHS[m.lower()], int(d))
+            except ValueError:
+                continue
+            if day <= pub:
+                out.add(day.isoformat())
+                break
+    return out
+
+
 @dataclass
 class Page:
     url: str
@@ -68,6 +88,7 @@ class Page:
     published: str = ""      # from the page's own metadata
     text: str = ""
     official: bool = False   # company or partner newsroom, wire service, filing, or a copy of a wire release
+    links: list[tuple[str, str]] = field(default_factory=list)   # headlines on the page that lead to other pages
     error: str = ""
 
 
@@ -87,7 +108,14 @@ def parse_page(url: str, body: str, company: str) -> Page:
     paras = [h for h in hits if len(full[full.rfind("\n", 0, h) + 1:(full.find("\n", h) + 1 or len(full))]) > 120]
     start = max(0, full.rfind("\n", 0, min(paras)) - 200) if paras else 0
     text = full[start:start + 5000]
-    return Page(url=url, title=re.sub(r"\s+", " ", html.unescape(t.group(1))).strip()[:200] if t else "",
+    links, seen = [], set()
+    for href, label in re.findall(r'<a\s[^>]*?href="([^"#]+)"[^>]*>(.*?)</a>', body, re.S | re.I):
+        label = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", label))).strip()
+        link = urljoin(url, html.unescape(href))
+        if len(label) >= 35 and link.startswith("https://") and link not in seen and link != url:
+            seen.add(link)
+            links.append((label[:160], link))
+    return Page(url=url, links=links, title=re.sub(r"\s+", " ", html.unescape(t.group(1))).strip()[:200] if t else "",
                 published=published, text=text,
                 official=source_tier(url) == "Primary" or bool(WIRE.search(full[start:start + 1500])))
 
@@ -128,6 +156,18 @@ def search_web(query: str) -> list[dict]:
     except (requests.RequestException, ET.ParseError):
         pass
     return out
+
+
+def related(label: str, ev: dict) -> bool:
+    """Is this headline about the event? It shares the partner's name, or two distinctive words."""
+    drop = _STOP | set(_words(ev["company"])) | {"ai", "new", "agentic", "partners", "partnership", "launches"}
+    words = set(_words(label)) - drop
+    cp = {w for w in _words(re.sub(r"\(.*?\)", "", ev.get("counterparty") or "")) if len(w) > 2} - drop - {"group", "inc"}
+    return bool(cp & words) or len((set(_words(ev["headline"])) - drop) & words) >= 2
+
+
+def is_official(url: str) -> bool:
+    return source_tier(url) == "Primary" or "pr-newswire" in url or "business-wire" in url
 
 
 # ---------------------------------------------------------------- the tracker's own memory
@@ -232,14 +272,49 @@ def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, sear
         bad.append("event_date is in the future")
     if d < TRACKING_START:
         bad.append("event_date is before 1 June 2025: reject as OUT_OF_WINDOW")
-    if d.isoformat() not in dates_in(page.text) | {page.published}:
+    if d.isoformat() not in dates_in(page.text) | short_dates_in(page.text, page.published) | {page.published}:
         bad.append(f"the page does not show {d.isoformat()} as its date (published: {page.published or 'not shown'})")
+    role = (ans.get("ai_role") or "").lower()
+    if role not in ("central", "supporting", "positioning"):
+        bad.append("ai_role must be central, supporting or positioning")
+    elif role == "positioning":
+        bad.append("AI is only positioning here: reject as NO_AI_ANGLE")
+    elif role == "supporting":
+        bad.append("AI is not central to this move: recommend \"ask\" and say what the analyst should weigh")
     fixed = {**ev, "event_date": d.isoformat(), "source_url": page.url}
     twin = next((o for o in memory["published"] if is_duplicate(fixed, [o])), None)
     if twin:
         bad.append(f"it looks like a repeat of {twin['event_id']} (\"{twin['headline']}\"): reject as DUPLICATE, "
                    f"or ask the analyst if it is different")
     return bad
+
+
+def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dict], searches: int) -> str:
+    """Questions a careful analyst would ask before approving. Each is put to the agent once; it may then
+    improve its answer or confirm it."""
+    page = pages.get(ans.get("source_url") or "")
+    if ans.get("recommendation") != "approve" or not page:
+        return ""
+    tried = set(pages)
+    mine = [h for h in hits.values() if related(h["title"], ev)
+            and any(re.search(rf"(?<![A-Za-z]){re.escape(a)}(?![A-Za-z])", h["title"]) for a in COMPANIES[ev["company"]])]
+    early = sorted((h for h in mine if h["date"] and h["date"] < ans["event_date"]
+                    and (date.fromisoformat(ans["event_date"]) - date.fromisoformat(h["date"])).days <= 60),
+                   key=lambda h: h["date"])
+    if early:
+        h = early[0]
+        return (f"An earlier article exists: {h['date']} \"{h['title']}\" ({h['source']}). If it is the same "
+                f"announcement, the date should be {h['date']} or earlier: open "
+                f"{h['url'] or 'a page about it'} and correct your answer. If not, finish again.")
+    if not page.official:
+        better = next((h for h in hits.values() if h["url"] and h["url"] not in tried and is_official(h["url"])
+                       and related(h["title"], ev)), None)
+        if better:
+            return f"Your source is a media article, but this looks like the official release: open {better['url']}."
+        if searches < 2:
+            return ("Your source is a media article. Search once more with the partner's name and the words "
+                    "\"press release\" to find the official release. If there is none, finish again.")
+    return ""
 
 
 def _as_dict(x) -> dict:
@@ -259,6 +334,8 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
     history: list[str] = []
     done: set[str] = set()
     searches, sent_back, nudge = 0, 0, ""
+    hits_seen: dict[str, dict] = {}
+    asked: set[str] = set()
     others = {**memory, "waiting": [r for r in memory["waiting"] if r["event_id"] != ev["event_id"]]}
     event_text = "\n".join(f"{k}: {ev.get(k) or '-'}" for k in
                            ("event_id", "company", "event_type", "event_date", "counterparty", "headline",
@@ -286,6 +363,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
         label = f"[{step}] {action} {json.dumps(inp, ensure_ascii=False)[:300]}"
         if key in done and action != "finish":
             history.append(f"{label}\nYou already did this. Choose a different action.")
+            res.trace.append("repeated an action")
             continue
         done.add(key)
 
@@ -294,7 +372,9 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
             hits = search(q)
             searches += 1
             shown |= {h["url"] for h in hits if h["url"]}
-            body = "\n".join(f"- {h['date'] or 'no date'} | {h['source']} | {h['title']} | "
+            hits_seen.update({h["url"] or h["title"]: h for h in hits})
+            body = "\n".join(f"- {h['date'] or 'no date'} | {h['source']}{' [OFFICIAL]' if is_official(h['url']) else ''} | "
+                             f"{h['title']} | "
                              f"{h['url'] or '(cannot be opened, date only)'}" for h in hits) or "No results."
             history.append(f"{label}\n{body}")
             res.trace.append(f"searched \"{q}\" ({len(hits)} results)")
@@ -314,10 +394,14 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
                 history.append(f"{label}\n{page.error}. Try another result.")
                 res.trace.append(f"could not open {host}")
             else:
+                links = [(t, u) for t, u in page.links if related(t, ev)][:6]
+                shown |= {u for _, u in links}
                 history.append(f"{label}\nTitle: {page.title}\nPublished: {page.published or 'not shown'}\n"
                                f"Official release or wire copy: {'yes' if page.official else 'no'}\n"
                                f"Dates in text: {', '.join(sorted(dates_in(page.text))[:6]) or 'none'}\n"
-                               f"<page>\n{page.text[:3500]}\n</page>")
+                               f"<page>\n{page.text[:3500]}\n</page>"
+                               + ("\nRelated links on the page:\n" + "\n".join(f"- {t} | {u}" for t, u in links)
+                                  if links else ""))
                 res.trace.append(f"opened {host}" + (" (official release)" if page.official else ""))
         elif action == "records":
             q = str(inp.get("query") or "")[:150]
@@ -331,7 +415,16 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
                 history.append(f"{label}\nNot accepted by the checks: {'; '.join(bad)}. Fix it, or use \"ask\".")
                 res.trace.append(f"answer sent back: {'; '.join(bad)}")
                 continue
+            look = "" if bad else second_look(ans, ev, pages, hits_seen, searches)
+            kind = look[:25]
+            if look and kind not in asked and left > 2:
+                asked.add(kind)
+                history.append(f"{label}\nBefore this goes to the analyst: {look}")
+                res.trace.append(f"second look: {look[:160]}")
+                continue
             _fill(res, ans, pages, bad)
+            if look.startswith("An earlier article"):
+                res.checks = "checks passed; note: " + look.split(". If it is")[0]
             return res
         else:
             history.append(f"{label}\nUnknown action. Use search, open, records or finish.")
