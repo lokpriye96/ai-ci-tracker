@@ -67,6 +67,7 @@ def review_queue() -> list[dict]:
 sys.path.insert(0, str(ROOT / "src"))
 from ci_tracker.config import COMPANIES, EVENT_TYPES  # noqa: E402
 from ci_tracker.insights import AS_OF, BATTLE_CARDS, KEY_FINDINGS, WATCH_LIST  # noqa: E402
+from ci_tracker.questions import AUDIENCES, build as build_questions, industries_of  # noqa: E402
 
 NAVY, TEAL, GREY = "1F3A5F", "2A9D8F", "F2F4F7"
 F = "Arial"
@@ -80,6 +81,7 @@ LINK = Font(name=F, size=10, color="0563C1", underline="single")
 THIN = Border(bottom=Side(style="thin", color="D0D5DD"))
 WRAP = Alignment(wrap_text=True, vertical="top")
 PARTNERS = ["OpenAI", "Anthropic", "Mistral", "Google Cloud", "Microsoft", "AWS", "ServiceNow", "AMD"]
+WEEKLY_FROM = "2026-11-11"  # first automated run; every earlier event was added by looking back
 MAXROW = 1000  # formulas cover rows 2..1000 so new pipeline rows are picked up
 
 
@@ -154,6 +156,7 @@ def build_excel(rows: list[dict]) -> Path:
         ("Partner Map", "Which competitors announced ties with which AI/platform partners."),
         ("Themes", "Strategic theme heat map by competitor."),
         ("Key Findings", "So-what analysis and 90-day watch list."),
+        ("Insights", "Six sharper questions, answered from the Events data, with what each means for three readers."),
         ("Battle Cards", "One card per competitor: positioning, strengths, gaps, how to compete."),
         ("Data Dictionary", "Field definitions and validation rules."),
     ], start=r + 1):
@@ -291,6 +294,19 @@ def build_excel(rows: list[dict]) -> Path:
     for i, w in enumerate(WATCH_LIST, start=w0 + 1):
         kf.cell(row=i, column=2, value=f"• {w}").font = BODY
 
+    # ---------------- Insights ----------------
+    iq = wb.create_sheet("Insights")
+    iq.sheet_view.showGridLines = False
+    iq["A1"], iq["A1"].font = f"Six sharper questions (calculated from the Events data, as of {AS_OF})", TITLE
+    header(iq, 3, ["#", "Question", "Answer", "Key number", "What it counts", "Evidence (event IDs)"] + [a[1] for a in AUDIENCES] + ["Read with care"],
+           [5, 30, 32, 13, 40, 60, 40, 40, 40, 40])
+    for i, q in enumerate(build_questions(rows), start=4):
+        for j, v in enumerate([i - 3, q["q"], q["a"], q["big"], q["sub"], q["evidence"]] + [q[a[0]] for a in AUDIENCES] + [q["care"]], start=1):
+            c = iq.cell(row=i, column=j, value=v)
+            c.font, c.alignment = (BOLD if j in (2, 4) else BODY), WRAP
+        iq.row_dimensions[i].height = 150
+    iq.freeze_panes = "C4"
+
     # ---------------- Battle Cards ----------------
     bc = wb.create_sheet("Battle Cards")
     bc.sheet_view.showGridLines = False
@@ -376,6 +392,12 @@ def build_markdown() -> None:
         kf.append(f"\n### {i}. {k['title']}\n")
         kf.append(f"- **Evidence:** {k['evidence']}")
         kf.append(f"- **So what:** {k['so_what']}")
+    kf.append("\n## Six sharper questions\n\n_Calculated from the event database; see the Insights tab of the dashboard._\n")
+    for i, q in enumerate(build_questions(load()), 1):
+        kf.append(f"\n### Q{i}. {q['q']}\n\n**{q['a']}.** {q['big']} {q['sub']}.\n")
+        kf.append(f"- **Evidence:** {q['evidence']}")
+        kf += [f"- **{label}:** {q[key]}" for key, label in AUDIENCES]
+        kf.append(f"- **Read with care:** {q['care']}" + (f" ([{q['link'][0]}]({q['link'][1]}))" if q.get("link") else ""))
     kf.append("\n## 90-day watch list\n")
     kf += [f"- {w}" for w in WATCH_LIST]
     (ROOT / "outputs/key_findings.md").write_text("\n".join(kf) + "\n", encoding="utf-8")
@@ -385,7 +407,8 @@ def build_dashboard_data(rows: list[dict]) -> None:
     pending = [{"company": r["company"], "event_type": r["event_type"]} for r in review_queue()]
     payload = {"as_of": AS_OF, "updated": UPDATED, "pending": pending, "companies": list(COMPANIES), "partners": PARTNERS,
                "events": rows, "findings": KEY_FINDINGS, "watch": WATCH_LIST,
-               "cards": BATTLE_CARDS}
+               "cards": BATTLE_CARDS, "questions": build_questions(rows), "audiences": AUDIENCES, "weekly_from": WEEKLY_FROM,
+               "industries": {r["event_id"]: sorted(industries_of(r)) for r in rows if industries_of(r)}}
     (ROOT / "docs").mkdir(exist_ok=True)
     data_js = "window.CI_DATA = " + json.dumps(payload, ensure_ascii=False).replace("</", "<\\/") + ";"
     template = (ROOT / "src/dashboard_template.html").read_text(encoding="utf-8")
@@ -402,6 +425,9 @@ def update_readme(rows: list[dict]) -> None:
     new = re.sub(r"\*\*Events:\*\* [^·\n]*", line + " ", text, count=1)
     prim = round(100 * sum(r.get("source_tier") == "Primary" for r in rows) / max(1, len(rows)))
     new = re.sub(r"\d+% of events come from primary sources", f"{prim}% of events come from primary sources", new, count=1)
+    table = "| # | Question | Answer | Key number |\n|---|---|---|---|\n" + "\n".join(
+        f"| {i} | **{q['q']}** | {q['a']}. | **{q['big']}** {q['sub']}. |" for i, q in enumerate(build_questions(rows), 1))
+    new = re.sub(r"<!--questions-->.*?<!--/questions-->", lambda m: f"<!--questions-->\n{table}\n<!--/questions-->", new, count=1, flags=re.S)
     new = re.sub(r"## Key findings \(as of [^)]*\)", f"## Key findings (as of {AS_OF})", new, count=1)
     path.write_text(new, encoding="utf-8")
 

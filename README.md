@@ -4,7 +4,7 @@
 An end-to-end competitive intelligence (CI) workflow. It uses an LLM to pull **launches, partnerships, acquisitions and AI disclosures** from public news, checks every event against its source, and turns the result into a **competitor database, battle cards and an interactive dashboard**.
 
 **Competitors tracked (8):** Accenture · TCS · Infosys · Wipro · HCLTech · Cognizant · Capgemini · Tech Mahindra
-**Window:** Jun 2025 – Dec 2026 · **Events:** 136 verified against their source, 10 awaiting analyst approval (updated 1 Jan 2027) · **Every event links to its source**
+**Window:** Jun 2025 – Dec 2026 · **Events:** 146 verified against their source, 10 awaiting analyst approval (updated 1 Jan 2027) · **Every event links to its source**
 
 🔗 **Live dashboard:** https://lokpriye96.github.io/ai-ci-tracker/  
 ➡️ **Next: Project 2, Market analytics:** https://lokpriye96.github.io/genai-services-market-analytics/
@@ -21,16 +21,33 @@ In 2026 every IT services firm says it is "AI-first". A CI or strategy team need
 2. **Who is allied with which model labs and platforms** (OpenAI, Anthropic, Google, Microsoft…)?
 3. **What does it mean** for positioning, deal pursuit and the next 90 days?
 
+Version 2 (January 2027) adds six sharper questions, now that the database is large enough to answer them.
+
 ## Key findings (as of 1 Jan 2027)
 
 | # | Finding | So what |
 |---|---|---|
-| 1 | **Access to frontier models is table stakes.** 7 of 8 firms announced a tie-up with OpenAI or Anthropic, and 5 with both; TCS is the only firm tied to all 8 partners on the map; Infosys and Cognizant follow with 5 each. | The edge has moved from *access* to *certified delivery capacity*. |
+| 1 | **Access to frontier models is table stakes.** 7 of 8 firms announced a tie-up with OpenAI or Anthropic, and 5 with both; all 8 work with Google Cloud; TCS is tied to all 8 partners on the map, Accenture and HCLTech to 7 each. | The edge has moved from *access* to *certified delivery capacity*. |
 | 2 | **Talent is the product.** Cognizant has committed 25k people each to Claude and OpenAI and 18k to Gemini; TCS plans up to 8,900 forward-deployed engineers; Wipro has 1,500; Accenture is building a team of 1,000 for Gemini Enterprise; Capgemini runs "Outcome Deployed Engineer" pods. | Expect AI sold as named pods priced on outcomes. |
 | 3 | **Two M&A playbooks.** Global majors buy scale (Capgemini–WNS $3.3B); Indian majors buy vertical tuck-ins. | WNS alone is worth more than every disclosed Indian acquisition in the tracker combined. |
 | 4 | **Captive takeovers win deals.** HCLTech and TCS took over client GCCs in 2026; Infosys is building one for Truist. | GCC leaders now face offers to absorb their centres. |
 | 5 | **AI services revenue disclosures can't be compared directly.** TCS reports $3.1B annualised (>10%); HCLTech $876M annualised; Infosys 10.5% of quarterly revenue (Q2 FY27). | Normalise the definitions before benchmarking. |
-| 6 | **Sovereign / India AI** is a new axis (HCLTech–Sarvam and HCLTech–Cohere, TCS HyperVault, TechM–BharatGPT). | Regulated and public-sector buyers will weigh data location. |
+| 6 | **Sovereign / India AI** is a new axis (HCLTech–Sarvam and HCLTech–Cohere, TCS HyperVault, Capgemini with AWS and Microsoft, Accenture–Mistral, TechM–BharatGPT). | Regulated and public-sector buyers will weigh data location. |
+
+## Six sharper questions
+
+Every number is calculated from the event database ([`src/ci_tracker/questions.py`](src/ci_tracker/questions.py)). On the dashboard, the **Insights** tab shows each answer as a chart and what it means for someone buying IT services, competing for deals or running a GCC.
+
+<!--questions-->
+| # | Question | Answer | Key number |
+|---|---|---|---|
+| 1 | **What do they rent, and what do they buy?** | They rent the technology and buy the people. | **53 to 0** tie-ups against purchases in models, cloud, chips and platforms. 17 of 21 acquisitions bought services firms. |
+| 2 | **How long does a first-mover lead last?** | Weeks or months, not years. | **35 days** is all Cognizant had with Anthropic before Accenture followed. With OpenAI, HCLTech had 154 days. |
+| 3 | **Do they use what they sell?** | Most roll it out; few publish how many people use it. | **3 of 8** firms give a usage rate. 7 of 8 have announced a roll-out to their own staff. |
+| 4 | **Where are they aiming, and where is it open?** | Banking is crowded, and most moves name no industry. | **59%** of moves name no industry. Where one is named, banking and insurance leads, with all 8 firms. |
+| 5 | **What do clients actually sign?** | AI inside work they already run, not AI on its own. | **12 of 14** client contracts cover operations, the IT estate or a captive centre. Only 2 are data or AI programmes. |
+| 6 | **How do you win the work without a pitch?** | Take on the client's own unit, and the contract comes with it. | **6 deals** by 4 firms moved a client's unit or team to the provider, and the work stayed with it. |
+<!--/questions-->
 
 Full write-up: [`outputs/key_findings.md`](outputs/key_findings.md) · Battle cards: [`outputs/battle_cards.md`](outputs/battle_cards.md)
 
@@ -92,8 +109,8 @@ The test suite feeds in a deliberately **hallucinated acquisition**. The validat
 | File | What it is |
 |---|---|
 | [`data/ci_events.csv`](data/ci_events.csv) | Structured competitor database (18 fields, source URL on every row) |
-| [`outputs/CI_Tracker.xlsx`](outputs/CI_Tracker.xlsx) | Excel workbook: Events table, Company × Type matrix, Partner Map, Theme heat map, Key Findings, Battle Cards, Data Dictionary. The summary tables (Overview, Company × Type, Partner Map, Themes) are **live formulas**, so new rows update them. |
-| [`docs/index.html`](docs/index.html) | Interactive dashboard in three views: **Overview** (headline numbers, six findings as charts, partner map, momentum), **Competitor brief** (peer comparison, compare-with-a-rival, talk track, one-page printable battle card) and **Evidence explorer** (filters, charts that filter the list, CSV download) |
+| [`outputs/CI_Tracker.xlsx`](outputs/CI_Tracker.xlsx) | Excel workbook: Events table, Company × Type matrix, Partner Map, Theme heat map, Key Findings, Insights, Battle Cards, Data Dictionary. The summary tables (Overview, Company × Type, Partner Map, Themes) are **live formulas**, so new rows update them. |
+| [`docs/index.html`](docs/index.html) | Interactive dashboard in four views: **Overview** (headline numbers, how each firm plays, partner map, six findings as charts, timeline), **Insights** (six sharper questions as charts, with what each means for three kinds of reader), **Competitor brief** (peer comparison, compare-with-a-rival, talk track, one-page printable battle card) and **Evidence explorer** (filters, charts that filter the list, CSV download) |
 | [`outputs/battle_cards.md`](outputs/battle_cards.md) | One card per competitor: positioning, AI assets, strengths, gaps, how to compete |
 
 ## Runs automatically on GitHub
@@ -149,6 +166,7 @@ ai-ci-tracker/
 │   ├── validate.py            # guard-rails, de-duplication, decision memory
 │   ├── agent.py               # the verification agent and the checks on its answers
 │   ├── review.py              # agent brief, Accept, and the agent's scorecard
+│   ├── questions.py           # the six sharper questions, calculated from the events
 │   └── insights.py            # analyst findings and battle cards
 ├── src/dashboard_template.html
 ├── data/ci_events.csv         # the competitor database
@@ -160,8 +178,9 @@ ai-ci-tracker/
 
 ## Method and limitations
 
-- **Sources:** public news and company press releases only. 65% of events come from primary sources (newsroom, wire service, filing); the rest from business and trade media.
-- **Human in the loop:** the LLM collects and structures the data; an analyst sets the rules and owns the findings. Nothing the pipeline or the agent finds is published without a review against its source. On 1 Jan 2027 the analyst delegated 39 of 49 waiting decisions to an AI assistant, which checked the sources (23 approved, 16 rejected), and kept 10 to decide himself. A partner-map check the same day added 8 announcements the tracker had missed. The 22 Nov 2026 review removed 5 duplicate or mislabelled events, merged 2 split announcements, corrected dates and sources, and added 7 events: 2 the pipeline had wrongly rejected, 3 cleared from the review queue and 2 it had missed. The 3 Dec 2026 review approved 12 and rejected 18 of 30 queued events (duplicates, awards, generic bookings and unverifiable items); see `data/retired_ids.csv` and `outputs/run_log.md`.
+- **Sources:** public news and company press releases only. 68% of events come from primary sources (newsroom, wire service, filing); the rest from business and trade media.
+- **Coverage:** weekly tracking began on 11 Nov 2026 and earlier months were filled in by looking back, so the number of moves per month or per firm reflects coverage as well as activity. Compare the mix, not the totals. A gap means "none tracked", not "none exists".
+- **Human in the loop:** the LLM collects and structures the data; an analyst sets the rules and owns the findings. Nothing the pipeline or the agent finds is published without a review against its source. On 1 Jan 2027 the analyst delegated 39 of 49 waiting decisions to an AI assistant, which checked the sources (23 approved, 16 rejected), and kept 10 to decide himself. Two partner-map checks the same day added 18 announcements the tracker had missed. The 22 Nov 2026 review removed 5 duplicate or mislabelled events, merged 2 split announcements, corrected dates and sources, and added 7 events: 2 the pipeline had wrongly rejected, 3 cleared from the review queue and 2 it had missed. The 3 Dec 2026 review approved 12 and rejected 18 of 30 queued events (duplicates, awards, generic bookings and unverifiable items); see `data/retired_ids.csv` and `outputs/run_log.md`.
 - **"Verified" has two meanings.** In the run log, `[Verified]` means the automated checks passed (the evidence quote was found in the article). In the database, `Verified` means the event was approved at review after its source was checked; only approved events enter `data/ci_events.csv`.
 - **Coverage, not completeness:** the tracker shows what was announced and captured in the window. It is not a complete list of every partnership a firm has.
 - **Not like-for-like financials:** AI-revenue figures use each company's own definition.

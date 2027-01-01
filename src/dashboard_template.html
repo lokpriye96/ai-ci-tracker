@@ -14,6 +14,7 @@
     --accent: #1f3a5f; --accent-soft: #e8eef6; --win: #0f6e4f; --win-soft: #e6f5ee; --risk: #a3361b; --risk-soft: #fcece6;
     --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cmp: #6250d6; --s2-soft: #fdebe2; --s3-soft: #e2f5ec;
     --seq-0: #f0efec; --seq-1: #b5d3f6; --seq-2: #3987e5; --seq-3: #1c5cab;
+    --i1: #1f5fae; --i2: #b8431a; --i3: #0f6e4f; --i4: #8a5a00; --i5: #5443b8; --on3: #ffffff;
     --warn-bg: #fff4dc; --warn-ink: #7a5300; --shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
   }
   @media (prefers-color-scheme: dark) {
@@ -24,6 +25,7 @@
       --accent: #9ec5f4; --accent-soft: #1d2a3a; --win: #5fd0a4; --win-soft: #15291f; --risk: #f29a7c; --risk-soft: #33201a;
       --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cmp: #9085e9; --s2-soft: #33201a; --s3-soft: #13291f;
       --seq-0: #262624; --seq-1: #184f95; --seq-2: #2a78d6; --seq-3: #86b6ef;
+      --i1: #7db4f5; --i2: #f29a7c; --i3: #5fd0a4; --i4: #f0b94a; --i5: #b3aaf3; --on3: #0b0b0b;
       --warn-bg: #3a2c0c; --warn-ink: #f3c96b; --shadow: none;
     }
   }
@@ -34,6 +36,7 @@
     --accent: #9ec5f4; --accent-soft: #1d2a3a; --win: #5fd0a4; --win-soft: #15291f; --risk: #f29a7c; --risk-soft: #33201a;
     --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cmp: #9085e9; --s2-soft: #33201a; --s3-soft: #13291f;
     --seq-0: #262624; --seq-1: #184f95; --seq-2: #2a78d6; --seq-3: #86b6ef;
+    --i1: #7db4f5; --i2: #f29a7c; --i3: #5fd0a4; --i4: #f0b94a; --i5: #b3aaf3; --on3: #0b0b0b;
     --warn-bg: #3a2c0c; --warn-ink: #f3c96b; --shadow: none;
   }
   * { box-sizing: border-box; }
@@ -136,7 +139,7 @@
   .nextcard { display: flex; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: inherit;
               border-top: 3px solid var(--s1); margin-top: 14px; }
   .nextcard > span:first-child { display: flex; flex-direction: column; gap: 3px; }
-  .nextcard b { font-size: 15px; } .nextcard .go { color: var(--s1); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+  .nextcard .sub { margin: 0; } .nextcard b { font-size: 15px; } .nextcard .go { color: var(--s1); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
   .nextcard:hover { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
   @media (max-width: 640px) { .nextcard { flex-direction: column; align-items: flex-start; } }
   .watchcard summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
@@ -265,6 +268,75 @@
   tr.open .car { transform: rotate(90deg); }
   .det { display: none; padding-left: 14px; } tr.open .det { display: block; }
   .evr .tags { padding-left: 14px; }
+  /* version 2 look: numbered sections, icons, coloured top edges (colour only in edges, icons and numbers) */
+  .c1 { --e: var(--s1); --ink: var(--i1); } .c2 { --e: var(--s2); --ink: var(--i2); } .c3 { --e: var(--s3); --ink: var(--i3); }
+  .c4 { --e: var(--s4); --ink: var(--i4); } .c5 { --e: var(--cmp); --ink: var(--i5); } .c6 { --e: var(--accent); --ink: var(--accent); }
+  .ico { flex: none; width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid var(--e, var(--border)); color: var(--ink, var(--accent)); display: inline-grid; place-items: center; }
+  .ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .sec-row { margin: 30px 0 12px; }
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 17px; text-transform: none; letter-spacing: -.01em; color: var(--text-primary); }
+  .sec-title .bn { margin: 0; }
+  .kpi { border-top: 3px solid var(--e); } .kpi .ico { margin-bottom: 8px; } .kpi .v { color: var(--ink); } .kpi .go { top: 18px; }
+  .card.edge { border-top: 3px solid var(--e); }
+  .ftile { border-top: 3px solid var(--e); } .ftile .big, #fdlg .big { color: var(--ink, var(--accent)); }
+  .ftile .fh { display: flex; gap: 10px; align-items: center; } .ftile .fh h3 { margin-top: 1px; }
+  /* insights */
+  .rib { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
+  .rib li { position: relative; display: flex; } .rib li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: calc(50% + 21px); right: calc(-50% + 21px); border-top: 2px dotted var(--border); }
+  .rib button { all: unset; cursor: pointer; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.3; padding: 0 6px 4px; }
+  .rib button:hover { color: var(--s1); } .rib button:focus-visible { outline: 2px solid var(--s1); border-radius: 8px; }
+  .rib .ico { border-radius: 50%; background: var(--surface-1); z-index: 1; }
+  .qintro { display: flex; justify-content: space-between; gap: 14px 24px; align-items: flex-end; flex-wrap: wrap; }
+  .qintro h2 { font-size: 20px; letter-spacing: -.01em; }
+  .aud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; background: var(--surface-1); color: var(--text-secondary); padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .seg button + button { border-left: 1px solid var(--border); } .seg button:hover { background: var(--surface-2); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface-1); }
+  .qgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .qcard { margin: 0; display: flex; flex-direction: column; scroll-margin-top: 74px; }
+  .qh { display: flex; gap: 10px; align-items: center; } .qh h2 { font-size: 15.5px; margin: 0; }
+  .qans { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; margin: 12px 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--grid); }
+  .qbig { font-size: 30px; font-weight: 750; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .qans b { display: block; font-size: 14.5px; line-height: 1.3; } .qans .sub { margin: 2px 0 0; }
+  .qviz { flex: 1; min-width: 0; }
+  .sowhat { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid var(--e); border-radius: 10px; padding: 10px 12px; margin-top: 14px; font-size: 13px; min-height: 66px; }
+  .sowhat .swl { display: block; font-size: 11px; font-weight: 700; color: var(--ink); } .sowhat .ar { color: var(--ink); font-weight: 700; }
+  .qcard .more { all: unset; cursor: pointer; margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--s1); align-self: flex-start; } .qcard .more:hover { text-decoration: underline; }
+  .qcard .more:focus-visible { outline: 2px solid var(--s1); }
+  .ur { display: grid; grid-template-columns: 96px 1fr 84px; gap: 4px 10px; align-items: center; padding: 6px 4px; border-radius: 6px; cursor: pointer; width: 100%; border: 0; background: none; color: inherit; text-align: left; font: inherit; font-size: 12px; }
+  .ur:hover { background: var(--surface-2); } .ur .un { font-weight: 600; font-size: 12.5px; }
+  .ur .ub { height: 16px; display: flex; align-items: center; gap: 7px; min-width: 0; } .ur .ub i { height: 14px; border-radius: 3px; background: var(--s3); flex: none; } .ur .ub i.plan { background: transparent; border: 1.5px dashed var(--s3); }
+  .ur .ub span { white-space: nowrap; color: var(--text-secondary); } .ur .ut { grid-column: 2; color: var(--text-muted); font-size: 11.5px; margin-top: -2px; }
+  .ur .up { grid-column: 3; grid-row: 1 / span 2; text-align: center; border: 1px dashed var(--border); border-radius: 8px; padding: 3px 4px; color: var(--text-muted); font-size: 10.5px; line-height: 1.2; }
+  .ur .up.yes { border: 1.5px solid var(--s3); } .ur .up b { display: block; font-size: 15px; color: var(--i3); font-variant-numeric: tabular-nums; }
+  .vkey { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.5px; color: var(--text-secondary); margin-top: 8px; } .vkey span { display: inline-flex; gap: 6px; align-items: center; }
+  .vkey i { width: 18px; height: 10px; border-radius: 3px; background: var(--s3); } .vkey i.plan { background: transparent; border: 1.5px dashed var(--s3); }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; }
+  .colm { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .colm .ch { border-top: 2px solid var(--e); padding-top: 6px; font-size: 12px; line-height: 1.25; min-height: 58px; } .colm .ch b { display: block; font-size: 19px; color: var(--ink); line-height: 1.1; }
+  .deal { all: unset; cursor: pointer; border: 1px solid var(--border); border-left: 4px solid var(--e); border-radius: 8px; padding: 6px 8px; font-size: 12.5px; font-weight: 650; line-height: 1.25; background: var(--surface-1); overflow-wrap: anywhere; }
+  .deal small { display: block; font-weight: 500; font-size: 11px; color: var(--text-muted); } .deal:hover { border-color: var(--e); } .deal:focus-visible { outline: 2px solid var(--s1); }
+  .outside { border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; font-size: 12.5px; color: var(--text-secondary); margin-top: 16px; } .outside b { color: var(--text-primary); }
+  .swh, .swr { display: grid; grid-template-columns: minmax(0, 1.15fr) 20px minmax(0, 1fr); gap: 8px; align-items: center; }
+  .swh { font-size: 11.5px; font-weight: 700; color: var(--text-muted); padding: 0 2px 6px; }
+  .swr { all: unset; display: grid; grid-template-columns: minmax(0, 1.15fr) 20px minmax(0, 1fr); gap: 8px; align-items: stretch; cursor: pointer; width: 100%; margin-bottom: 7px; } .swr:focus-visible { outline: 2px solid var(--s1); border-radius: 8px; }
+  .swr .sb { border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; font-size: 12px; line-height: 1.3; } .swr:hover .sb { border-color: var(--e); }
+  .swr .sb b { font-size: 12.5px; } .swr .sb em { font-style: normal; font-weight: 700; color: var(--ink); } .swr .sb small { color: var(--text-muted); font-size: 11px; }
+  .swr .win { display: flex; align-items: center; } .swr .win > span { display: block; }
+  .swr .ar { align-self: center; justify-self: center; color: var(--ink); font-weight: 700; font-size: 16px; } .swr .win { border-left: 4px solid var(--e); }
+  .tease { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .tq { display: flex; gap: 10px; align-items: center; border: 1px solid var(--border); background: var(--surface-1); color: inherit; border-radius: 10px; padding: 9px 11px; font: inherit; font-size: 13px; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
+  .tq:hover { border-color: var(--e); }
+  .inds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: center; } .inds .gchip { cursor: pointer; }
+  #fdlg .aud3 { display: grid; gap: 8px; margin: 0 0 14px; } #fdlg .aud3 div { border: 1px solid var(--border); border-left: 4px solid var(--e, var(--s1)); border-radius: 8px; padding: 8px 11px; font-size: 13px; } #fdlg .aud3 b { display: block; font-size: 11.5px; color: var(--text-muted); }
+  @media (max-width: 1000px) { .qgrid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .rib { grid-template-columns: minmax(0, 1fr); gap: 8px; } .rib li:not(:last-child)::after { top: 32px; bottom: -8px; left: 15px; right: auto; border-top: 0; border-left: 2px dotted var(--border); }
+    .rib button { flex-direction: row; text-align: left; padding: 0; } .tease { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px 8px; } .qbig { font-size: 26px; } .qans { grid-template-columns: 1fr; }
+    .seg { border-radius: 10px; flex-direction: column; width: 100%; } .seg button + button { border-left: 0; border-top: 1px solid var(--border); } .ur { grid-template-columns: 82px 1fr 78px; } }
   /* svg */
   svg { display: block; width: 100%; overflow: visible; }
   .tchip svg, .legend svg { display: inline-block; width: 12px; height: 12px; flex: none; }
@@ -367,9 +439,9 @@
       --page: #fff; --surface-1: #fff; --surface-2: #f2f1ed; --border: #d9d8d2; --grid: #e6e5e0;
       --text-primary: #0b0b0b; --text-secondary: #3d3c39; --text-muted: #6b6a66; --accent: #1f3a5f; --accent-soft: #e8eef6;
       --win: #0f6e4f; --win-soft: #e6f5ee; --risk: #a3361b; --risk-soft: #fcece6;
-      --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cmp: #6250d6; --s2-soft: #fdebe2; --s3-soft: #e2f5ec; --shadow: none; }
-    header .hbtns, .views, #p-overview, #p-evidence, .picker, .brief-tools, footer, #tip, #fdlg { display: none !important; }
-    #p-brief { display: block !important; padding: 0; zoom: .93; }
+      --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cmp: #6250d6; --s2-soft: #fdebe2; --s3-soft: #e2f5ec; --i1: #1f5fae; --i2: #b8431a; --i3: #0f6e4f; --i4: #8a5a00; --i5: #5443b8; --on3: #fff; --shadow: none; }
+    header .hbtns, .views, #p-overview, #p-insights, #p-evidence, .picker, .brief-tools, footer, #tip, #fdlg { display: none !important; }
+    #p-brief { display: block !important; padding: 0; zoom: .84; }
     .lede, .meta { display: none; }
     header h1 { font-size: 13px; color: #6b6a66; margin: 0 0 4px; }
     .sheet { margin: 0; } .sheet .card { padding: 8px 10px; margin-bottom: 7px !important; box-shadow: none; } .sheet .bgrid { gap: 7px !important; }
@@ -383,6 +455,7 @@
     .bsec:not(.keep) .sub, .sheet-foot, .ptile .pc { display: none !important; } .vt li:nth-child(n+5) { display: none; } .ptile .pv { display: none; } .ptile { padding: 4px 7px !important; } .ptiles { gap: 5px; } .ptile { padding: 5px 8px; }
     .box h3 { font-size: 11px; } .three { gap: 8px; } .bgrid .bsec { margin-top: 8px; } header .eyebrow { display: none; }
     .box p { font-size: 11px; line-height: 1.3; } .box { padding: 7px 10px !important; } .print-note { margin-top: 4px; } .vt .m a { white-space: nowrap; } .ptile .pn { font-size: 10.5px; } .bsec { margin: 8px 0 5px !important; } .bsec h3 { font-size: 13px; }
+    .inds { margin-top: 4px; gap: 3px 8px; font-size: 10.5px; } .inds .gchip { border: 0; padding: 0; font-size: 10.5px; } .inds .poslab { font-size: 9px; padding: 1px 5px; }
     .sheet-head .rank { font-size: 11px; } .pos { font-size: 13px; } .assets { margin-top: 6px; }
     .vt li { padding: 5px 6px; } .vt .h { font-size: 12px; } .vt .m { font-size: 10.5px; } .assets { font-size: 11px; } .bsec .sub { font-size: 11px; }
     .box { padding: 10px 12px; } .box p, .moves .h { font-size: 12.5px; }
@@ -410,6 +483,7 @@
 
   <nav class="views" role="tablist" aria-label="Dashboard views">
     <button role="tab" id="t-overview" aria-controls="p-overview" data-view="overview">Overview</button>
+    <button role="tab" id="t-insights" aria-controls="p-insights" data-view="insights">Insights</button>
     <button role="tab" id="t-brief" aria-controls="p-brief" data-view="brief">Competitor brief</button>
     <button role="tab" id="t-evidence" aria-controls="p-evidence" data-view="evidence">Evidence <span class="count" id="evCount"></span></button>
   </nav>
@@ -418,38 +492,45 @@
   <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
     <div class="kpis" id="kpis"></div>
 
-    <div class="sec-row"><div class="sec-title">Where the race stands</div>
+    <div class="sec-row"><div class="sec-title"><span class="bn">1</span>Where the race stands</div>
       <div class="legend" id="legend" role="group" aria-label="Show or hide a type of move"></div></div>
     <div class="grid2">
-      <section class="card">
-        <h2>Who is making the most AI moves?</h2>
-        <p class="sub">Verified moves per firm, by type · hover to spotlight a firm, click for its brief</p>
-        <svg id="bars" role="img" aria-label="Stacked bar chart of AI moves by competitor"></svg>
+      <section class="card edge c1">
+        <h2>How does each firm play?</h2>
+        <p class="sub">Share of each firm's tracked moves, by type · hover to spotlight a firm, click for its brief</p>
+        <svg id="bars" role="img" aria-label="Mix of AI moves by competitor, in percent"></svg>
+        <p class="hint">Compare the mix, not the totals: how many moves are tracked depends on news coverage.</p>
       </section>
-      <section class="card">
+      <section class="card edge c2">
         <h2>Who is allied with which AI partner?</h2>
         <p class="sub">Announced ties (number = events) · click a cell for the evidence</p>
         <svg id="heat" role="img" aria-label="Grid of competitors by AI partner"></svg>
       </section>
     </div>
 
-    <div class="sec-row"><div class="sec-title">Six findings at a glance</div><span class="hint" style="margin:0">Click a card for why it matters and the sources</span></div>
+    <div class="sec-row"><div class="sec-title"><span class="bn">2</span>Six findings at a glance</div><span class="hint" style="margin:0">Click a card for why it matters and the sources</span></div>
     <div class="findings" id="findings"></div>
 
-    <div class="sec-row"><div class="sec-title">Momentum and bets</div></div>
+    <div class="sec-row"><div class="sec-title"><span class="bn">3</span>Six sharper questions</div><button class="btn" type="button" id="goIns">Open Insights →</button></div>
+    <section class="card edge c5"><h2>What do all these moves add up to?</h2>
+      <p class="sub">Pick a question to see the answer, the chart and what it means for you</p>
+      <div class="tease" id="tease"></div></section>
+
+    <div class="sec-row"><div class="sec-title"><span class="bn">4</span>Timing and bets</div></div>
     <div class="grid2">
-      <section class="card">
-        <h2>The pace is speeding up</h2>
-        <p class="sub" id="paceSub">AI moves per month · click a month for its events</p>
+      <section class="card edge c3">
+        <h2>When were the moves announced?</h2>
+        <p class="sub" id="paceSub">Click a month for its events</p>
         <svg id="pace" role="img" aria-label="AI moves per month"></svg>
+        <p class="hint">Earlier months were filled in by looking back, so taller recent bars are not proof of a faster pace.</p>
       </section>
-      <section class="card">
+      <section class="card edge c4">
         <h2>What are they betting on?</h2>
         <p class="sub">Top strategic themes across all moves · click a theme for its events</p>
         <svg id="themes" role="img" aria-label="Top strategic themes"></svg>
       </section>
     </div>
-    <section class="card">
+    <section class="card edge c6">
       <h2>Every move on one timeline</h2>
       <p class="sub">One mark per event · hover for details, click to open its evidence row</p>
       <svg id="timeline" role="img" aria-label="Timeline of AI moves by competitor"></svg>
@@ -469,12 +550,24 @@
     <div class="dlg-head"><div><div class="n" id="fdlgN"></div><h3 id="fdlgT"></h3></div>
       <button class="btn" type="button" id="fdlgX" aria-label="Close">✕</button></div>
     <div class="dlg-viz" id="fdlgV"></div>
-    <div class="h4">Why it matters</div><p id="fdlgS"></p>
+    <div class="h4" id="fdlgW">Why it matters</div><p id="fdlgS"></p><div class="aud3" id="fdlgA"></div>
     <div class="h4">Evidence</div><p id="fdlgE" class="ev"></p>
+    <div id="fdlgC"></div>
     <div class="dlg-foot"><button class="btn" type="button" id="fdlgPrev">‹ Previous</button><button class="btn" type="button" id="fdlgNext">Next ›</button></div>
   </dialog>
 
-  <!-- 2. COMPETITOR BRIEF -->
+  <!-- 2. INSIGHTS -->
+  <section class="panel" id="p-insights" role="tabpanel" aria-labelledby="t-insights" hidden>
+    <section class="card edge c5" style="margin-bottom:0">
+      <div class="qintro"><div><h2>Six questions, one story</h2><p class="sub" style="margin:0" id="qsub"></p></div>
+        <div class="aud"><span>Show what it means for</span><div class="seg" id="seg" role="group" aria-label="Choose your point of view"></div></div></div>
+      <ol class="rib" id="rib"></ol>
+    </section>
+    <div class="qgrid" id="qgrid"></div>
+    <a class="card nextcard" href="#brief" id="toBrief"><span><span class="eyebrow">Next</span><b>See how one firm plays</b><span class="sub">Strengths, gaps and how to compete, firm by firm</span></span><span class="go">Open the competitor briefs →</span></a>
+  </section>
+
+  <!-- 3. COMPETITOR BRIEF -->
   <section class="panel" id="p-brief" role="tabpanel" aria-labelledby="t-brief" hidden>
     <div class="picker" role="group" aria-label="Choose a competitor">
       <span id="picker" class="picker"></span>
@@ -489,7 +582,7 @@
     <article class="sheet" id="sheet" aria-live="polite"></article>
   </section>
 
-  <!-- 3. EVIDENCE -->
+  <!-- 4. EVIDENCE -->
   <section class="panel" id="p-evidence" role="tabpanel" aria-labelledby="t-evidence" hidden>
     <div class="evsum" id="evsum"></div>
     <div class="grid2 evcharts">
@@ -576,6 +669,16 @@ document.getElementById('lede').textContent = `${EV.length} verified AI moves by
 document.getElementById('evCount').textContent = `(${EV.length})`;
 
 /* ---------- OVERVIEW ---------- */
+const ICON = {
+  pulse: 'M3 12h4l3-8 4 16 3-8h4', link: 'M9.5 14.5l5-5 M11 6.5l1.2-1.2a4 4 0 0 1 5.7 5.7L16.7 12 M13 17.5l-1.2 1.2a4 4 0 0 1-5.7-5.7L7.3 12',
+  bag: 'M4 8h16v11H4z M9 8V5h6v3 M4 13h16', coin: 'M12 3v18 M16.5 7.5H10a2.3 2.3 0 0 0 0 4.5h4a2.3 2.3 0 0 1 0 4.5H7.5', shield: 'M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z M9 11.8l2.2 2.2 4-4.2',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7.5V12l3 2', chip: 'M7 7h10v10H7z M10 3.5V7 M14 3.5V7 M10 17v3.5 M14 17v3.5 M3.5 10H7 M3.5 14H7 M17 10h3.5 M17 14h3.5',
+  users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2.8 20c.3-3.6 2.8-5.8 6.2-5.8s5.9 2.2 6.2 5.8 M16 4.3a3.5 3.5 0 0 1 0 6.4 M18 14.6c2 .8 3.1 2.8 3.2 5.4',
+  building: 'M5 21V4h9v17 M14 9h5v12 M3 21h18 M8 8h3 M8 12h3 M8 16h3', ruler: 'M3 16.5L16.5 3 21 7.5 7.5 21z M8 11.5l2 2 M11 8.5l2 2 M14 5.5l2 2',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18', target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  sign: 'M6 3h8.5L19 7.5V21H6z M14 3v5h5 M9 14l2 2 4-4', swap: 'M4 8.5h15l-3.5-3.5 M20 15.5H5L8.5 19', key: 'M15 9.5a4.5 4.5 0 1 1-4.3 5.8L10 15H7v-3H4V9l.5-.5 M15.5 9.5h.01',
+};
+const ico = k => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ICON[k]}"/></svg></span>`;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function countUp(node, target, fmt) {
   if (REDUCED) { node.textContent = fmt(target); return; }
@@ -597,7 +700,7 @@ function kpis() {
       () => window.open('https://github.com/lokpriye96/ai-ci-tracker/blob/main/data/review_queue.csv', '_blank', 'noopener')],
   ];
   const box = document.getElementById('kpis');
-  box.innerHTML = items.map(([, , l, s], i) => `<button type="button" class="kpi" data-i="${i}"><span class="go" aria-hidden="true">↗</span><div class="v">&nbsp;</div><div class="l">${l}</div><div class="s">${s}</div></button>`).join('');
+  box.innerHTML = items.map(([, , l, s], i) => `<button type="button" class="kpi c${i + 1}" data-i="${i}"><span class="go" aria-hidden="true">↗</span>${ico(['pulse', 'link', 'bag', 'coin', 'shield', 'clock'][i])}<div class="v">&nbsp;</div><div class="l">${l}</div><div class="s">${s}</div></button>`).join('');
   box.querySelectorAll('.kpi').forEach(b => { const it = items[+b.dataset.i]; b.onclick = it[4];
     b.title = it[2] === 'Awaiting approval' ? 'Open the review queue on GitHub' : 'Open the evidence behind this number';
     countUp(b.querySelector('.v'), it[0], it[1]); });
@@ -641,8 +744,8 @@ const FVIZ = [
     big: () => COS.filter(c => byCo(c).some(r => r.strategic_theme === 'GCC / captive takeover')).length + ' of ' + COS.length,
     sub: 'firms used a GCC takeover or build to win a deal',
     viz: () => dots(c => byCo(c).some(r => r.strategic_theme === 'GCC / captive takeover'), '✓ = took over or is building a client’s GCC') },
-  { s: 'AI services revenue has no common yardstick',
-    big: () => '3 yardsticks', sub: 'used by the 4 firms that put a number on AI',
+  { s: 'No common yardstick for AI',
+    big: () => '3 yardsticks', sub: 'used by the 4 firms that put a number on AI services',
     viz: () => `<div class="ys">${[['TCS', '$3.1B', 'annual run-rate'], ['HCLTech', '$876M', "'Advanced AI' run-rate"], ['Infosys', '10.5%', 'of revenue'], ['Capgemini', '>10%', 'of bookings']]
       .map(([c, v, u]) => `<div class="y" data-co="${c}"><span class="yc">${c}</span><b>${v}</b><span class="yu">${u}</span></div>`).join('')}</div>` },
   { s: 'Sovereign AI is a new battleground',
@@ -651,8 +754,8 @@ const FVIZ = [
 ];
 function findings() {
   document.getElementById('findings').innerHTML = D.findings.map((f, i) => { const z = FVIZ[i] || {s: f.title, big: () => '', sub: '', viz: () => ''};
-    return `<button type="button" class="ftile" data-i="${i}" aria-haspopup="dialog">
-    <span class="n"><span>FINDING ${i + 1}</span></span><h3>${esc(z.s)}</h3>
+    return `<button type="button" class="ftile c${i + 1}" data-i="${i}" aria-haspopup="dialog">
+    <span class="fh">${ico(['chip', 'users', 'bag', 'building', 'ruler', 'globe'][i])}<h3>${esc(z.s)}</h3></span>
     <span class="big">${z.big()}</span><span class="bigsub">${esc(z.sub)}</span>
     <span class="viz">${z.viz()}</span><span class="more">Why it matters →</span></button>`; }).join('');
   document.querySelectorAll('.ftile').forEach(t => t.onclick = () => openFinding(+t.dataset.i));
@@ -660,8 +763,23 @@ function findings() {
   document.getElementById('watchN').textContent = `· ${D.watch.length} things to track next`;
 }
 const T = n => window.track && window.track(n);
-const dlg = document.getElementById('fdlg'); let fi = 0;
+const dlg = document.getElementById('fdlg'); let fi = 0, dmode = 'f';
+function openQ(i) {
+  dmode = 'q'; fi = (i + D.questions.length) % D.questions.length; const q = D.questions[fi];
+  dlg.className = 'c' + (fi + 1); T('Question ' + (fi + 1) + ' opened');
+  document.getElementById('fdlgN').textContent = `QUESTION ${fi + 1} OF ${D.questions.length}`;
+  document.getElementById('fdlgT').textContent = q.q;
+  document.getElementById('fdlgV').innerHTML = `<div class="big">${esc(q.big)}</div><div class="bigsub">${esc(q.sub)}</div>`;
+  document.getElementById('fdlgW').textContent = 'What it means'; document.getElementById('fdlgS').textContent = '';
+  document.getElementById('fdlgA').innerHTML = D.audiences.map(([k, l]) => `<div><b>${esc(l)}</b>${esc(q[k])}</div>`).join('');
+  document.getElementById('fdlgE').innerHTML = idLink(q.evidence);
+  document.getElementById('fdlgC').innerHTML = `<div class="h4">Read with care</div><p>${esc(q.care)}${q.link ? ` Source: <a href="${esc(q.link[1])}" target="_blank" rel="noopener">${esc(q.link[0])}</a>` : ''}</p>`;
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; hideTip();
+}
+const stepDlg = d => dmode === 'q' ? openQ(fi + d) : openFinding(fi + d);
 function openFinding(i) {
+  dmode = 'f'; dlg.className = ''; document.getElementById('fdlgW').textContent = 'Why it matters';
+  document.getElementById('fdlgA').innerHTML = ''; document.getElementById('fdlgC').innerHTML = '';
   fi = (i + D.findings.length) % D.findings.length; const f = D.findings[fi], z = FVIZ[fi] || {};
   document.getElementById('fdlgN').textContent = `FINDING ${fi + 1} OF ${D.findings.length}`; T('Finding ' + (fi + 1) + ' opened');
   document.getElementById('fdlgT').textContent = f.title;
@@ -671,10 +789,10 @@ function openFinding(i) {
   if (!dlg.open) dlg.showModal(); hideTip();
 }
 document.getElementById('fdlgX').onclick = () => dlg.close();
-document.getElementById('fdlgPrev').onclick = () => openFinding(fi - 1);
-document.getElementById('fdlgNext').onclick = () => openFinding(fi + 1);
+document.getElementById('fdlgPrev').onclick = () => stepDlg(-1);
+document.getElementById('fdlgNext').onclick = () => stepDlg(1);
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') openFinding(fi + 1); if (e.key === 'ArrowLeft') openFinding(fi - 1); });
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') stepDlg(1); if (e.key === 'ArrowLeft') stepDlg(-1); });
 
 /* spotlight one company across the overview charts */
 function spot(c) { document.querySelectorAll('#p-overview [data-co]').forEach(n => n.classList.toggle('dim', !!c && n.dataset.co !== c)); }
@@ -685,7 +803,7 @@ const MONTHS = (() => { const last = EV.reduce((m, e) => e.event_date > m ? e.ev
     const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); out.push(k); if (k >= last) break; } return out; })();
 function pace() {
   const svg = document.getElementById('pace'); svg.innerHTML = '';
-  const W = svg.clientWidth || 520, H = 230, left = 26, right = 6, top = 16, bot = 26;
+  const W = svg.clientWidth || 520, H = 230, left = 26, right = 6, top = 30, bot = 26;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
   const gs = GROUPS.filter(g => shown.has(g.k));
   const cols = MONTHS.map(m => ({m, n: gs.map(g => EV.filter(e => e.event_date.startsWith(m) && g.types.includes(e.event_type)).length)}))
@@ -706,8 +824,10 @@ function pace() {
     bindTip(hit, `<b>${MON[mm - 1]} ${yy}: ${c.t} move${c.t === 1 ? '' : 's'}</b>` + gs.map((g, gi) => c.n[gi] ? `${g.k}: ${c.n[gi]}` : '').filter(Boolean).join('<br>') + (c.t ? '<div class="t">click to see them</div>' : ''));
     if (c.t) hit.onclick = () => openEvidence({search: c.m});
   });
-  const sum = a => a.reduce((x, c) => x + c.t, 0), l3 = sum(cols.slice(-3)), p3 = sum(cols.slice(-6, -3));
-  document.getElementById('paceSub').textContent = p3 ? `${l3} moves in the last three months, ${(l3 / p3).toFixed(1)}× the three before · click a month for its events` : 'AI moves per month · click a month for its events';
+  const wk = cols.findIndex(c => c.m === D.weekly_from.slice(0, 7));
+  if (wk > 0) { const xw = left + wk * bw; el('line', {x1: xw, x2: xw, y1: 2, y2: H - bot, stroke: css('--text-muted'), 'stroke-dasharray': '4 3'}, svg);
+    el('text', {x: xw - 6, y: 11, 'text-anchor': 'end', style: 'font-size:11px'}, svg).textContent = 'weekly tracking starts'; }
+  document.getElementById('paceSub').textContent = `Moves per month · weekly tracking began on ${fmtDate(D.weekly_from)} · click a month for its events`;
 }
 function themes() {
   const svg = document.getElementById('themes'); svg.innerHTML = '';
@@ -738,16 +858,16 @@ function legend() {
 
 function bars() {
   const svg = document.getElementById('bars'); svg.innerHTML = '';
-  const W = svg.clientWidth || 560, rowH = 38, top = 4, left = 112, right = 34;
+  const W = svg.clientWidth || 560, rowH = 36, top = 4, left = 112, right = 16;
   const gs = GROUPS.filter(g => shown.has(g.k));
   const cos = COS.map(c => ({c, n: gs.map(g => EV.filter(r => r.company === c && g.types.includes(r.event_type)).length)}))
-    .map(o => ({...o, t: o.n.reduce((a, b) => a + b, 0)})).sort((a, b) => b.t - a.t || a.c.localeCompare(b.c));
-  const max = Math.max(1, ...cos.map(o => o.t)), H = top + cos.length * rowH + 22;
+    .map(o => ({...o, t: o.n.reduce((a, b) => a + b, 0)})).sort((a, b) => b.n[0] / (b.t || 1) - a.n[0] / (a.t || 1) || a.c.localeCompare(b.c));
+  const max = 100, H = top + cos.length * rowH + 22;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
-  const x = v => left + v / max * (W - left - right), step = max > 12 ? 5 : max > 6 ? 2 : 1;
+  const x = v => left + v / max * (W - left - right), step = W < 420 ? 50 : 25;
   for (let t = 0; t <= max; t += step) {
     el('line', {x1: x(t), x2: x(t), y1: top, y2: H - 20, class: 'gridline'}, svg);
-    el('text', {x: x(t), y: H - 5, 'text-anchor': 'middle'}, svg).textContent = t;
+    el('text', {x: x(t), y: H - 5, 'text-anchor': 'middle'}, svg).textContent = t + '%';
   }
   cos.forEach((o, i) => {
     const y = top + i * rowH + 7, h = rowH - 14;
@@ -755,12 +875,12 @@ function bars() {
     lab.textContent = o.c; spotOn(lab, o.c); lab.onclick = () => openBrief(o.c); lab.onkeydown = e => { if (e.key === 'Enter') openBrief(o.c); };
     let acc = 0;
     o.n.forEach((n, gi) => { if (!n) return; const g = gs[gi];
-      const x0 = x(acc), w = Math.max(0, x(acc + n) - x0 - 2);
+      const pc = 100 * n / o.t, x0 = x(acc), w = Math.max(0, x(acc + pc) - x0 - 2);
       const r = el('rect', {x: x0, y, width: w, height: h, rx: 3, fill: css(g.v), class: 'clickable'}, svg);
       r.onclick = () => openBrief(o.c); spotOn(r, o.c);
-      bindTip(r, `<b>${o.c} · ${g.k}</b>${n} event${n > 1 ? 's' : ''}<div class="t">${g.types.join(', ')} · click for the brief</div>`);
-      acc += n; });
-    el('text', {x: x(o.t) + 6, y: y + h / 2 + 4, class: 'val', 'data-co': o.c}, svg).textContent = o.t;
+      if (w > 34) el('text', {x: x0 + w / 2, y: y + h / 2 + 4, 'text-anchor': 'middle', 'data-co': o.c, style: `fill:${gi === 3 || g.k === 'Deals & results' ? '#0b0b0b' : '#fff'};font-weight:650;pointer-events:none`}, svg).textContent = Math.round(pc) + '%';
+      bindTip(r, `<b>${o.c} · ${g.k}</b>${n} of ${o.t} tracked moves (${Math.round(pc)}%)<div class="t">${g.types.join(', ')} · click for the brief</div>`);
+      acc += pc; });
   });
 }
 
@@ -826,23 +946,122 @@ function timeline() {
 }
 function drawOverview() { bars(); heat(); pace(); themes(); timeline(); }
 
+/* ---------- INSIGHTS ---------- */
+const QI = ['chip', 'clock', 'users', 'target', 'sign', 'swap'];
+let aud = D.audiences[0][0]; try { aud = localStorage.getItem('p1aud') || aud; } catch (e) {} if (!D.audiences.some(a => a[0] === aud)) aud = D.audiences[0][0];
+const Q = k => D.questions.find(q => q.key === k);
+function goQ(k, smooth = true) { setView('insights'); history.replaceState(null, '', '#insights/' + k);
+  const n = document.getElementById('q-' + k); if (n) requestAnimationFrame(() => n.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'start'})); }
+function insightsShell() {
+  document.getElementById('qsub').textContent = `Each answer is calculated from the ${EV.length} verified moves · click any mark for its evidence`;
+  document.getElementById('rib').innerHTML = D.questions.map((q, i) => `<li><button type="button" class="c${i + 1}" data-k="${q.key}">${ico(QI[i])}<span>${esc(q.step)}</span></button></li>`).join('');
+  document.getElementById('tease').innerHTML = D.questions.map((q, i) => `<button type="button" class="tq c${i + 1}" data-k="${q.key}">${ico(QI[i])}<span>${esc(q.q)}</span></button>`).join('');
+  document.querySelectorAll('#rib button, #tease button').forEach(b => b.onclick = () => { T('Question picked: ' + b.dataset.k); goQ(b.dataset.k); });
+  document.getElementById('goIns').onclick = () => { setView('insights'); document.querySelector('.views').scrollIntoView({behavior: 'smooth'}); };
+  document.getElementById('toBrief').onclick = e => { e.preventDefault(); openBrief(current); };
+  document.getElementById('seg').innerHTML = D.audiences.map(([k, l]) => `<button type="button" data-a="${k}" aria-pressed="${k === aud}">${esc(l)}</button>`).join('');
+  document.querySelectorAll('#seg button').forEach(b => b.onclick = () => { aud = b.dataset.a; try { localStorage.setItem('p1aud', aud); } catch (e) {} T('Audience: ' + b.textContent);
+    document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); soWhat(); });
+  document.getElementById('qgrid').innerHTML = D.questions.map((q, i) => `<section class="card edge qcard c${i + 1}" id="q-${q.key}">
+    <div class="qh">${ico(QI[i])}<h2>${i + 1}. ${esc(q.q)}</h2></div>
+    <div class="qans"><span class="qbig">${esc(q.big)}</span><div><b>${esc(q.a)}</b><p class="sub">${esc(q.sub)}</p></div></div>
+    <div class="qviz" id="v-${q.key}"></div>
+    <div class="sowhat"><span class="ar" aria-hidden="true">→</span><div><span class="swl"></span><span class="swt"></span></div></div>
+    <button type="button" class="more" data-i="${i}" aria-haspopup="dialog">Evidence and limits →</button></section>`).join('');
+  document.querySelectorAll('.qcard .more').forEach(b => b.onclick = () => openQ(+b.dataset.i));
+  soWhat();
+}
+function soWhat() { const l = D.audiences.find(a => a[0] === aud)[1];
+  D.questions.forEach(q => { const s = document.querySelector('#q-' + q.key + ' .sowhat'); s.querySelector('.swl').textContent = l; s.querySelector('.swt').textContent = q[aud]; }); }
+const svgIn = (id, label) => { const box = document.getElementById(id); box.innerHTML = `<svg role="img" aria-label="${esc(label)}"></svg>`; return box.firstChild; };
+function drawInsights() { qRent(); qLead(); qUse(); qWhere(); qSign(); qSwap(); }
+function qRent() {
+  const d = Q('rent').data, svg = svgIn('v-rent', 'Tie-ups and purchases by layer of the AI stack'), W = svg.clientWidth || 520, narrow = W < 430;
+  const left = narrow ? 0 : 138, rowH = narrow ? 46 : 32, top = 24, H = top + d.length * rowH + 2, pad = 36;
+  const mL = Math.max(...d.map(r => r.partner.length)), mR = Math.max(...d.map(r => r.buy.length)), k = (W - left - 2 * pad - 8) / (mL + mR), x0 = left + pad + mL * k;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  el('text', {x: x0 - 8, y: 12, 'text-anchor': 'end', style: 'font-weight:650'}, svg).textContent = 'Partner with';
+  el('text', {x: x0 + 8, y: 12, style: 'font-weight:650'}, svg).textContent = 'Buy';
+  d.forEach((r, i) => { const cy = top + i * rowH + (narrow ? 32 : rowH / 2), h = 18, nP = r.partner.length, nB = r.buy.length;
+    if (!narrow && i % 2 === 0) el('rect', {x: 0, y: top + i * rowH, width: W, height: rowH, rx: 7, fill: css('--surface-2'), opacity: .6}, svg);
+    el('text', narrow ? {x: 0, y: cy - 15, class: 'rowlabel'} : {x: left - 4, y: cy + 4, 'text-anchor': 'end', class: 'rowlabel'}, svg).textContent = r.l;
+    [[nP, r.partner, -1, '--s2', 'tie-ups'], [nB, r.buy, 1, '--s1', 'purchases and stakes']].forEach(([n, ids, s, c, w]) => {
+      const tx = x0 + s * (4 + n * k + 7);
+      if (n) { const b = el('rect', {x: s < 0 ? x0 - 3 - n * k : x0 + 3, y: cy - h / 2, width: n * k, height: h, rx: 3, fill: css(c), class: 'clickable'}, svg);
+        b.onclick = () => openEvidence({ids, label: r.l + ': ' + w}); bindTip(b, `<b>${esc(r.l)}: ${n} ${w}</b><div class="t">click for the evidence</div>`); }
+      el('text', {x: tx, y: cy + 4, 'text-anchor': s < 0 ? 'end' : 'start', class: n ? 'val' : ''}, svg).textContent = n; }); });
+  el('line', {x1: x0, x2: x0, y1: top - 4, y2: H, stroke: css('--text-muted')}, svg);
+}
+function qLead() {
+  const d = Q('lead').data, labs = Object.keys(d), svg = svgIn('v-lead', 'Days each firm followed the first mover'), W = svg.clientWidth || 520, two = W >= 500, gap = 30;
+  const cw = two ? (W - gap) / 2 : W, rowH = two ? 33 : 27, head = 28, bh = head + Math.max(...labs.map(l => d[l].length)) * rowH, H = two ? bh + 4 : labs.length * bh + 14, max = Math.max(...labs.flatMap(l => d[l].map(x => x.n)));
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  labs.forEach((l, j) => { const ox = two ? j * (cw + gap) : 0, oy = two ? 0 : j * (bh + 10), left = 82, right = 60, x = v => ox + left + v / max * (cw - left - right);
+    el('text', {x: ox, y: oy + 13, class: 'val', style: 'font-size:13px'}, svg).textContent = l + ': days behind the first';
+    d[l].forEach((r, i) => { const cy = oy + head + i * rowH + 12, first = i === 0, c = css(first ? '--s3' : '--s2');
+      el('text', {x: ox, y: cy + 4, class: 'rowlabel'}, svg).textContent = r.c;
+      if (!first) el('line', {x1: x(0), x2: x(r.n), y1: cy, y2: cy, stroke: c, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg);
+      el('circle', {cx: x(r.n), cy, r: 6, fill: c, stroke: css('--surface-1'), 'stroke-width': 2}, svg);
+      el('text', {x: x(r.n) + 11, y: cy + 4, class: 'val'}, svg).textContent = first ? 'first' : '+' + r.n;
+      const hit = el('rect', {x: ox, y: cy - 13, width: cw, height: rowH, fill: 'transparent', class: 'clickable'}, svg);
+      bindTip(hit, `<b>${esc(r.c)} and ${l}</b>${fmtDate(r.d)}${first ? ' · first of the eight' : ` · ${r.n} days after ${esc(d[l][0].c)}`}<div class="t">click for the evidence</div>`);
+      hit.onclick = () => openEvidence({id: r.id}); }); });
+}
+function qUse() {
+  const d = Q('use').data, max = Math.max(...d.map(u => u.k || 0));
+  document.getElementById('v-use').innerHTML = d.map(u => `<button type="button" class="ur" data-id="${u.id}"><span class="un">${esc(u.c)}</span>
+    <span class="ub">${u.k ? `<i class="${u.stage === 'planned' ? 'plan' : ''}" style="width:${Math.round(56 * u.k / max)}%"></i>` : ''}<span>${u.k ? (u.stage === 'planned' ? (u.k > 100 ? 'up to ' : '') + u.k + ',000' : u.k + ',000+') : esc(u.note)}</span></span>
+    <span class="ut">${esc(u.tool)}</span><span class="up ${u.rate ? 'yes' : ''}">${u.rate ? `<b>${u.rate}%</b>${esc(u.note.startsWith('of') ? 'use AI daily' : 'active monthly')}` : 'no usage rate'}</span></button>`).join('') +
+    '<div class="vkey"><span><i></i>Staff already on it</span><span><i class="plan"></i>Announced target</span></div>';
+  document.querySelectorAll('.ur').forEach(b => b.onclick = () => openEvidence({id: b.dataset.id}));
+}
+function qWhere() {
+  const d = Q('where').data, svg = svgIn('v-where', 'Industries named, by competitor'), W = svg.clientWidth || 520, narrow = W < 500, left = narrow ? 92 : 190, right = 42;
+  const cw = (W - left - right) / COS.length, rowH = 31, top = 74, H = top + d.length * rowH + 2, SH = {'Tech Mahindra': 'TechM'};
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  const tilt = cw < 40 ? -58 : -40;
+  COS.forEach((c, j) => { const tx = left + j * cw + cw / 2; el('text', {x: tx, y: top - 8, transform: `rotate(${tilt} ${tx} ${top - 8})`, 'data-co': c}, svg).textContent = SH[c] || c; });
+  el('text', {x: W, y: top - 8, 'text-anchor': 'end', style: 'font-size:11px'}, svg).textContent = 'firms';
+  d.forEach((r, i) => { const cy = top + i * rowH + rowH / 2;
+    if (i % 2 === 0) el('rect', {x: 0, y: top + i * rowH, width: W, height: rowH, rx: 7, fill: css('--surface-2'), opacity: .6}, svg);
+    el('text', {x: 8, y: cy + 4, class: 'rowlabel'}, svg).textContent = narrow ? r.g.split(' and ')[0].replace('Public sector', 'Public').replace('Manufacturing', 'Industry').replace('Health', 'Health') : r.g;
+    COS.forEach((c, j) => { const ids = r.cells[c] || [], n = ids.length, cx = left + j * cw + cw / 2;
+      if (!n) { el('circle', {cx, cy, r: 2, fill: css('--text-muted'), opacity: .45}, svg); return; }
+      const b = el('circle', {cx, cy, r: Math.min(cw / 2 - .5, 7.2 + 1.2 * n), fill: css(n > 3 ? '--seq-3' : n > 1 ? '--seq-2' : '--seq-1'), class: 'clickable'}, svg);
+      el('text', {x: cx, y: cy + 4, 'text-anchor': 'middle', class: 'val', style: `fill:${n > 3 ? 'var(--on3)' : n > 1 ? '#fff' : 'var(--text-primary)'};pointer-events:none;font-size:11.5px`}, svg).textContent = n;
+      b.onclick = () => openEvidence({ids, label: c + ' · ' + r.g}); bindTip(b, `<b>${esc(c)} in ${esc(r.g.toLowerCase())}: ${n}</b>${ids.map(id => esc(ev(id).headline)).join('<br>')}<div class="t">click for the evidence</div>`); });
+    el('text', {x: W - 6, y: cy + 4, 'text-anchor': 'end', class: 'val'}, svg).textContent = r.firms; });
+}
+function qSign() {
+  document.getElementById('v-sign').innerHTML = `<div class="cols">${Q('sign').data.map((c, i) => `<div class="colm c${i === 3 ? 4 : 5}">${c.deals.map(d => `<button type="button" class="deal" data-id="${d.id}">${esc(d.client)}<small>${esc(d.c)}, ${MON[+d.d.slice(5, 7) - 1]} ${d.d.slice(2, 4)}</small></button>`).join('')}
+    <div class="ch"><b>${c.deals.length}</b>${esc(c.s)}</div></div>`).join('')}</div>
+    <div class="outside"><b>An outside view agrees.</b> ${esc(Q('sign').outside)} <a href="${esc(Q('sign').link[1])}" target="_blank" rel="noopener">${esc(Q('sign').link[0])}</a></div>`;
+  document.querySelectorAll('.deal').forEach(b => { b.onclick = () => openEvidence({id: b.dataset.id}); bindTip(b, `<b>${esc(ev(b.dataset.id).headline)}</b><div class="t">click for the evidence</div>`); });
+}
+function qSwap() {
+  document.getElementById('v-swap').innerHTML = '<div class="swh"><span>What the provider took on</span><span></span><span>The work that came with it</span></div>' + Q('swap').data.map(s => `<button type="button" class="swr" data-id="${s.id}">
+    <span class="sb"><b>${esc(s.client)}</b> <small>to ${esc(s.c)}</small><br>${esc(s.unit)}<br>${/^\$/.test(s.paid) ? `<em>${esc(s.paid)}</em> paid` : `<small>${esc(s.paid === 'Not disclosed' ? 'Price not disclosed' : s.paid)}</small>`}</span>
+    <span class="ar" aria-hidden="true">→</span><span class="sb win"><span>${esc(s.won).replace(/(\$1B\+)/, '<em>$1</em>')}</span></span></button>`).join('');
+  document.querySelectorAll('.swr').forEach(b => b.onclick = () => openEvidence({id: b.dataset.id}));
+}
+
 /* ---------- COMPETITOR BRIEF ---------- */
 let current = COS[0], cmp = '', PRINT = matchMedia('print').matches;
 const rePrint = on => { if (PRINT === on) return; PRINT = on; if (view === 'brief') brief(); };
 addEventListener('beforeprint', () => rePrint(true)); addEventListener('afterprint', () => rePrint(false));
 matchMedia('print').addEventListener('change', e => rePrint(e.matches));
-const recentSet = new Set(MONTHS.slice(-3));
 const METRICS = [
-  {k: 'moves', l: 'AI moves', f: c => byCo(c).length, fmt: v => v},
-  {k: 'recent', l: 'Moves, last 3 months', f: c => byCo(c).filter(e => recentSet.has(e.event_date.slice(0, 7))).length, fmt: v => v},
-  {k: 'part', l: 'Partnerships', f: c => byCo(c).filter(e => e.event_type === 'Partnership').length, fmt: v => v},
+  {k: 'deals', l: 'Client contracts', f: c => byCo(c).filter(e => e.event_type === 'Deal / GCC').length, fmt: v => v},
   {k: 'cov', l: 'AI partners covered', f: c => D.partners.filter(p => has(c, p)).length, fmt: v => v + ' of ' + D.partners.length},
   {k: 'deal', l: 'Disclosed M&A and stakes', f: c => byCo(c).filter(e => ['Acquisition', 'Investment'].includes(e.event_type)).reduce((a, e) => a + (parseFloat(e.deal_value_usd_m) || 0), 0), fmt: v => v ? money(v) : '–'},
-  {k: 'themes', l: 'Strategic themes covered', f: c => new Set(byCo(c).map(e => e.strategic_theme).filter(Boolean)).size, fmt: v => v},
+  {k: 'inds', l: 'Industries named', f: c => new Set(byCo(c).flatMap(e => D.industries[e.event_id] || [])).size, fmt: v => v},
+  {k: 'part', l: 'Partnerships', f: c => byCo(c).filter(e => e.event_type === 'Partnership').length, fmt: v => v},
+  {k: 'moves', l: 'All tracked moves', f: c => byCo(c).length, fmt: v => v},
 ];
+const STYLE = {'Acquire & invest': ['Plays by buying', 'acquisitions or investments'], 'Partner': ['Plays by partnering', 'partnerships'],
+  'Build & launch': ['Plays by building', 'launches or new AI teams'], 'Deals & results': ['Plays by winning deals', 'client deals or results']};
 const rankIn = (m, c) => { const v = m.f(c); return {r: 1 + COS.filter(x => m.f(x) > v).length, tie: COS.filter(x => x !== c && m.f(x) === v).length > 0}; };
 const rankTxt = o => (o.tie ? 'joint #' : '#') + o.r;
-function rankOf(c) { const o = rankIn(METRICS[0], c); return `${o.tie ? 'Joint ' : ''}#${o.r} of ${COS.length} by AI moves`; }
 function picker() {
   document.getElementById('picker').innerHTML = COS.map(c =>
     `<button type="button" class="co" data-co="${esc(c)}" aria-pressed="${c === current}">${esc(c)}</button>`).join('');
@@ -856,15 +1075,17 @@ function fillCmp() {
 cmpSel.onchange = () => { cmp = cmpSel.value; if (cmp) T('Compare: ' + current + ' vs ' + cmp); brief(); };
 const TIER = r => r <= 2 ? {k: 'lead', v: '--s3', soft: '--s3-soft', t: 'Leading'} : r <= 5 ? {k: 'mid', v: '--s1', soft: '--accent-soft', t: 'Mid-pack'} : {k: 'trail', v: '--s2', soft: '--s2-soft', t: 'Trailing'};
 function verdictChips(c) {
-  const r = METRICS.map(m => ({m, ...rankIn(m, c)}));
+  const r = METRICS.filter(m => m.k !== 'moves').map(m => ({m, ...rankIn(m, c)})), nM = r.length;
   const best = [...r].sort((a, b) => a.r - b.r)[0], worst = [...r].sort((a, b) => b.r - a.r)[0];
-  const n = byCo(c).length, avg = EV.length / COS.length, lead = r.filter(x => x.r <= 2).length, trail = r.filter(x => x.r >= 6).length;
+  const n = byCo(c).length, mix = GROUPS.map(g => ({g, n: byCo(c).filter(e => g.types.includes(e.event_type)).length})).sort((a, b) => b.n - a.n)[0], lead = r.filter(x => x.r <= 2).length, trail = r.filter(x => x.r >= 6).length;
   return `<div class="vchips">
-    <span class="vchip blue"><b>${rankOf(c)}</b><small>${n} moves vs peer average ${avg.toFixed(1)}</small></span>
-    <span class="vchip green"><b>▲ Strongest: ${esc(best.m.l)}</b><small>${rankTxt(best)} of ${COS.length} · leads peers on ${lead} of ${METRICS.length} measures</small></span>
-    <span class="vchip red"><b>▼ Weakest: ${esc(worst.m.l)}</b><small>${rankTxt(worst)} of ${COS.length} · trails on ${trail} of ${METRICS.length} measures</small></span>
+    <span class="vchip blue"><b>${STYLE[mix.g.k][0]}</b><small>${mix.n} of ${n} tracked moves are ${STYLE[mix.g.k][1]}</small></span>
+    <span class="vchip green"><b>▲ Strongest: ${esc(best.m.l)}</b><small>${rankTxt(best)} of ${COS.length} · leads peers on ${lead} of ${nM} measures</small></span>
+    <span class="vchip red"><b>▼ Weakest: ${esc(worst.m.l)}</b><small>${rankTxt(worst)} of ${COS.length} · trails on ${trail} of ${nM} measures</small></span>
   </div>`;
 }
+const indCount = c => { const o = {}; byCo(c).forEach(e => (D.industries[e.event_id] || []).forEach(g => (o[g] = o[g] || []).push(e.event_id))); return Object.entries(o).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])); };
+const indChips = c => indCount(c).map(([g, ids]) => `<button type="button" class="gchip" data-g="${esc(g)}">${esc(g)} <b>${ids.length}</b></button>`).join('') || '<span class="sub">None named in the tracked moves</span>';
 const sec = (n, t, sub, extra = '') => `<div class="bsec${extra}"><span class="bn">${n}</span><div><h3>${t}</h3><p class="sub">${sub}</p></div></div>`;
 function brief() {
   const c = current, rows = byCo(c), card = D.cards[c] || {};
@@ -902,8 +1123,9 @@ function brief() {
     <div class="bgrid">
       <section class="card">${sec(4, 'What they bet on', 'Top strategic themes in their moves · click a bar for the events')}
         <svg id="bthemes" role="img" aria-label="Top strategic themes for ${esc(c)}"></svg></section>
-      <section class="card">${sec(5, 'When they moved', `All ${rows.length} moves since Jun 2025 · hover a mark to find it in section 7`)}
+      <section class="card">${sec(5, 'When they moved, and where they aim', `All ${rows.length} tracked moves · hover a mark to find it in section 7, click an industry for its events`)}
         <svg id="mini" role="img" aria-label="Timeline of this competitor's moves"></svg>
+        <div class="inds"><span class="poslab" style="margin:0">Industries named</span>${indChips(c)}</div>
         <div class="assets"><span class="poslab">Flagship AI assets</span>${esc(card.ai_assets || '')}</div></section>
     </div>
 
@@ -927,6 +1149,7 @@ function brief() {
     <div class="sheet-foot">'How to compete' is written for a hypothetical mid-tier IT services challenger · Full evidence: lokpriye96.github.io/ai-ci-tracker</div>
     <div class="print-note">Source: AI Competitive Intelligence Tracker by Utkarsh Saxena · public information only · CC BY-NC-ND 4.0</div>`;
   const all = document.getElementById('allMoves'); if (all) all.onclick = () => openEvidence({company: c});
+  document.querySelectorAll('.inds .gchip').forEach(b => b.onclick = () => openEvidence({ids: indCount(c).find(x => x[0] === b.dataset.g)[1], label: c + ' · ' + b.dataset.g}));
   document.querySelectorAll('.ptile.on').forEach(t => t.onclick = () => openEvidence({company: c, search: t.dataset.p}));
   drawStrip();
   drawMix(GROUPS.map(g => ({g, n: rows.filter(r => g.types.includes(r.event_type)).length, cn: crow ? crow.filter(r => g.types.includes(r.event_type)).length : null,
@@ -1027,12 +1250,12 @@ function drawMini(rows) {
 
 /* ---------- EVIDENCE ---------- */
 const fC = document.getElementById('fCompany'), fT = document.getElementById('fType'), fS = document.getElementById('fSearch'), fO = document.getElementById('fSort');
-let fG = '';
+let fG = '', fI = null, fIL = '';
 COS.forEach(c => fC.add(new Option(c, c)));
 [...new Set(EV.map(e => e.event_type))].sort().forEach(t => fT.add(new Option(t, t)));
 function evRows() {
   const q = fS.value.trim().toLowerCase(), g = GROUPS.find(x => x.k === fG);
-  const r = EV.filter(e => (!fC.value || e.company === fC.value) && (!fT.value || e.event_type === fT.value) && (!g || g.types.includes(e.event_type))
+  const r = EV.filter(e => (!fI || fI.has(e.event_id)) && (!fC.value || e.company === fC.value) && (!fT.value || e.event_type === fT.value) && (!g || g.types.includes(e.event_type))
     && (!q || [e.event_id, e.event_date, e.headline, e.summary, e.counterparty, e.strategic_theme, e.industry_focus, e.source_name].join(' ').toLowerCase().includes(q)));
   if (fO.value === 'old') r.reverse();
   if (fO.value === 'val') r.sort((a, b) => (parseFloat(b.deal_value_usd_m) || 0) - (parseFloat(a.deal_value_usd_m) || 0));
@@ -1052,6 +1275,7 @@ function evSummary(rows) {
 }
 function activePills() {
   const p = [];
+  if (fI) p.push([fIL, () => { fI = null; }]);
   if (fC.value) p.push(['Firm: ' + fC.value, () => { fC.value = ''; }]);
   if (fG) p.push(['Type: ' + fG, () => { fG = ''; }]);
   if (fT.value) p.push(['Type: ' + fT.value, () => { fT.value = ''; }]);
@@ -1111,7 +1335,7 @@ function evCharts(rows) {
       hit.onclick = () => { fC.value = sel ? '' : d.c; table(); }; });
   }
 }
-function resetFilters() { fC.value = ''; fT.value = ''; fS.value = ''; fG = ''; fO.value = 'new'; table(); }
+function resetFilters() { fI = null; fC.value = ''; fT.value = ''; fS.value = ''; fG = ''; fO.value = 'new'; table(); }
 document.getElementById('resetF').onclick = resetFilters;
 [fC, fO].forEach(s => s.addEventListener('change', table)); fT.addEventListener('change', () => { fG = ''; table(); }); fS.addEventListener('input', () => { table(); if (fS.value.length > 2) T('Evidence: search used'); });
 fC.addEventListener('change', () => fC.value && T('Evidence: filtered to ' + fC.value));
@@ -1124,21 +1348,23 @@ document.getElementById('csvBtn').onclick = () => { T('Downloaded CSV');
 };
 
 /* ---------- views and links ---------- */
-const VIEWS = ['overview', 'brief', 'evidence'];
+const VIEWS = ['overview', 'insights', 'brief', 'evidence'];
 let view = 'overview';
 function setView(v, push = true) {
   view = v;
   VIEWS.forEach(k => { document.getElementById('p-' + k).hidden = k !== v; document.getElementById('t-' + k).setAttribute('aria-selected', k === v); });
   if (v === 'overview') drawOverview();
+  if (v === 'insights') drawInsights();
   if (v === 'brief') { picker(); brief(); T('Brief: ' + current); }
   if (v === 'evidence') table();
-  if (window._booted && v !== 'overview') T('Tab: ' + {brief: 'Competitor brief', evidence: 'Evidence'}[v]);
+  if (window._booted && v !== 'overview') T('Tab: ' + {insights: 'Insights', brief: 'Competitor brief', evidence: 'Evidence'}[v]);
   if (push) history.replaceState(null, '', v === 'brief' ? '#brief/' + encodeURIComponent(current) : '#' + v);
   hideTip();
 }
 function openBrief(c, top = true) { current = c; setView('brief'); if (top) document.querySelector('.views').scrollIntoView({behavior: 'smooth'}); }
-function openEvidence({company = '', search = '', id = '', type = '', group = ''} = {}) {
+function openEvidence({company = '', search = '', id = '', type = '', group = '', ids = null, label = ''} = {}) {
   if (dlg.open) dlg.close();
+  fI = ids ? new Set(ids) : null; fIL = label || 'Selected events';
   fC.value = company; fT.value = type; fG = group; fO.value = 'new'; fS.value = search; setView('evidence');
   if (id) { T('Evidence: opened a source event'); const r = document.getElementById('ev-' + id); if (r) { r.classList.add('open'); r.scrollIntoView({behavior: 'smooth', block: 'center'});
     r.classList.add('flash'); setTimeout(() => r.classList.remove('flash'), 1800); } }
@@ -1171,12 +1397,13 @@ addEventListener('hashchange', route);
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('brief/') && COS.includes(h.slice(6))) { current = h.slice(6); setView('brief', false); }
+  else if (h.startsWith('insights/') && D.questions.some(q => q.key === h.slice(9))) goQ(h.slice(9), false);
   else if (h.startsWith('ev-')) openEvidence({id: h.slice(3)});
   else if (VIEWS.includes(h)) setView(h, false);
   else setView('overview', false);
 }
 
-kpis(); findings(); legend(); route(); window._booted = true;
+kpis(); findings(); legend(); insightsShell(); route(); window._booted = true;
 document.getElementById('nextP2').addEventListener('click', () => T('Opened Project 2'));
 if (location.hash.length > 1) T('Arrived via deep link');
 </script>

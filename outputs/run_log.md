@@ -628,3 +628,16 @@ Every automated or manual run is recorded here.
   - [Approved] CAP-022 Capgemini: Capgemini offers sovereign-ready cloud and AI on the AWS European Sovereign Cloud
   - [Approved] CAP-023 Capgemini: Capgemini joins OpenAI's Frontier Alliance as a founding member
   - [Approved] WIP-027 Wipro: Wipro opens an Applied AI centre for Anthropic's Claude models
+
+## Analyst review 2027-01-01
+- approved 10, rejected 0, could not apply 0, still waiting 10
+  - [Approved] CTS-028 Cognizant: Cognizant adopts Anthropic's Claude and opens it to up to 350,000 staff
+  - [Approved] CTS-029 Cognizant: Cognizant joins OpenAI's first group of Codex partners
+  - [Approved] ACN-021 Accenture: Accenture and Mistral AI sign a multi-year collaboration
+  - [Approved] ACN-022 Accenture: Accenture, Avanade and Microsoft build an agentic factory system
+  - [Approved] ACN-023 Accenture: Accenture and ServiceNow start a joint forward-deployed engineering programme
+  - [Approved] HCL-032 HCLTech: HCLTech widens its Google Cloud alliance for agentic AI
+  - [Approved] HCL-033 HCLTech: HCLTech and ServiceNow bring AI agents to Gemini Enterprise
+  - [Approved] HCL-034 HCLTech: HCLTech joins the Microsoft Discovery platform for AI-led research
+  - [Approved] CAP-024 Capgemini: Capgemini and Microsoft plan managed sovereign cloud and AI services
+  - [Approved] TEM-029 Tech Mahindra: Tech Mahindra and AMD sign a multi-year deal on AI infrastructure

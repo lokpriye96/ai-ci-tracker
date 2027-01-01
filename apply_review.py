@@ -56,6 +56,11 @@ def problems(row: dict, db: list[dict]) -> list[str]:
         out.append(f"event_type '{row.get('event_type')}' is not in the taxonomy")
     if row.get("strategic_theme") not in STRATEGIC_THEMES:
         out.append(f"strategic_theme '{row.get('strategic_theme')}' is not in the taxonomy")
+    for field in ("headline", "summary", "source_name"):
+        if not (row.get(field) or "").strip():
+            out.append(f"{field} is blank")
+    if bool((row.get("counterparty") or "").strip()) != bool((row.get("counterparty_type") or "").strip()):
+        out.append("counterparty and counterparty_type must both be filled or both be blank")
     if not row.get("source_url", "").startswith("https://"):
         out.append("source_url must start with https://")
     for d in db:
@@ -94,6 +99,7 @@ def main() -> int:
                 changes[row["event_id"]] = (f" (agent's correction accepted: {before[0]} -> {row['event_date']}, "
                                             f"source {row['source_url']})")
         if decision in ("approve", "approved", "yes"):
+            row["industry_focus"] = (row.get("industry_focus") or "").strip() or "Cross-industry"   # no industry named
             issues = problems(row, db + approved)
             if issues:
                 row["decision"] = ""

@@ -1,7 +1,8 @@
 """
-Visual check of the dashboard: every tab (Overview, Competitor brief, Evidence) at 360, 390, 768, 1024
+Visual check of the dashboard: every tab (Overview, Insights, Competitor brief, Evidence) at 360, 390, 768, 1024
 and 1440 px, light and dark. Fails (exit 1) on text cut off by its card, overlapping chart labels,
-text under 9.5 px, a page wider than the screen, or a script error.
+text under 9.5 px, a page wider than the screen, a competitor brief that needs more than one
+printed page, or a script error.
 
     python tests/check_layout.py
 
@@ -16,7 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from browser import block_analytics, launch  # noqa: E402
 
 WIDTHS = [360, 390, 768, 1024, 1440]
-VIEWS = ["overview", "brief", "evidence"]
+VIEWS = ["overview", "insights", "brief", "evidence"]
 # Each view is also checked with a wide fallback font, as a visitor (or GitHub's runner) without Inter would see it.
 FONTS = [None, '"DejaVu Sans", "Liberation Sans", Arial, sans-serif']
 PROBE = """() => {
@@ -49,6 +50,26 @@ PROBE = """() => {
   });
   return [...new Set(out)];
 }"""
+
+
+async def print_check(browser, page_file, font):
+    """Every competitor brief must print on one A4 page."""
+    import re
+    pg = await browser.new_page(viewport={"width": 1440, "height": 900})
+    await block_analytics(pg)
+    await pg.goto(page_file.as_uri())
+    out = []
+    for firm in await pg.evaluate("CI_DATA.companies"):
+        await pg.emulate_media(media="screen")
+        await pg.evaluate("c => openBrief(c, false)", firm)
+        await pg.emulate_media(media="print")
+        await pg.wait_for_timeout(150)
+        pdf = await pg.pdf(prefer_css_page_size=True, print_background=True)
+        n = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
+        if n != 1:
+            out.append(f"print{' wide-font' if font else ''}: the {firm} brief needs {n} pages")
+    await pg.close()
+    return out
 
 
 async def main():
@@ -84,12 +105,13 @@ async def main():
                     problems += [f"{tag} {v}: {x}" for x in await pg.evaluate(PROBE)]
                 problems += [f"{tag}: script error {e}" for e in errs]
                 await pg.close()
+          problems += await print_check(b, tmp / ("wide.html" if font else "index.html"), font)
         await b.close()
     for x in problems:
         print(x)
     if problems:
         sys.exit(f"layout check FAILED: {len(problems)} problem(s)")
-    print(f"layout check passed: {len(WIDTHS)} widths x {len(VIEWS)} views x light/dark x 2 fonts")
+    print(f"layout check passed: {len(WIDTHS)} widths x {len(VIEWS)} views x light/dark x 2 fonts, every brief prints on one page")
 
 
 if __name__ == "__main__":
