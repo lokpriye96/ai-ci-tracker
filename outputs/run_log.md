@@ -514,3 +514,21 @@ Every automated or manual run is recorded here.
   - [Verified] HCL-027 HCLTech: HCLTech to acquire Guardian India global capability center (https://www.prnewswire.com/in/news-releases/hcltech-and-guardian-sign-new-expanded-partnership-for-ai-powered-modernization-across-technology-and-operations-302827572.html)
   - [Rejected] Capgemini: Capgemini, Mistral AI and SAP partner for secure gen AI solutions - event before tracking window
   - [Rejected] Capgemini: Capgemini partners with NVIDIA for enterprise agentic AI solutions - event before tracking window
+
+## Run 2027-01-01 07:50 UTC
+- Trigger: GitHub Actions · run 53108522572
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 26 · LLM errors: 0
+- Candidate events: 11 → verified 4, needs review 0, rejected 0, duplicates skipped 7
+  - Collected: Accenture: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: TCS: 10 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Infosys: 2 event-like via GDELT, 2 kept, 2 with article text
+  - Collected: Wipro: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: HCLTech: 1 event-like via GDELT, 1 kept, 1 with article text
+  - Collected: Cognizant: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 9 event-like via Bing News, 3 kept, 2 with article text
+  - Collected: Tech Mahindra: 10 event-like via Bing News, 4 kept, 3 with article text
+  - [Verified] TCS-035 TCS: TCS launches My First AI Job training program (https://finance.yahoo.com/sectors/technology/articles/tcs-university-cincinnati-announce-first-103000754.html)
+  - [Verified] HCL-028 HCLTech: HCLTech AI Labs engage over 500 global enterprises (https://www.thehindubusinessline.com/info-tech/hcltech-sees-rising-demand-to-scale-ai-adoption-across-global-enterprises/article71865877.ece)
+  - [Verified] CAP-019 Capgemini: Capgemini secures over €600M intelligent operations contract (https://infotechlead.com/software/capgemini-2025-results-ai-strategy-wns-acquisition-and-q4-growth-drive-revenue-momentum-93640)
+  - [Verified] CAP-020 Capgemini: Capgemini expands data sovereignty offerings via hyperscaler partnerships (https://infotechlead.com/software/capgemini-2025-results-ai-strategy-wns-acquisition-and-q4-growth-drive-revenue-momentum-93640)
