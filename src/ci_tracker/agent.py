@@ -162,8 +162,18 @@ def related(label: str, ev: dict) -> bool:
     """Is this headline about the event? It shares the partner's name, or two distinctive words."""
     drop = _STOP | set(_words(ev["company"])) | {"ai", "new", "agentic", "partners", "partnership", "launches"}
     words = set(_words(label)) - drop
+    short = {w for w in re.findall(r"\b[A-Z][A-Z&]{2,}\b", ev["headline"])} - {a.upper() for a in COMPANIES[ev["company"]]} - {"GCC", "CEO", "USD"}
+    if short & set(re.findall(r"\b[A-Z][A-Z&]{2,}\b", label)):
+        return True
     cp = {w for w in _words(re.sub(r"\(.*?\)", "", ev.get("counterparty") or "")) if len(w) > 2} - drop - {"group", "inc"}
     return bool(cp & words) or len((set(_words(ev["headline"])) - drop) & words) >= 2
+
+
+def same_story(a: str, b: str, ev: dict) -> bool:
+    """Two headlines about one announcement: they share words beyond the names of the firm and its partner."""
+    drop = _STOP | set(_words(" ".join([ev["company"], *COMPANIES[ev["company"]], ev.get("counterparty") or ""])))
+    wa, wb = set(_words(a)) - drop, set(_words(b)) - drop
+    return len(wa & wb) >= 2 and len(wa & wb) / max(1, min(len(wa), len(wb))) >= 0.4
 
 
 def is_official(url: str) -> bool:
@@ -313,7 +323,9 @@ def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dic
     early = sorted((h for h in mine if h["date"] and h["date"] < ans["event_date"]
                     and (date.fromisoformat(ans["event_date"]) - date.fromisoformat(h["date"])).days <= 60),
                    key=lambda h: h["date"])
-    if early:
+    # an official release states its own date; an earlier blog or teaser does not change it
+    early = [h for h in early if same_story(h["title"], page.title or ev["headline"], ev)]
+    if early and not (page.official and ans["event_date"] in dates_in(page.text) | {page.published}):
         h = early[0]
         if h["date"] in official_dates(hits, ev):
             return (f"An earlier article exists: {h['date']} \"{h['title']}\", published by {h['source']} itself. "
@@ -330,6 +342,11 @@ def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dic
             return ("Your source is a media article. Search once more with the partner's name and the words "
                     "\"press release\" to find the official release. If there is none, finish again.")
     return ""
+
+
+def _hit(h: dict) -> str:
+    return (f"- {h['date'] or 'no date'} | {h['source']}{' [OFFICIAL]' if is_official(h['url']) else ''} | {h['title']} | "
+            f"{h['url'] or '(cannot be opened, date only)'}")
 
 
 def _as_dict(x) -> dict:
@@ -365,6 +382,15 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
                             "evidence_quote", "checks"))
     near = "\n".join(find_records(f"{ev['headline']} {ev.get('counterparty', '')} {ev.get('summary', '')}",
                                   company, others)) or "(none)"
+    partner = re.sub(r"\(.*?\)", "", ev.get("counterparty") or "").strip()
+    opening: dict[str, dict] = {}
+    for q in dict.fromkeys([ev["headline"][:120], f"{company} {partner or ev['headline'][:60]} press release"]):
+        opening.update({h["url"] or h["title"]: h for h in search(q)})
+    near_hits = [h for h in opening.values() if related(h["title"], ev)][:12]
+    hits_seen.update({h["url"] or h["title"]: h for h in near_hits})
+    shown |= {h["url"] for h in near_hits if h["url"]}
+    history.append("[0] Opening search, done for you:\n" + ("\n".join(map(_hit, near_hits)) or "No related results."))
+    heat = 0.0
     for step in range(1, max_steps + 1):
         left = max_steps - step + 1
         if left == 1:
@@ -376,7 +402,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
             time.sleep(pause)
         res.steps = step
         try:
-            turn = _as_dict(llm(prompt, max_tokens=4096, thinking="medium"))
+            turn = _as_dict(llm(prompt, max_tokens=4096, thinking="medium", temperature=heat))
         except (ValueError, KeyError) as exc:      # unreadable answer: let it try again
             history.append(f"[{step}] Your last answer was not valid JSON ({type(exc).__name__}). Return only JSON.")
             continue
@@ -387,6 +413,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
             history.append(f"{label}\nYou already did this; the result is above. If a page you read proves the event, "
                            f"use `finish` now. Otherwise try a different search.")
             res.trace.append("repeated an action")
+            heat = 0.7      # the same prompt gives the same answer at temperature 0: loosen it to get unstuck
             continue
         done.add(key)
 
@@ -396,9 +423,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
             searches += 1
             shown |= {h["url"] for h in hits if h["url"]}
             hits_seen.update({h["url"] or h["title"]: h for h in hits})
-            body = "\n".join(f"- {h['date'] or 'no date'} | {h['source']}{' [OFFICIAL]' if is_official(h['url']) else ''} | "
-                             f"{h['title']} | "
-                             f"{h['url'] or '(cannot be opened, date only)'}" for h in hits) or "No results."
+            body = "\n".join(map(_hit, hits)) or "No results."
             history.append(f"{label}\n{body}")
             res.trace.append(f"searched \"{q}\" ({len(hits)} results)")
         elif action == "open":

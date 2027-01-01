@@ -90,7 +90,7 @@ class QuotaExhausted(RuntimeError):
     """The free daily quota is used up: stop and continue on the next run."""
 
 
-def call_llm(prompt: str, max_tokens: int = 2048, thinking: str = "") -> dict:
+def call_llm(prompt: str, max_tokens: int = 2048, thinking: str = "", temperature: float = 0) -> dict:
     provider = os.getenv("CI_LLM_PROVIDER", "gemini").lower()
     model = os.getenv("CI_LLM_MODEL", DEFAULT_MODELS.get(provider, ""))
 
@@ -107,7 +107,7 @@ def call_llm(prompt: str, max_tokens: int = 2048, thinking: str = "") -> dict:
                f"?key={key}")
         body = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
+            "generationConfig": {"temperature": temperature, "responseMimeType": "application/json",
                                  "maxOutputTokens": max_tokens},
         }
         if thinking:
@@ -139,7 +139,7 @@ def call_llm(prompt: str, max_tokens: int = 2048, thinking: str = "") -> dict:
             "https://api.anthropic.com/v1/messages",
             headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"],
                      "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            json={"model": model, "max_tokens": max(2000, max_tokens), "temperature": 0,
+            json={"model": model, "max_tokens": max(2000, max_tokens), "temperature": temperature,
                   "messages": [{"role": "user", "content": prompt + "\n\nReturn only JSON."}]},
             timeout=90,
         )
@@ -150,7 +150,7 @@ def call_llm(prompt: str, max_tokens: int = 2048, thinking: str = "") -> dict:
         r = requests.post(
             "https://api.openai.com/v1/chat/completions",
             headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
-            json={"model": model, "temperature": 0,
+            json={"model": model, "temperature": temperature,
                   "response_format": {"type": "json_object"},
                   "messages": [{"role": "user", "content": prompt}]},
             timeout=90,

@@ -147,3 +147,6 @@ def test_the_firms_own_newsroom_headline_can_prove_the_date():
     assert list(ag.official_dates(hits, EV)) == ["2025-10-13"]
     hits["x"]["source"] = "Some Blog"
     assert not ag.official_dates(hits, EV)
+    q = {**EV, "company": "Cognizant", "counterparty": "Qualys"}
+    assert not ag.same_story("Cognizant and Qualys Redefine AI-Era Managed Security Service",
+                             "Cognizant Joins Qualys Global mROC Alliance to Deliver Managed Risk Operations", q)
