@@ -12,8 +12,10 @@ import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, asdict
+from datetime import timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -90,6 +92,16 @@ def search_bing(company: str) -> list[Article]:
     return parse_bing(company, resp.content)
 
 
+def bing_date(pub: str) -> str:
+    """Bing News labels US Pacific clock time as GMT, 7-8 hours behind (checked against publishers' own
+    time stamps, 1 Jan 2027). Read as GMT, morning news from Asia and Europe got the previous day's date."""
+    try:
+        wall = parsedate_to_datetime(pub).replace(tzinfo=ZoneInfo("America/Los_Angeles"))
+    except (TypeError, ValueError):
+        return ""
+    return wall.astimezone(timezone.utc).date().isoformat()
+
+
 def parse_bing(company: str, xml_bytes: bytes) -> list[Article]:
     seen, out = set(), []
     for item in ET.fromstring(xml_bytes).iter("item"):
@@ -102,10 +114,7 @@ def parse_bing(company: str, xml_bytes: bytes) -> list[Article]:
             continue
         seen.add(key)
         pub = item.findtext("pubDate")
-        try:
-            published = parsedate_to_datetime(pub).date().isoformat() if pub else ""
-        except (TypeError, ValueError):
-            published = ""
+        published = bing_date(pub) if pub else ""
         source = ""
         for child in item:
             if child.tag.endswith("Source"):
