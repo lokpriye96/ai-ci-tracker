@@ -37,3 +37,57 @@ Every step the verification agent took, newest run last.
   - searched "Tech Mahindra launches business development team to monetise Indus LLM" (2 results)
   - searched "Tech Mahindra Indus LLM monetization team" (0 results)
 - **INF-014** → reject (RECOGNITION), 1 steps: CMMI AI Maturity Level 5 is a maturity level, which falls under out-of-scope recognition and certification events.
+
+## Test on past events 2027-01-01 (dev)
+- **CTS-013** → ask, 8 steps: The agent used all its steps without a provable answer.
+  - searched "Cognizant Qualys AI cybersecurity partnership" (8 results)
+  - could not open www.morningstar.com
+  - checked the tracker for "Qualys"
+  - opened markets.businessinsider.com
+  - repeated an action
+  - repeated an action
+  - repeated an action
+  - checks: no accepted answer
+- **ACN-012** → ask, 8 steps: The agent used all its steps without a provable answer.
+  - searched "Accenture acquire IAV GmbH Volkswagen" (13 results)
+  - opened finance.yahoo.com
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "Volkswagen Group IAV Accenture press release" (12 results)
+  - opened markets.ft.com (official release)
+  - repeated an action
+  - repeated an action
+  - checks: no accepted answer
+- **TCS-021** → approve, 8 steps: TCS has partnered with Rezolve Ai to scale agentic AI commerce globally for retailers.
+  - opened finance.yahoo.com
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "TCS Rezolve Ai press release" (11 results)
+  - searched "TCS Rezolve Ai forge first of its kind partnership press release" (5 results)
+  - searched "site:tcs.com Rezolve Ai partnership" (13 results)
+  - searched "site:tcs.com Rezolve Ai" (7 results)
+  - searched "TCS and Rezolve Ai forge first-of-its-kind partnership to scale Agentic Commerce globally" (5 results)
+  - checks: checks passed; note: An earlier article exists: 2026-05-12 "TCS and Rezolve Ai forge first-of-its-kind partnership to scale Agentic Commerce globally - Tata Consultancy Services" (Tata Consultancy Services)
+- **INF-017** → approve, 3 steps: Infosys announced a strategic partnership with Cognition to integrate Devin into its client landscape and internal engineering ecosystem.
+  - searched "Infosys Cognition Devin partnership" (9 results)
+  - opened finance.yahoo.com (official release)
+- **WIP-020** → approve, 5 steps: Wipro announced a strategic partnership with Factory.ai for agent-native software development on January 28, 2026.
+  - checked the tracker for "Factory.ai"
+  - searched "Wipro Factory.ai partnership agent native development" (6 results)
+  - opened finance.yahoo.com
+  - searched "Wipro Factory strategic collaboration PR Newswire" (6 results)
+- **WIP-016** → reject (RESULTS_NO_AI), 1 steps: Quarterly results reporting total contract value with no AI-specific figure.
+- **HCL-015** → ask, 8 steps: The agent used all its steps without a provable answer.
+  - searched "HCLTech NetApp partner STaaS enterprise AI adoption" (6 results)
+  - searched "HCLTech NetApp partnership press release August 2026" (5 results)
+  - could not open www.msn.com
+  - opened telecom.economictimes.indiatimes.com
+  - repeated an action
+  - repeated an action
+  - checks: no accepted answer
+- **CAP-012** → reject (DUPLICATE of CAP-007), 1 steps: The same announcement is already published as CAP-007.
+- **TEM-012** → reject (UNVERIFIABLE), 6 steps: No verifiable source or official announcement could be found for this launch.
+  - searched "Tech Mahindra business development team Indus LLM" (6 results)
+  - searched "Tech Mahindra Indus LLM" (8 results)
+  - searched "Tech Mahindra Indus LLM business development team" (6 results)
+  - could not open www.newsbytesapp.com
+  - searched "Tech Mahindra launches business development team Indus LLM" (5 results)
+- **INF-014** → reject (RECOGNITION), 1 steps: CMMI AI Maturity Level 5 is a certification and maturity level, which is excluded from tracked events.
