@@ -74,7 +74,9 @@ def validate_event(ev: dict, today: date | None = None) -> dict:
         # e.g. an article comparing TCS and HCLTech: the HCLTech news must not be filed under TCS
         hard.append(f"headline is about {other}, not {company}")
 
-    if ev.get("event_type") not in EVENT_TYPES:
+    if not ev["event_type"]:
+        soft.append("event type missing")      # the model left it blank: a person decides, the story is not lost
+    elif ev["event_type"] not in EVENT_TYPES:
         hard.append(f"unknown event_type '{ev.get('event_type')}'")
 
     try:

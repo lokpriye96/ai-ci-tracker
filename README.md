@@ -63,7 +63,7 @@ flowchart LR
 | Company not in tracked list · invalid or future date · no source / blocked domain | **Reject** |
 | Evidence quote not found in article (possible hallucination) | **Review** |
 | USD value extracted but no USD figure in article | **Review** |
-| Model confidence low · article text unavailable | **Review** |
+| Model confidence low · article text unavailable · event type missing | **Review** |
 | Headline is about another tracked competitor (e.g. an HCLTech deal in a TCS-vs-HCLTech article) | **Reject** |
 | Same counterparty within 30 days (name, short name or initials, any event type) · same results release · same priced deal or source article at any date · matching distinctive phrases | **De-duplicate** |
 | A queued item that repeats a published event, an earlier queued item or a story the analyst already rejected | **Removed from queue** after every refresh and review, with the reason logged |

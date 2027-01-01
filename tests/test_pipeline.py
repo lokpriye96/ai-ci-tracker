@@ -379,3 +379,14 @@ def test_bing_feed_times_are_pacific_not_gmt():
     assert bing_date("Tue, 08 Dec 2026 19:24:00 GMT") == "2026-12-09"
     assert bing_date("Tue, 14 Oct 2025 03:02:00 GMT") == "2025-10-14"   # summer time, same day
     assert bing_date("not a date") == ""
+
+
+def test_blank_event_type_goes_to_review_and_an_unknown_one_is_rejected():
+    # real case, 1 Jan 2027: the backup model left the type blank on 7 items and the rules threw them out
+    from ci_tracker.validate import validate_event
+    ev = {"company": "TCS", "event_date": "2026-12-10", "headline": "TCS wins AI deal from Agfa", "summary": "x",
+          "strategic_theme": "Intelligent operations", "source_url": "https://www.tcs.com/x", "confidence": "High",
+          "evidence_quote": "TCS signed a multi-year AI deal", "_article_text": "TCS signed a multi-year AI deal with Agfa."}
+    blank = validate_event({**ev, "event_type": None}, date(2027, 1, 1))
+    assert blank["validation_status"] == "Needs review" and "event type missing" in blank["checks"]
+    assert validate_event({**ev, "event_type": "Award"}, date(2027, 1, 1))["validation_status"] == "Rejected"
