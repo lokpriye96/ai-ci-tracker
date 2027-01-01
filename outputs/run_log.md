@@ -495,3 +495,22 @@ Every automated or manual run is recorded here.
   - [Removed] TCS-030: Already decided as TCS-019: Duplicate: restates partnerships already recorded (TCS-001, TCS-002, TCS-004)
   - [Removed] WIP-024: Already decided as WIP-021: Quarterly results with no AI-specific disclosure
   - [Removed] TEM-025: Already decided as TEM-018: Duplicate of TEM-014: the Forward Deployed Engineering unit (7 Dec), reported again in a brokerage note
+
+## Run 2027-01-01 07:40 UTC
+- Trigger: GitHub Actions · run 53107421278
+- LLM: gemini / gemini-3.5-flash-lite · look-back 14 days
+- Articles sent to LLM: 32 · LLM errors: 1
+- Candidate events: 11 → verified 2, needs review 0, rejected 2, duplicates skipped 7
+  - Collected: Accenture: 11 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: TCS: 10 event-like via Bing News, 4 kept, 1 with article text
+  - Collected: Infosys: 9 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Wipro: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: HCLTech: 12 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Cognizant: 11 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Capgemini: 10 event-like via Bing News, 4 kept, 4 with article text
+  - Collected: Tech Mahindra: 10 event-like via Bing News, 4 kept, 3 with article text
+  - LLM error sample: Expecting property name enclosed in double quotes: line 7 column 7 (char 164)
+  - [Verified] ACN-019 Accenture: Accenture and Google Cloud Form Gemini Enterprise Business Group (https://www.businessinsider.com/accenture-google-cloud-business-group-forward-deployed-engineers-ai-agents-2026-9)
+  - [Verified] HCL-027 HCLTech: HCLTech to acquire Guardian India global capability center (https://www.prnewswire.com/in/news-releases/hcltech-and-guardian-sign-new-expanded-partnership-for-ai-powered-modernization-across-technology-and-operations-302827572.html)
+  - [Rejected] Capgemini: Capgemini, Mistral AI and SAP partner for secure gen AI solutions - event before tracking window
+  - [Rejected] Capgemini: Capgemini partners with NVIDIA for enterprise agentic AI solutions - event before tracking window
