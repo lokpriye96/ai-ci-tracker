@@ -436,3 +436,21 @@ Every step the verification agent took, newest run last.
 - **ACN-014** → approve, 2 steps: Accenture Federal Services partnered with Reflection to deploy open-weight AI models for US federal agencies.
   - searched "Accenture Federal Services Reflection partnership" (7 results)
 - **HCL-014** → reject (DUPLICATE of HCL-011), 2 steps: Duplicate: Q2 FY27 financial disclosure already recorded as HCL-011.
+
+## Test on past events 2027-01-01 (test)
+- **TCS-015** → approve, 6 steps: TCS announced a targeted AI talent commitment to build a team of forward-deployed engineers for client AI solutions.
+  - opened www.businesstoday.in
+  - repeated an action
+  - repeated an action
+  - second look: An earlier article exists: 2026-07-12 "India's Tata Consultancy Services plans up to 8,900 AI deployment engineers, seeks AI acquisitions - Reuters" (Reuters). 
+  - checks: checks passed; note: An earlier article exists: 2026-07-12 "India's Tata Consultancy Services plans up to 8,900 AI deployment engineers, seeks AI acquisitions - Reuters" (Reuters)
+- **TCS-017** → ask, 4 steps: Multiple sources confirm TCS and SKF partnered for AI-led transformation on 2026-05-27, but source URLs are inaccessible to extract a direct quote.
+  - searched "TCS SKF awards global AI-led business transformation contract press release" (14 results)
+  - searched "Tata Consultancy Services SKF awards global AI-led business transformation contract" (14 results)
+  - searched "Tata Consultancy Services SKF awards global AIled business transformation contract" (1 results)
+- **ACN-014** → approve, 6 steps: Accenture Federal Services partnered with Reflection to deploy open-weight AI models for federal agencies.
+  - could not open www.streetinsider.com
+  - second look: An earlier article exists: 2026-12-02 "Accenture Federal Services and Reflection Partner to Accelerate Sovereign, Open-Weight SI Across the U.S. Federal Governm
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "Accenture Federal Services Reflection press release" (14 results)
+- **CTS-018** → approve, 1 steps: Cognizant announced a three-year engagement with Tyro to unify its data platform and deploy agentic AI.
