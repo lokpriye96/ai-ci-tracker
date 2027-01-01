@@ -86,7 +86,11 @@ def pick_gemini_model(key: str) -> str:
     raise RuntimeError(f"No Flash model available to this key; saw {names[:10]}")
 
 
-def call_llm(prompt: str) -> dict:
+class QuotaExhausted(RuntimeError):
+    """The free daily quota is used up: stop and continue on the next run."""
+
+
+def call_llm(prompt: str, max_tokens: int = 2048, thinking: str = "") -> dict:
     provider = os.getenv("CI_LLM_PROVIDER", "gemini").lower()
     model = os.getenv("CI_LLM_MODEL", DEFAULT_MODELS.get(provider, ""))
 
@@ -104,8 +108,10 @@ def call_llm(prompt: str) -> dict:
         body = {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                                 "maxOutputTokens": 2048},
+                                 "maxOutputTokens": max_tokens},
         }
+        if thinking:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": thinking}
         r = None
         for attempt in range(4):
             try:
@@ -114,6 +120,11 @@ def call_llm(prompt: str) -> dict:
                 if attempt < 3:
                     continue
                 raise RuntimeError(f"Gemini ({model}) timed out 4 times")
+            if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in body["generationConfig"]:
+                del body["generationConfig"]["thinkingConfig"]   # this model has no thinking levels
+                continue
+            if r.status_code == 429 and "PerDay" in r.text:
+                raise QuotaExhausted(f"Gemini ({model}): free daily quota used up")
             if r.status_code in (429, 500, 503) and attempt < 3:  # free-tier limits: back off
                 time.sleep(15 * (attempt + 1))
                 continue
@@ -128,7 +139,7 @@ def call_llm(prompt: str) -> dict:
             "https://api.anthropic.com/v1/messages",
             headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"],
                      "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            json={"model": model, "max_tokens": 2000, "temperature": 0,
+            json={"model": model, "max_tokens": max(2000, max_tokens), "temperature": 0,
                   "messages": [{"role": "user", "content": prompt + "\n\nReturn only JSON."}]},
             timeout=90,
         )
