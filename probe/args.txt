@@ -1,1 +1,1 @@
---eval --split test --max-calls 75 --ids CTS-018 TCS-015 HCL-016 TCS-016 CTS-015 CTS-016 TCS-017 TCS-020 WIP-019 ACN-014 HCL-014 INF-013
+--eval --split test --max-calls 30 --ids WIP-019 ACN-014 HCL-014

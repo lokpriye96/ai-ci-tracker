@@ -217,3 +217,17 @@ def test_closing_form_gets_a_stuck_agent_to_decide():
     hits = [{"title": "Infosys chosen by NHSBSA", "source": "PR Newswire", "date": "2025-10-14", "url": URL}]
     r = ag.investigate(EV, MEM, llm=model, search=lambda q: hits, open_page=page, today=TODAY)
     assert seen == [False, False, False, True] and r.recommendation == "approve"
+
+
+def test_short_partner_names_and_other_partners_are_told_apart():
+    bp = {**EV, "company": "Wipro", "counterparty": "BP", "headline": "Wipro wins BP finance transformation deal"}
+    pg = ag.Page(url=URL, title="bp moves finance work to Wipro", published="2026-11-25",
+                 text="Wipro will run finance operations for bp using AI agents across its global business units.")
+    ans = {**GOOD, "event_date": "2026-11-25", "evidence_quote": "Wipro will run finance operations for bp using AI agents"}
+    assert ag.check_finish(ans, bp, {URL: pg}, {"published": [], "waiting": [], "decided": []}, 2, TODAY) == []
+    afs = {**EV, "company": "Accenture", "counterparty": "Reflection", "headline": "Accenture Federal Services partners with Reflection"}
+    other = {"x": {"title": "Accenture Federal Services Partners with Databricks to deliver AI for government",
+                   "source": "Business Wire", "date": "2026-11-30", "url": ""}}
+    pg = ag.Page(url=URL, title="Accenture Federal Services partners with Reflection to deliver AI for government",
+                 published="2026-12-03", text="x", official=False)
+    assert "earlier" not in ag.second_look({**GOOD, "event_date": "2026-12-03"}, afs, {URL: pg}, other, 3)

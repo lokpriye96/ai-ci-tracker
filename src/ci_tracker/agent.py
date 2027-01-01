@@ -178,7 +178,7 @@ def related(label: str, ev: dict) -> bool:
     short = set(initials.findall(ev["headline"])) - {a.upper() for a in COMPANIES[ev["company"]]} - {"GCC", "CEO", "USD"}
     if short & set(initials.findall(label)):
         return True
-    cp = {w for w in _words(re.sub(r"\(.*?\)", "", ev.get("counterparty") or "")) if len(w) > 2} - drop - {"group", "inc"}
+    cp = {w for w in _words(re.sub(r"\(.*?\)", "", ev.get("counterparty") or "")) if len(w) > 1} - drop - {"group", "inc"}
     return bool(cp & words) or len((set(_words(ev["headline"])) - drop) & words) >= 2
 
 
@@ -281,7 +281,7 @@ def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, sear
             elif o.get("company") != ev["company"]:
                 bad.append(f"{o['event_id']} belongs to {o.get('company')}, not {ev['company']}")
             elif not (_same_cp(ev.get("counterparty") or "", o.get("counterparty") or "")
-                      or _overlap(ev, o) >= 0.25):
+                      or _overlap(ev, o) >= 0.25 or is_duplicate(ev, [o])):
                 bad.append(f"{o['event_id']} (\"{o.get('headline')}\") does not look like the same announcement")
         if code == "UNVERIFIABLE" and searches < 2:
             bad.append("search at least twice with different words before calling an event unverifiable")
@@ -296,7 +296,7 @@ def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, sear
     if not quote_in_text(ans.get("evidence_quote") or "", full) or len(_words(ans.get("evidence_quote") or "")) < 5:
         bad.append("evidence_quote is not copied exactly from that page (at least 5 words)")
     cp = re.sub(r"\(.*?\)", "", ev.get("counterparty") or "").strip()
-    if cp and not any(w in full.lower() for w in _words(cp) if len(w) > 2 and w not in _STOP | {"group", "the", "inc"}):
+    if cp and not any(w in full.lower() for w in _words(cp) if len(w) > 1 and w not in _STOP | {"group", "inc", "u.k", "us"}):
         bad.append(f"the page does not mention {cp}: it may be another announcement")
     try:
         d = datetime.strptime(ans.get("event_date") or "", "%Y-%m-%d").date()
@@ -340,7 +340,9 @@ def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dic
                     and (date.fromisoformat(ans["event_date"]) - date.fromisoformat(h["date"])).days <= 60),
                    key=lambda h: h["date"])
     # an official release states its own date; an earlier blog or teaser does not change it
-    early = [h for h in early if same_story(h["title"], page.title or ev["headline"], ev)]
+    partner = {w for w in _words(re.sub(r"\(.*?\)", "", ev.get("counterparty") or "")) if len(w) > 1} - _STOP - {"group", "inc"}
+    early = [h for h in early if same_story(h["title"], page.title or ev["headline"], ev)
+             and (not partner or partner & set(_words(h["title"])))]
     if early and not (page.official and ans["event_date"] in {dateline(page.text)} | dates_in(page.text) | {page.published}):
         h = early[0]
         if h["date"] in official_dates(hits, ev):
