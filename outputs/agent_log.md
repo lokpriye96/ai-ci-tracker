@@ -576,3 +576,50 @@ Every step the verification agent took, newest run last.
   - opened www.prnewswire.co.uk (official release)
   - repeated an action
   - repeated an action
+
+## Run 2027-01-01 08:55 UTC
+- 10 of 10 events checked · 47 model calls
+- **CAP-014** → reject (DUPLICATE of CAP-015), 5 steps: Duplicate: the strategic AI framework launch is already published as CAP-015 (Resonance AI Framework).
+  - searched "Capgemini strategic AI framework Resonance" (6 results)
+  - searched "Capgemini strategic AI framework enterprise ambition" (14 results)
+  - repeated an action
+  - checks: checks passed; note: worded differently from CAP-015, please compare
+- **WIP-023** → ask, 6 steps: I cannot verify the 2025 partnership announcement because all provided and searched links for that specific date are inaccessible or timed out.
+  - searched "Wipro CrowdStrike partnership September 2025" (14 results)
+  - searched "Wipro CrowdStrike partnership September 2025 press release" (4 results)
+  - searched "Wipro CrowdStrike partnership September 2025 announcement" (7 results)
+  - repeated an action
+  - answer sent back: source_url must be a page you opened successfully
+- **TCS-033** → approve, 7 steps: TCS and TPG launched HyperVault, a joint AI infrastructure business, on 2025-11-20 to build 1 GW of AI data center capacity in India.
+  - opened telanganatoday.com
+  - answer sent back: duplicate_of is not an existing event ID
+  - repeated an action
+  - repeated an action
+  - second look: An earlier article exists: 2025-11-20 "TCS Secures $1Bn Investment from TPG to Accelerate AI Data Center Business HyperVault - The Tata group. Leadership with T
+- **CTS-025** → ask, 8 steps: Cognizant and Palo Alto Networks expanded their partnership to integrate Prisma AIRS into Cognizant's Secure AI Services, directly addressing AI lifecycle security.
+  - could not open www.rttnews.com
+  - opened www.roi-nj.com
+  - searched "Cognizant Palo Alto Networks Prisma AIRS partnership announcement date" (14 results)
+  - repeated an action
+  - repeated an action
+  - answer sent back: the page does not show 2026-12-21 as its date (published: 2026-12-24)
+  - checks: source_url must be a page you opened successfully
+- **TEM-026** → approve, 7 steps: Tech Mahindra and CynLr have partnered to deploy AI-powered adaptive robotics for industrial automation, marking a clear strategic move in physical AI.
+  - answer sent back: source_url must be a page you opened successfully
+  - opened www.ciol.com
+  - second look: An earlier article exists: 2026-12-10 "CynLr, Tech Mahindra partner to bring AI-powered robots to factory floors - CNBC TV18" (CNBC TV18). If it is the same ann
+  - repeated an action
+  - repeated an action
+  - checks: checks passed; note: An earlier article exists: 2026-12-10 "CynLr, Tech Mahindra partner to bring AI-powered robots to factory floors - CNBC TV18" (CNBC TV18)
+- **CTS-026** → reject (INTERNAL), 4 steps: Patent announcements are internal R&D achievements and do not represent a market-facing move that would trigger a strategic response from competitors.
+  - answer sent back: source_url must be a page you opened successfully
+  - repeated an action
+- **TEM-027** → reject (UNVERIFIABLE), 2 steps: The article is a general industry analysis piece and does not constitute a formal announcement of a new pricing structure by Tech Mahindra.
+  - searched "Tech Mahindra vector squad-based pricing" (10 results)
+- **TEM-028** → reject (UNVERIFIABLE), 2 steps: The source article is an industry analysis piece on pricing models and does not announce a specific healthcare deal for Tech Mahindra.
+  - searched "Tech Mahindra healthcare deal 40% fewer tickets 20% reduction" (0 results)
+- **ACN-019** → approve, 5 steps: Accenture and Google Cloud launched a new business group to scale agentic AI and deploy 1,000 forward-deployed engineers, a significant strategic partnership.
+  - could not open www.morningstar.com
+  - opened finance.yahoo.com (official release)
+  - repeated an action
+- **HCL-027** → approve, 1 steps: HCLTech is acquiring Guardian's India GCC to accelerate AI-powered modernization and technology transformation, which is a significant strategic move in scope.
