@@ -40,6 +40,9 @@ MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", 
                                       "nov", "dec"), 1)}
 
 
+NOT_READABLE = ("msn.com", "news.google.com")      # pages built by script: no text without a browser
+
+
 # ---------------------------------------------------------------- reading pages
 
 def dates_in(text: str) -> set[str]:
@@ -140,8 +143,9 @@ def search_web(query: str) -> list[dict]:
         r = requests.get(BING_RSS, params={"q": query, "format": "rss", "setlang": "en-gb"},
                          headers=HEADERS, timeout=30)
         r.raise_for_status()
-        out += [{"title": a.title, "source": a.source, "date": a.published, "url": a.url}
-                for a in parse_bing("", r.content)[:8]]
+        out += [{"title": a.title, "source": a.source, "date": a.published,
+                 "url": "" if urlparse(a.url).netloc.endswith(NOT_READABLE) else a.url}
+                for a in parse_bing("", r.content)[:10]]
     except (requests.RequestException, ET.ParseError):
         pass
     try:
@@ -344,6 +348,12 @@ def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dic
     return ""
 
 
+def _rank(hits: list[dict], ev: dict) -> list[dict]:
+    """Best first: official, then the same story as the event, then the earliest; unreadable ones last."""
+    return sorted(hits, key=lambda h: (not h["url"], not is_official(h["url"]),
+                                       not same_story(h["title"], ev["headline"], ev), h["date"] or "9"))
+
+
 def _hit(h: dict) -> str:
     return (f"- {h['date'] or 'no date'} | {h['source']}{' [OFFICIAL]' if is_official(h['url']) else ''} | {h['title']} | "
             f"{h['url'] or '(cannot be opened, date only)'}")
@@ -365,7 +375,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
     pages: dict[str, Page] = {}
     history: list[str] = []
     done: set[str] = set()
-    searches, sent_back, nudge = 0, 0, ""
+    searches, sent_back, nudge = 1, 0, ""      # the opening search counts as the first
     hits_seen: dict[str, dict] = {}
     asked: set[str] = set()
     best: tuple[dict, str] | None = None      # last answer that passed every check
@@ -386,15 +396,17 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
     opening: dict[str, dict] = {}
     for q in dict.fromkeys([ev["headline"][:120], f"{company} {partner or ev['headline'][:60]} press release"]):
         opening.update({h["url"] or h["title"]: h for h in search(q)})
-    near_hits = [h for h in opening.values() if related(h["title"], ev)][:12]
+    near_hits = _rank([h for h in opening.values() if related(h["title"], ev)], ev)[:12]
     hits_seen.update({h["url"] or h["title"]: h for h in near_hits})
     shown |= {h["url"] for h in near_hits if h["url"]}
     history.append("[0] Opening search, done for you:\n" + ("\n".join(map(_hit, near_hits)) or "No related results."))
     heat = 0.0
     for step in range(1, max_steps + 1):
         left = max_steps - step + 1
-        if left == 1:
-            nudge = "This is your last step: you must use `finish` now."
+        if left <= 2:
+            nudge = ("Your steps are used up. Only `finish` is accepted now: \"approve\" if a page you read proves the "
+                     "event, \"reject\" with a reason code if a rule covers it, otherwise \"ask\" and say what the "
+                     "analyst should decide.")
         prompt = template.format(today=today.isoformat(), max_steps=max_steps, judgment=judgment,
                                  precedents=find_precedents(ev, others) or "(none)", event=event_text, records=near,
                                  history="\n\n".join(history) or "(nothing yet)", steps_left=left, nudge=nudge, status=status())
@@ -409,7 +421,13 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
         action, inp = str(turn.get("action") or ""), _as_dict(turn.get("input"))
         key = json.dumps([action, inp], sort_keys=True)
         label = f"[{step}] {action} {json.dumps(inp, ensure_ascii=False)[:300]}"
+        if left <= 2 and action != "finish":
+            history.append(f"{label}\nNot done: only `finish` is accepted now.")
+            heat = 0.7
+            continue
         if key in done and action != "finish":
+            if best and not best[1].startswith("An earlier article"):
+                break         # going round in circles with a proven answer in hand: stop here
             history.append(f"{label}\nYou already did this; the result is above. If a page you read proves the event, "
                            f"use `finish` now. Otherwise try a different search.")
             res.trace.append("repeated an action")
@@ -419,7 +437,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
 
         if action == "search":
             q = str(inp.get("query") or "")[:150]
-            hits = search(q)
+            hits = _rank(search(q), ev)
             searches += 1
             shown |= {h["url"] for h in hits if h["url"]}
             hits_seen.update({h["url"] or h["title"]: h for h in hits})
