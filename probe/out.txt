@@ -1,0 +1,19 @@
+    Gemini model selected: gemini-3.5-flash-lite
+  CTS-013: want approve 2026-11-18 | got approve   2026-11-18 Secondary (6) Cognizant expanded its AI cybersecurity alliance with Qualys on November 18, 2026. | all checks passed
+  ACN-012: want approve 2026-11-30 | got approve   2026-11-30 Secondary (8) Accenture is acquiring a majority stake in IAV GmbH to transform it into an AI-driven engineering services provider. | all checks passed
+  TCS-021: want approve 2026-05-12 | got approve   2026-05-12 Secondary (8) TCS partnered with Rezolve Ai to help retailers deploy agentic AI commerce. | all checks passed
+  INF-017: want approve 2026-01-07 | got approve   2026-01-07 Primary (4) Verified partnership between Infosys and Cognition to scale Devin AI software engineer. | all checks passed
+  WIP-020: want approve 2026-01-28 | got approve   2026-01-28 Secondary (5) Wipro partnered with Factory.ai on January 28, 2026 to operationalize agent-native development. | all checks passed
+  WIP-016: want reject  | got reject RESULTS_NO_AI    (2) Quarterly financial disclosure of total contract value with no AI-specific figure. | all checks passed
+  HCL-015: want reject  | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  CAP-012: want reject  | got reject DUPLICATE CAP-007   (1) Duplicate of CAP-007, which already covers the same European Commission AI consortium announcement. | all checks passed
+  TEM-012: want reject  | got ask     (8) The agent used all its steps without a provable answer. | no accepted answer
+  INF-014: want reject  | got reject RECOGNITION    (1) CMMI AI Maturity Level 5 is a maturity level certification, which falls under recognition/certifications rather than a tracked event type. | all checks passed
+# Agent test on past events (2027-01-01, dev set)
+
+- Events: 10 · model calls: 51 · average steps: 5.1
+- Gave a clear answer: 8 of 10 (the rest go to the analyst as "ask")
+- Clear answers that match the analyst: 8 of 8
+- Approvals with the exact announcement date: 5 of 5 (the pipeline alone: 2)
+- Approvals with an official source: 1 of 5
+
