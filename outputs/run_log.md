@@ -595,3 +595,17 @@ Every automated or manual run is recorded here.
   - [Rejected] Capgemini: Capgemini Research Institute publishes report on AI-driven cybersecurity challenges - unknown event_type ''
   - [Rejected] Tech Mahindra: Tech Mahindra and ServiceNow expand partnership for enterprise AI deployment - unknown event_type ''
   - [Rejected] Tech Mahindra: Tech Mahindra to launch AI and Innovation Center of Excellence - unknown event_type ''; theme outside taxonomy
+
+## Run 2027-01-01 09:39 UTC
+- Trigger: GitHub Actions · run 53119863039
+- LLM: gemini / gemini-3.1-flash-lite · look-back 14 days
+- Articles sent to LLM: 26 · LLM errors: 0
+- Candidate events: 10 → verified 0, needs review 0, rejected 0, duplicates skipped 10
+  - Collected: Accenture: 1 event-like via GDELT, 1 kept, 1 with article text
+  - Collected: TCS: 11 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Infosys: 9 event-like via Bing News, 4 kept, 3 with article text
+  - Collected: Wipro: 11 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: HCLTech: 11 event-like via Bing News, 3 kept, 2 with article text
+  - Collected: Cognizant: 10 event-like via Bing News, 4 kept, 2 with article text
+  - Collected: Capgemini: 10 event-like via Bing News, 2 kept, 2 with article text
+  - Collected: Tech Mahindra: 11 event-like via Bing News, 4 kept, 3 with article text
