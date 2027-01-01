@@ -766,11 +766,12 @@ function bars() {
 
 function heat() {
   const svg = document.getElementById('heat'); svg.innerHTML = '';
-  const W = svg.clientWidth || 480, left = 106, top = 74, cw = (W - left - 4) / D.partners.length, ch = 32;
+  const W = svg.clientWidth || 480, left = 106, cw = (W - left - 4) / D.partners.length, ch = 32, top = cw < 40 ? 86 : 74;
   const H = top + COS.length * ch + 2;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  const tilt = cw < 40 ? -62 : -35;     // steeper on phones, so the last partner names are never cut
   D.partners.forEach((p, j) => { const tx = left + j * cw + cw / 2;
-    el('text', {x: tx, y: top - 10, transform: `rotate(-35 ${tx} ${top - 10})`}, svg).textContent = p; });
+    el('text', {x: tx, y: top - 10, transform: `rotate(${tilt} ${tx} ${top - 10})`}, svg).textContent = p; });
   const fills = [css('--seq-0'), css('--seq-1'), css('--seq-2'), css('--seq-3')];
   COS.forEach((c, i) => {
     const lab = el('text', {x: left - 10, y: top + i * ch + ch / 2 + 4, 'text-anchor': 'end', class: 'rowlabel clickable'}, svg);
@@ -784,7 +785,7 @@ function heat() {
           'data-co': c, style: `fill:${n >= 2 ? '#fff' : 'var(--text-primary)'};pointer-events:none`}, svg).textContent = n;
         r.onclick = () => openEvidence({company: c, search: p});
       }
-      bindTip(r, `<b>${c} × ${p}</b>` + (n ? ev.map(e => `${e.event_id}: ${esc(e.headline)}`).join('<br>') + '<div class="t">click to see the evidence</div>' : 'No announced tie in the window'));
+      bindTip(r, `<b>${c} × ${p}</b>` + (n ? ev.map(e => `${e.event_id}: ${esc(e.headline)}`).join('<br>') + '<div class="t">click to see the evidence</div>' : 'None tracked in the window'));
     });
   });
 }
@@ -874,7 +875,7 @@ function brief() {
   const topThemes = Object.entries(themeCnt).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
   const partnerTiles = D.partners.map(p => { const n = rows.filter(r => (r.counterparty || '').includes(p)).length, cn = cmp ? has(cmp, p) : null;
     return `<button type="button" class="ptile ${n ? 'on' : ''}" data-p="${esc(p)}" ${n ? '' : 'disabled'}><span class="pn">${n ? '✓ ' : ''}${esc(p)}</span>
-      <span class="pv">${n ? (n > 1 ? n + ' moves' : '1 move') : 'No tie yet'}</span>${cmp ? `<span class="pc">${esc(cmp)}: ${cn ? '✓' : '–'}</span>` : ''}</button>`; }).join('');
+      <span class="pv">${n ? (n > 1 ? n + ' moves' : '1 move') : 'None tracked'}</span>${cmp ? `<span class="pc">${esc(cmp)}: ${cn ? '✓' : '–'}</span>` : ''}</button>`; }).join('');
   const nP = D.partners.filter(p => has(c, p)).length;
   document.getElementById('sheet').innerHTML = `
     <section class="card hero">

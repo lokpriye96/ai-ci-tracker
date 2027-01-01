@@ -79,7 +79,7 @@ SUB = Font(name=F, size=10, italic=True, color="555555")
 LINK = Font(name=F, size=10, color="0563C1", underline="single")
 THIN = Border(bottom=Side(style="thin", color="D0D5DD"))
 WRAP = Alignment(wrap_text=True, vertical="top")
-PARTNERS = ["OpenAI", "Anthropic", "Mistral", "Google Cloud", "Microsoft", "ServiceNow", "AMD"]
+PARTNERS = ["OpenAI", "Anthropic", "Mistral", "Google Cloud", "Microsoft", "AWS", "ServiceNow", "AMD"]
 MAXROW = 1000  # formulas cover rows 2..1000 so new pipeline rows are picked up
 
 

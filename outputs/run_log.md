@@ -617,3 +617,14 @@ Every automated or manual run is recorded here.
   - [Rejected] HCL-030 HCLTech: HCLTech showcases AI-native telecom solutions at MWC 2026 - Not an event: a trade-show preview (MWC 2026) of existing solutions
   - [Rejected] CAP-021 Capgemini: Capgemini to hire 45,000 employees with focus on AI skills - Out of scope: a general hiring plan for 2025; AI training is part of onboarding, not an AI talent commitment
   - [Rejected] HCL-029 HCLTech: HCLTech plans to launch a 500 million dollar deeptech investment fund - Duplicate: the same reported $500M fund is already waiting as HCL-020
+
+## Analyst review 2027-01-01
+- approved 8, rejected 0, could not apply 0, still waiting 10
+  - [Approved] TCS-036 TCS: TCS scales Microsoft 365 Copilot to over 100,000 employees
+  - [Approved] INF-023 Infosys: Infosys scales Microsoft 365 Copilot to over 100,000 employees
+  - [Approved] ACN-020 Accenture: Accenture Edge and AWS offer six ready-made services to mid-market firms
+  - [Approved] INF-024 Infosys: Infosys and AWS collaborate to speed up enterprise use of generative AI
+  - [Approved] HCL-031 HCLTech: HCLTech signs AWS collaboration agreement for AI in financial services
+  - [Approved] CAP-022 Capgemini: Capgemini offers sovereign-ready cloud and AI on the AWS European Sovereign Cloud
+  - [Approved] CAP-023 Capgemini: Capgemini joins OpenAI's Frontier Alliance as a founding member
+  - [Approved] WIP-027 Wipro: Wipro opens an Applied AI centre for Anthropic's Claude models

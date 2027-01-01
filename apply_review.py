@@ -61,7 +61,7 @@ def problems(row: dict, db: list[dict]) -> list[str]:
     for d in db:
         if d["event_id"] == row.get("event_id"):
             out.append(f"event ID already used by {d['event_id']}")
-        if d["source_url"] == row.get("source_url"):
+        if d["source_url"] == row.get("source_url") and d["company"] == row.get("company"):
             out.append(f"same article as {d['event_id']}: cite the original announcement instead")
     return out
 
