@@ -86,7 +86,7 @@ def test_agent_cannot_open_links_it_was_not_shown_or_loop_for_ever():
     spy = lambda u, c: opened.append(u) or page(u, c)
     r = ag.investigate(EV, MEM, max_steps=4, llm=lambda p, **k: act("open", url="https://evil.example/x"),
                        search=lambda q: [], open_page=spy, today=TODAY)
-    assert not opened and r.recommendation == "ask" and r.steps == 4
+    assert opened == [EV["source_url"]] and r.recommendation == "ask" and r.steps == 4
 
 
 def test_quota_stops_the_run_cleanly():
@@ -150,3 +150,70 @@ def test_the_firms_own_newsroom_headline_can_prove_the_date():
     q = {**EV, "company": "Cognizant", "counterparty": "Qualys"}
     assert not ag.same_story("Cognizant and Qualys Redefine AI-Era Managed Security Service",
                              "Cognizant Joins Qualys Global mROC Alliance to Deliver Managed Risk Operations", q)
+
+
+def _setup_review(tmp_path, monkeypatch, decision, rec):
+    import apply_review as ar
+    from ci_tracker.review import AGENT_FIELDS, write_csv
+    (tmp_path / "data").mkdir()
+    (tmp_path / "outputs").mkdir()
+    src = {r["event_id"]: r for r in csv.DictReader((ROOT / "data/ci_events.csv").open(encoding="utf-8", newline=""))}
+    fields = list(next(iter(src.values())))
+    row = {**src["INF-017"], "event_id": "INF-900", "event_date": "2026-01-13", "source_url": "https://late.example/a",
+           "headline": "Infosys signs a workforce deal", "counterparty": "", "counterparty_type": "",
+           "decision": decision, "analyst_note": "", "evidence_quote": "", "checks": ""}
+    for name, rows, f in (("ci_events.csv", [src["INF-001"]], fields), ("retired_ids.csv", [], ["event_id"]),
+                          ("review_queue.csv", [row], ["decision", "analyst_note"] + fields + ["evidence_quote", "checks"]),
+                          ("agent_review.csv", [{"event_id": "INF-900", **rec}] if rec else [], AGENT_FIELDS)):
+        write_csv(tmp_path / "data" / name, rows, f)
+    (tmp_path / "data" / "retired_ids.csv").unlink()
+    for k, n in (("DB", "ci_events.csv"), ("REVIEW", "review_queue.csv"), ("RETIRED", "retired_ids.csv"), ("AGENT", "agent_review.csv")):
+        monkeypatch.setattr(ar, k, tmp_path / "data" / n)
+    monkeypatch.setattr(ar, "RUN_LOG", tmp_path / "outputs" / "run_log.md")
+    ar.main()
+    return lambda n: list(csv.DictReader((tmp_path / "data" / n).open(encoding="utf-8", newline=""))) if (tmp_path / "data" / n).exists() else []
+
+
+APPROVE = {"recommendation": "approve", "event_date": "2026-01-07", "source_name": "Infosys", "source_tier": "Primary",
+           "source_url": "https://www.infosys.com/x", "evidence_quote": "q", "reason": "r"}
+
+
+def test_accept_publishes_with_the_agents_date_and_source(tmp_path, monkeypatch):
+    get = _setup_review(tmp_path, monkeypatch, "Accept", APPROVE)
+    ev = get("ci_events.csv")[-1]
+    assert (ev["event_id"], ev["event_date"], ev["source_url"]) == ("INF-900", "2026-01-07", "https://www.infosys.com/x")
+    assert get("agent_feedback.csv")[0]["agreed"] == "yes" and not get("review_queue.csv") and not get("agent_review.csv")
+
+
+def test_approve_keeps_the_row_as_it_stands_and_reject_scores_the_agent(tmp_path, monkeypatch):
+    get = _setup_review(tmp_path, monkeypatch, "Approve", APPROVE)
+    assert get("ci_events.csv")[-1]["event_date"] == "2026-01-13"
+
+
+def test_analyst_can_overrule_the_agent(tmp_path, monkeypatch):
+    get = _setup_review(tmp_path, monkeypatch, "Reject", APPROVE)
+    assert get("retired_ids.csv")[0]["event_id"] == "INF-900" and get("agent_feedback.csv")[0]["agreed"] == "no"
+
+
+def test_accept_without_a_recommendation_changes_nothing(tmp_path, monkeypatch):
+    get = _setup_review(tmp_path, monkeypatch, "Accept", {"recommendation": "ask", "reason": "unclear"})
+    assert len(get("ci_events.csv")) == 1 and get("review_queue.csv")[0]["analyst_note"].startswith("Not applied")
+
+
+def test_a_release_s_own_dateline_wins_over_the_copy_s_publish_date():
+    assert ag.dateline("SYDNEY, Dec. 7, 2026 /PRNewswire/ -- Tyro has chosen Cognizant") == "2026-12-07"
+    assert ag.dateline("TEANECK, N.J.--(BUSINESS WIRE)-- no date here, 7 Dec 2026") == ""
+    wire = ag.Page(url=URL, title="Infosys", published="2025-10-13", text=TEXT, official=True)
+    bad = ag.check_finish({**GOOD, "event_date": "2025-10-13"}, EV, {URL: wire}, MEM, 2, TODAY)
+    assert any("dated 2025-10-14" in b for b in bad)
+
+
+def test_closing_form_gets_a_stuck_agent_to_decide():
+    seen = []
+
+    def model(prompt, **kw):
+        seen.append("investigation of the EVENT below is closed" in prompt)
+        return dict(GOOD) if seen[-1] else act("open", url=URL)     # keeps re-opening until the form changes
+    hits = [{"title": "Infosys chosen by NHSBSA", "source": "PR Newswire", "date": "2025-10-14", "url": URL}]
+    r = ag.investigate(EV, MEM, llm=model, search=lambda q: hits, open_page=page, today=TODAY)
+    assert seen == [False, False, False, True] and r.recommendation == "approve"

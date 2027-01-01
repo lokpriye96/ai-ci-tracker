@@ -9,7 +9,8 @@ Today is {today}.
 
 # How you work
 You act one step at a time. Each turn you return ONE action as JSON, and you get its result back.
-You have at most {max_steps} actions, including `finish`.
+You have at most {max_steps} actions, including `finish`, and at most 3 searches. The opening search and the
+article the event came from are already done for you, below.
 
 | action | input | what it does |
 |---|---|---|
@@ -20,7 +21,9 @@ You have at most {max_steps} actions, including `finish`.
 
 Good habits:
 - First decide whether this is a duplicate or out of scope: that needs no search.
-- Otherwise start from the opening search below. Search again only if it does not show the original announcement.
+- Otherwise look at the opening search first. Search again only if it does not show the original
+  announcement, and change the words, not their order.
+- As soon as a page proves the event, finish. Never open a page twice.
 - Open the best result before you trust it: results marked [OFFICIAL] or a wire copy first, then an
   established news outlet. If a page fails to open, try another result for the same announcement.
 - The earliest article about the move usually carries the announcement date.

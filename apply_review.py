@@ -4,7 +4,9 @@ How the analyst reviews (no code needed):
   1. Open data/review_queue.csv on GitHub and click the pencil (Edit) icon.
   2. Open each row's source_url and check company, date, counterparty and any value.
   3. Type a decision in the first column of the row:
-        Approve  -> the event is published to data/ci_events.csv
+        Accept   -> take the verification agent's recommendation in outputs/agent_brief.md
+                    (publishes with the date and source it found, or rejects with its reason)
+        Approve  -> the event is published to data/ci_events.csv as the row stands
         Reject   -> the event is dropped and logged in data/retired_ids.csv
      Leave it blank to decide later. Optionally write a reason in analyst_note
      (wrap it in double quotes if it contains a comma).
@@ -28,11 +30,13 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 from ci_tracker.config import COMPANIES, EVENT_TYPES, STRATEGIC_THEMES  # noqa: E402
 from ci_tracker.queue_hygiene import log_retired, prune_queue  # noqa: E402
+from ci_tracker.review import read_csv, refresh_agent_files, take_recommendation, log_feedback  # noqa: E402
 
 DB = ROOT / "data" / "ci_events.csv"
 REVIEW = ROOT / "data" / "review_queue.csv"
 RETIRED = ROOT / "data" / "retired_ids.csv"
 RUN_LOG = ROOT / "outputs" / "run_log.md"
+AGENT = ROOT / "data" / "agent_review.csv"
 DECISION_FIELDS = ["decision", "analyst_note"]
 
 
@@ -73,8 +77,22 @@ def main() -> int:
             q_fields.insert(0, f)
 
     approved, rejected, held, keep = [], [], [], []
+    advice = {r["event_id"]: r for r in read_csv(AGENT)}
+    feedback, changes = [], {}
     for row in queue:
         decision = (row.get("decision") or "").strip().lower()
+        if decision in ("accept", "accepted"):
+            before = (row.get("event_date"), row.get("source_url"))
+            decision = take_recommendation(row, advice.get(row["event_id"]))
+            if not decision:
+                row["decision"] = ""
+                row["analyst_note"] = "Not applied: the agent has no approve or reject recommendation for this event"
+                held.append(row)
+                keep.append(row)
+                continue
+            if before != (row.get("event_date"), row.get("source_url")):
+                changes[row["event_id"]] = (f" (agent's correction accepted: {before[0]} -> {row['event_date']}, "
+                                            f"source {row['source_url']})")
         if decision in ("approve", "approved", "yes"):
             issues = problems(row, db + approved)
             if issues:
@@ -85,8 +103,10 @@ def main() -> int:
                 continue
             row["validation_status"] = "Verified"
             approved.append(row)
+            feedback.append((row, "approve"))
         elif decision in ("reject", "rejected", "no"):
             rejected.append(row)
+            feedback.append((row, "reject"))
         else:
             keep.append(row)
 
@@ -106,7 +126,8 @@ def main() -> int:
     print("Analyst review:", summary)
     if approved or rejected or held:
         lines = [f"\n## Analyst review {date.today().isoformat()}", f"- {summary}"]
-        lines += [f"  - [Approved] {r['event_id']} {r['company']}: {r['headline']}" for r in approved]
+        lines += [f"  - [Approved] {r['event_id']} {r['company']}: {r['headline']}{changes.get(r['event_id'], '')}"
+                  for r in approved]
         lines += [f"  - [Rejected] {r['event_id']} {r['company']}: {r['headline']}"
                   f" - {r.get('analyst_note') or 'Rejected by analyst'}" for r in rejected]
         lines += [f"  - [Not applied] {r['event_id']}: {r['analyst_note']}" for r in held]
@@ -119,6 +140,8 @@ def main() -> int:
         with RUN_LOG.open("a", encoding="utf-8") as f:
             f.write(("" if approved or rejected or held else f"\n## Analyst review {date.today().isoformat()}\n")
                     + "\n".join(tidy) + "\n")
+    log_feedback(AGENT.with_name("agent_feedback.csv"), feedback, advice)
+    refresh_agent_files(DB.parent.parent)
     return 0
 
 

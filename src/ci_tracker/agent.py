@@ -35,7 +35,7 @@ from .validate import (_STOP, _overlap, _same_cp, _words, is_duplicate, quote_in
 PROMPTS = Path(__file__).resolve().parents[2] / "prompts"
 REASON_CODES = {"DUPLICATE", "WRONG_COMPANY", "RESULTS_NO_AI", "RECOGNITION", "INTERNAL",
                 "NO_AI_ANGLE", "UNVERIFIABLE", "BUNDLE", "OUT_OF_WINDOW"}
-WIRE = re.compile(r"/\s*PRNewswire\s*/|\(BUSINESS WIRE\)|GLOBE ?NEWSWIRE|\(ANTARA/PRNewswire\)|PRNewswire", re.I)
+WIRE = re.compile(r"PRNewswire|\(BUSINESS WIRE\)|GLOBE ?NEWSWIRE", re.I)
 MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct",
                                       "nov", "dec"), 1)}
 
@@ -62,6 +62,14 @@ def dates_in(text: str) -> set[str]:
     for d, m, y in re.findall(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+{mon},?\s+(20\d\d)", text, re.I):
         add(y, MONTHS[m.lower()], d)
     return out
+
+
+def dateline(text: str) -> str:
+    """The date a wire release gives itself: 'SYDNEY, Dec. 7, 2026 /PRNewswire/ --'."""
+    wire = r"(?:/[^/\n]{0,20}PRNewswire[^/\n]{0,10}/|\(BUSINESS WIRE\)|\(GLOBE ?NEWSWIRE\))"
+    m = re.search(r"([^\n]{0,80}20\d\d)[\s,\u2013\u2014-]{0,4}" + wire, text[:2500], re.I)
+    found = dates_in(m.group(1)) if m else set()
+    return found.pop() if len(found) == 1 else ""
 
 
 def short_dates_in(text: str, published: str) -> set[str]:
@@ -166,8 +174,9 @@ def related(label: str, ev: dict) -> bool:
     """Is this headline about the event? It shares the partner's name, or two distinctive words."""
     drop = _STOP | set(_words(ev["company"])) | {"ai", "new", "agentic", "partners", "partnership", "launches"}
     words = set(_words(label)) - drop
-    short = {w for w in re.findall(r"\b[A-Z][A-Z&]{2,}\b", ev["headline"])} - {a.upper() for a in COMPANIES[ev["company"]]} - {"GCC", "CEO", "USD"}
-    if short & set(re.findall(r"\b[A-Z][A-Z&]{2,}\b", label)):
+    initials = re.compile(r"\b[A-Z][A-Z&]{2,}\b")           # NHS, ABB, HPE
+    short = set(initials.findall(ev["headline"])) - {a.upper() for a in COMPANIES[ev["company"]]} - {"GCC", "CEO", "USD"}
+    if short & set(initials.findall(label)):
         return True
     cp = {w for w in _words(re.sub(r"\(.*?\)", "", ev.get("counterparty") or "")) if len(w) > 2} - drop - {"group", "inc"}
     return bool(cp & words) or len((set(_words(ev["headline"])) - drop) & words) >= 2
@@ -300,6 +309,9 @@ def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, sear
     if d.isoformat() not in dates_in(page.text) | short_dates_in(page.text, page.published) | {page.published} \
             | set(official_dates(hits or {}, ev)):
         bad.append(f"the page does not show {d.isoformat()} as its date (published: {page.published or 'not shown'})")
+    own = dateline(page.text)
+    if own and own != d.isoformat():
+        bad.append(f"the release itself is dated {own}: use that date")
     role = (ans.get("ai_role") or "").lower()
     if role not in ("central", "supporting", "positioning"):
         bad.append("ai_role must be central, supporting or positioning")
@@ -329,7 +341,7 @@ def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dic
                    key=lambda h: h["date"])
     # an official release states its own date; an earlier blog or teaser does not change it
     early = [h for h in early if same_story(h["title"], page.title or ev["headline"], ev)]
-    if early and not (page.official and ans["event_date"] in dates_in(page.text) | {page.published}):
+    if early and not (page.official and ans["event_date"] in {dateline(page.text)} | dates_in(page.text) | {page.published}):
         h = early[0]
         if h["date"] in official_dates(hits, ev):
             return (f"An earlier article exists: {h['date']} \"{h['title']}\", published by {h['source']} itself. "
@@ -357,6 +369,20 @@ def _rank(hits: list[dict], ev: dict) -> list[dict]:
 def _hit(h: dict) -> str:
     return (f"- {h['date'] or 'no date'} | {h['source']}{' [OFFICIAL]' if is_official(h['url']) else ''} | {h['title']} | "
             f"{h['url'] or '(cannot be opened, date only)'}")
+
+
+def _page_text(page: Page, ev: dict, shown: set[str]) -> str:
+    """What the agent is shown of a page; links about the event become pages it may open."""
+    if page.error:
+        return page.error
+    links = [(t, u) for t, u in page.links if related(t, ev)][:6]
+    shown |= {u for _, u in links}
+    return (f"Title: {page.title}\nPublished: {page.published or 'not shown'}\n"
+            f"Official release or wire copy: {'yes' if page.official else 'no'}\n"
+            f"Date the release gives itself: {dateline(page.text) or 'none'}\n"
+            f"Other dates in the text: {', '.join(sorted(dates_in(page.text))[:6]) or 'none'}\n"
+            f"<page>\n{page.text[:3500]}\n</page>"
+            + ("\nRelated links on the page:\n" + "\n".join(f"- {t} | {u}" for t, u in links) if links else ""))
 
 
 def _as_dict(x) -> dict:
@@ -400,38 +426,43 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
     hits_seen.update({h["url"] or h["title"]: h for h in near_hits})
     shown |= {h["url"] for h in near_hits if h["url"]}
     history.append("[0] Opening search, done for you:\n" + ("\n".join(map(_hit, near_hits)) or "No related results."))
-    heat = 0.0
+    article = open_page(ev["source_url"], company)        # the article the pipeline read, also free
+    pages[ev["source_url"]] = article
+    history.append("[0] The article this event came from:\n" + _page_text(article, ev, shown))
+    parts = dict(today=today.isoformat(), judgment=judgment, event=event_text, records=near,
+                 precedents=find_precedents(ev, others) or "(none)")
+    decide = (PROMPTS / "verification_decide.md").read_text(encoding="utf-8")
+    repeats, closing, problem = 0, False, ""
     for step in range(1, max_steps + 1):
         left = max_steps - step + 1
-        if left <= 2:
-            nudge = ("Your steps are used up. Only `finish` is accepted now: \"approve\" if a page you read proves the "
-                     "event, \"reject\" with a reason code if a rule covers it, otherwise \"ask\" and say what the "
-                     "analyst should decide.")
-        prompt = template.format(today=today.isoformat(), max_steps=max_steps, judgment=judgment,
-                                 precedents=find_precedents(ev, others) or "(none)", event=event_text, records=near,
-                                 history="\n\n".join(history) or "(nothing yet)", steps_left=left, nudge=nudge, status=status())
+        closing = closing or left <= 2
+        prompt = (decide.format(**parts, history="\n\n".join(history), status=status(), problem=problem) if closing else
+                  template.format(**parts, max_steps=max_steps, history="\n\n".join(history), steps_left=left - 2,
+                                  nudge=nudge, status=status()))
         if pause:
             time.sleep(pause)
         res.steps = step
         try:
-            turn = _as_dict(llm(prompt, max_tokens=4096, thinking="medium", temperature=heat))
+            turn = _as_dict(llm(prompt, max_tokens=4096, thinking="medium", temperature=0.4 if repeats else 0))
         except (ValueError, KeyError) as exc:      # unreadable answer: let it try again
             history.append(f"[{step}] Your last answer was not valid JSON ({type(exc).__name__}). Return only JSON.")
             continue
+        if closing and "recommendation" in turn:   # the closing form returns the answer itself
+            turn = {"action": "finish", "input": turn}
         action, inp = str(turn.get("action") or ""), _as_dict(turn.get("input"))
         key = json.dumps([action, inp], sort_keys=True)
         label = f"[{step}] {action} {json.dumps(inp, ensure_ascii=False)[:300]}"
-        if left <= 2 and action != "finish":
-            history.append(f"{label}\nNot done: only `finish` is accepted now.")
-            heat = 0.7
+        if closing and action != "finish":
+            repeats += 1
             continue
-        if key in done and action != "finish":
+        if action != "finish" and (key in done or (action == "open" and inp.get("url") in pages)
+                                   or (action == "search" and searches >= 4)):
             if best and not best[1].startswith("An earlier article"):
                 break         # going round in circles with a proven answer in hand: stop here
-            history.append(f"{label}\nYou already did this; the result is above. If a page you read proves the event, "
-                           f"use `finish` now. Otherwise try a different search.")
+            repeats += 1
+            closing = repeats >= 2 or (action == "search" and searches >= 4)
+            history.append(f"{label}\nNot done again: the result is above. Open a page you have not read, or `finish`.")
             res.trace.append("repeated an action")
-            heat = 0.7      # the same prompt gives the same answer at temperature 0: loosen it to get unstuck
             continue
         done.add(key)
 
@@ -460,14 +491,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
                 history.append(f"{label}\n{page.error}. Try another result.")
                 res.trace.append(f"could not open {host}")
             else:
-                links = [(t, u) for t, u in page.links if related(t, ev)][:6]
-                shown |= {u for _, u in links}
-                history.append(f"{label}\nTitle: {page.title}\nPublished: {page.published or 'not shown'}\n"
-                               f"Official release or wire copy: {'yes' if page.official else 'no'}\n"
-                               f"Dates in text: {', '.join(sorted(dates_in(page.text))[:6]) or 'none'}\n"
-                               f"<page>\n{page.text[:3500]}\n</page>"
-                               + ("\nRelated links on the page:\n" + "\n".join(f"- {t} | {u}" for t, u in links)
-                                  if links else ""))
+                history.append(f"{label}\n{_page_text(page, ev, shown)}")
                 res.trace.append(f"opened {host}" + (" (official release)" if page.official else ""))
         elif action == "records":
             q = str(inp.get("query") or "")[:150]
@@ -478,6 +502,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
             bad = check_finish(ans, ev, pages, others, searches, today, hits_seen)
             if bad and not best and left > 1 and sent_back < 2:
                 sent_back += 1
+                problem = f"\nYour last answer was not accepted: {'; '.join(bad)}. Correct exactly that.\n"
                 history.append(f"{label}\nNot accepted by the checks: {'; '.join(bad)}. Fix it, or use \"ask\".")
                 res.trace.append(f"answer sent back: {'; '.join(bad)}")
                 continue
@@ -522,6 +547,12 @@ def _fill(res: Result, ans: dict, pages: dict[str, Page], bad: list[str]) -> Non
     if page and not page.error:
         res.source_url, res.source_name = page.url, ans.get("source_name", "")
         res.source_tier = "Primary" if page.official else "Secondary"
+        if page.official and source_tier(page.url) != "Primary":     # a wire release copied on another site
+            m = WIRE.search(page.text[:1500])
+            wire = ("Business Wire" if m and "BUSINESS" in m[0].upper() else
+                    "GlobeNewswire" if m and "GLOBE" in m[0].upper() else "PR Newswire")
+            site = re.sub(r"^(PR ?Newswire|Business ?Wire|GlobeNewswire)\s*(via|/|,|-)?\s*", "", res.source_name, flags=re.I)
+            res.source_name = f"{wire} via {site or urlparse(page.url).netloc.removeprefix('www.')}"
     if res.recommendation == "approve":
         res.event_date, res.evidence_quote = ans["event_date"], ans.get("evidence_quote", "")
 

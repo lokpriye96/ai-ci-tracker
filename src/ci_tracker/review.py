@@ -2,11 +2,16 @@
 from __future__ import annotations
 
 import csv
+from datetime import date
 from pathlib import Path
 
 AGENT_FIELDS = ["event_id", "company", "recommendation", "reason_code", "duplicate_of", "reason", "event_date",
                 "original_date", "source_name", "source_url", "original_source_url", "source_tier",
                 "evidence_quote", "checks", "steps", "checked_on"]
+
+
+FEEDBACK_FIELDS = ["event_id", "company", "agent_recommendation", "agent_reason", "analyst_decision", "agreed",
+                   "analyst_note", "decided_on"]
 
 
 def read_csv(path: Path) -> list[dict]:
@@ -53,7 +58,7 @@ def write_brief(root: Path) -> None:
            f"{len(queue)} events waiting · {len(rows)} checked by the verification agent · {len(left)} not checked yet.",
            "", "The agent only recommends. To decide, open `data/review_queue.csv` and type in the `decision` column: "
            "**Accept** (take the recommendation below, with its date and source), **Approve** (publish the row as it is) "
-           "or **Reject**."]
+           "or **Reject**. " + score_line(root)]
     for rec, title, sub in groups:
         sel = [r for r in rows if r["recommendation"] == rec]
         out += ["", f"## {title} ({len(sel)})"] + ([sub] if sub and sel else [])
@@ -78,3 +83,44 @@ def write_brief(root: Path) -> None:
     if left:
         out += ["", f"## Not checked yet ({len(left)})", ", ".join(left)]
     (root / "outputs" / "agent_brief.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def take_recommendation(row: dict, rec: dict | None) -> str:
+    """Put the agent's recommendation on the queue row. Returns 'approve', 'reject' or '' (nothing to take)."""
+    if not rec or rec.get("recommendation") not in ("approve", "reject"):
+        return ""
+    if rec["recommendation"] == "reject":
+        why = f"{rec['reason_code']}{' of ' + rec['duplicate_of'] if rec.get('duplicate_of') else ''}: {rec['reason']}"
+        row["analyst_note"] = row.get("analyst_note") or why
+        return "reject"
+    row.update(event_date=rec["event_date"], date_precision="Day", source_name=rec["source_name"],
+               source_url=rec["source_url"], source_tier=rec["source_tier"], evidence_quote=rec["evidence_quote"])
+    return "approve"
+
+
+def log_feedback(path: Path, decided: list[tuple[dict, str]], advice: dict[str, dict]) -> None:
+    """The agent's scorecard: what it recommended and what the analyst decided."""
+    rows = []
+    for ev, decision in decided:
+        rec = advice.get(ev["event_id"])
+        if rec:
+            rows.append({"event_id": ev["event_id"], "company": ev["company"], "agent_recommendation": rec["recommendation"],
+                         "agent_reason": rec["reason"], "analyst_decision": decision,
+                         "agreed": "-" if rec["recommendation"] == "ask" else
+                         ("yes" if rec["recommendation"] == decision else "no"),
+                         "analyst_note": ev.get("analyst_note") or "", "decided_on": date.today().isoformat()})
+    if rows:
+        write_csv(path, read_csv(path) + rows, FEEDBACK_FIELDS)
+
+
+def score_line(root: Path) -> str:
+    fb = [r for r in read_csv(root / "data" / "agent_feedback.csv") if r["agreed"] in ("yes", "no")]
+    return (f"So far the analyst agreed with {sum(r['agreed'] == 'yes' for r in fb)} of its {len(fb)} recommendations."
+            if fb else "")
+
+
+def refresh_agent_files(root: Path) -> None:
+    """Keep the agent's files in step with the queue after a refresh or a review."""
+    if (root / "data" / "agent_review.csv").exists():
+        sync_agent_review(root)
+        write_brief(root)
