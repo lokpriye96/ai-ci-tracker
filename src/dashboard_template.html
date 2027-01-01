@@ -194,7 +194,7 @@
            display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .ptile.on { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); cursor: pointer; transition: transform .12s; }
   .ptile.on:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--s1) inset; }
-  .ptile .pn { font-weight: 650; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ptile .pn { font-weight: 650; font-size: 13px; overflow-wrap: break-word; }  /* a long name wraps, it is never cut */
   .ptile .pv { font-size: 11.5px; } .ptile.on .pv { color: var(--accent); font-weight: 600; }
   .ptile .pc { font-size: 10.5px; color: var(--cmp); font-weight: 600; }
   .box h3 { display: flex; align-items: center; gap: 6px; }

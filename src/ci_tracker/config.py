@@ -32,7 +32,7 @@ COUNTERPARTY_TYPES = [
     "AI-native firm", "Domain consultancy", "Data & analytics firm", "Software product",
     "Cloud services firm", "Managed services firm", "Engineering services firm",
     "BPM / operations firm", "Captive / GCC", "Contract / book of business",
-    "Client", "Academic", "Infrastructure", "Buyer", "",
+    "Client", "Academic", "Infrastructure", "Investor", "Buyer", "",
 ]
 
 STRATEGIC_THEMES = [

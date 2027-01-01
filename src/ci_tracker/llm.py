@@ -62,6 +62,7 @@ def _parse_json(text: str) -> dict:
 
 
 _GEMINI_MODEL_CACHE: dict = {}
+BACKUP_GEMINI_MODEL = "gemini-3.1-flash-lite"   # each free model has its own daily quota
 
 
 def pick_gemini_model(key: str) -> str:
@@ -86,7 +87,11 @@ def pick_gemini_model(key: str) -> str:
     raise RuntimeError(f"No Flash model available to this key; saw {names[:10]}")
 
 
-def call_llm(prompt: str) -> dict:
+class QuotaExhausted(RuntimeError):
+    """The free daily quota is used up: stop and continue on the next run."""
+
+
+def call_llm(prompt: str, max_tokens: int = 2048, thinking: str = "", temperature: float = 0) -> dict:
     provider = os.getenv("CI_LLM_PROVIDER", "gemini").lower()
     model = os.getenv("CI_LLM_MODEL", DEFAULT_MODELS.get(provider, ""))
 
@@ -103,9 +108,11 @@ def call_llm(prompt: str) -> dict:
                f"?key={key}")
         body = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                                 "maxOutputTokens": 2048},
+            "generationConfig": {"temperature": temperature, "responseMimeType": "application/json",
+                                 "maxOutputTokens": max_tokens},
         }
+        if thinking:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": thinking}
         r = None
         for attempt in range(4):
             try:
@@ -114,6 +121,15 @@ def call_llm(prompt: str) -> dict:
                 if attempt < 3:
                     continue
                 raise RuntimeError(f"Gemini ({model}) timed out 4 times")
+            if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in body["generationConfig"]:
+                del body["generationConfig"]["thinkingConfig"]   # this model has no thinking levels
+                continue
+            if r.status_code == 429 and "PerDay" in r.text:
+                if model != BACKUP_GEMINI_MODEL and os.getenv("CI_LLM_MODEL", "auto") in ("", "auto"):
+                    print(f"    {model}: daily quota used up, continuing with {BACKUP_GEMINI_MODEL}", flush=True)
+                    _GEMINI_MODEL_CACHE["name"] = BACKUP_GEMINI_MODEL
+                    return call_llm(prompt, max_tokens, thinking, temperature)
+                raise QuotaExhausted(f"Gemini ({model}): free daily quota used up")
             if r.status_code in (429, 500, 503) and attempt < 3:  # free-tier limits: back off
                 time.sleep(15 * (attempt + 1))
                 continue
@@ -128,7 +144,7 @@ def call_llm(prompt: str) -> dict:
             "https://api.anthropic.com/v1/messages",
             headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"],
                      "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            json={"model": model, "max_tokens": 2000, "temperature": 0,
+            json={"model": model, "max_tokens": max(2000, max_tokens), "temperature": temperature,
                   "messages": [{"role": "user", "content": prompt + "\n\nReturn only JSON."}]},
             timeout=90,
         )
@@ -139,7 +155,7 @@ def call_llm(prompt: str) -> dict:
         r = requests.post(
             "https://api.openai.com/v1/chat/completions",
             headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
-            json={"model": model, "temperature": 0,
+            json={"model": model, "temperature": temperature,
                   "response_format": {"type": "json_object"},
                   "messages": [{"role": "user", "content": prompt}]},
             timeout=90,

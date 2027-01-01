@@ -141,7 +141,7 @@ def build_excel(rows: list[dict]) -> Path:
         "1. Collect: GDELT news API per competitor, with Bing News and Google News as fallbacks, or a pasted list of press-release URLs.",
         "2. Extract: an LLM (Gemini, Claude or GPT) turns each article into structured events against a fixed taxonomy.",
         "3. Validate: rule checks (tracked company, valid date, accepted source, evidence quote found in article, de-duplication).",
-        "4. Review: every new event waits in a human review queue; only analyst-approved events are published.",
+        "4. Review: every new event waits in a review queue; only events approved after a source check are published.",
         "5. Analyse: the analyst writes findings and battle cards; this workbook and the dashboard update from the same CSV.",
     ]
     for i, s in enumerate(steps, start=r + 1):
@@ -328,7 +328,7 @@ def build_excel(rows: list[dict]) -> Path:
         "strategic_theme": "Fixed taxonomy used for the heat map (see Themes sheet).",
         "deal_value_usd_m": "USD millions, only when stated in USD: the deal value for acquisitions, stakes and contracts, or the disclosed figure for financial disclosures (e.g. annualised AI services revenue). Other currencies stay in value_note.",
         "source_tier": "Primary = company newsroom, wire service, exchange filing or a verbatim republication of a company release; Secondary = business/trade media.",
-        "validation_status": "Verified = analyst approved the event after checking its source ; only approved events enter this file.",
+        "validation_status": "Verified = approved at review after checking its source; only approved events enter this file.",
         "confidence": "High / Medium / Low: clarity and specificity of the source.",
         "Validation rules": ("Reject: untracked company, invalid/future date, no or blocked source. Review: evidence quote "
                              "not found in article text, USD value without USD in text, low confidence, headline-only."),
