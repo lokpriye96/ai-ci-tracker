@@ -170,6 +170,17 @@ def is_official(url: str) -> bool:
     return source_tier(url) == "Primary" or "pr-newswire" in url or "business-wire" in url
 
 
+def official_dates(hits: dict[str, dict], ev: dict) -> dict[str, dict]:
+    """Dates at which the firm, its partner or a wire service itself published a headline about the event
+    (their sites often block automated reading, but the news index still shows the headline and date)."""
+    names = [a.lower() for a in COMPANIES[ev["company"]] if len(a) > 3]
+    names += [ev["company"].lower(), "newswire", "business wire"]
+    cp = re.sub(r"\(.*?\)", "", ev.get("counterparty") or "").strip().lower()
+    names += [cp] if len(cp) > 3 else []
+    return {h["date"]: h for h in hits.values() if h["date"] and related(h["title"], ev)
+            and (is_official(h["url"]) or any(n in h["source"].lower() for n in names))}
+
+
 # ---------------------------------------------------------------- the tracker's own memory
 
 def _line(r: dict, status: str) -> str:
@@ -226,7 +237,7 @@ class Result:
 
 
 def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, searches: int,
-                 today: date | None = None) -> list[str]:
+                 today: date | None = None, hits: dict[str, dict] | None = None) -> list[str]:
     """Plain-code checks on the agent's answer. An empty list means it may be shown to the analyst."""
     today = today or date.today()
     bad = []
@@ -272,7 +283,8 @@ def check_finish(ans: dict, ev: dict, pages: dict[str, Page], memory: dict, sear
         bad.append("event_date is in the future")
     if d < TRACKING_START:
         bad.append("event_date is before 1 June 2025: reject as OUT_OF_WINDOW")
-    if d.isoformat() not in dates_in(page.text) | short_dates_in(page.text, page.published) | {page.published}:
+    if d.isoformat() not in dates_in(page.text) | short_dates_in(page.text, page.published) | {page.published} \
+            | set(official_dates(hits or {}, ev)):
         bad.append(f"the page does not show {d.isoformat()} as its date (published: {page.published or 'not shown'})")
     role = (ans.get("ai_role") or "").lower()
     if role not in ("central", "supporting", "positioning"):
@@ -303,6 +315,9 @@ def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dic
                    key=lambda h: h["date"])
     if early:
         h = early[0]
+        if h["date"] in official_dates(hits, ev):
+            return (f"An earlier article exists: {h['date']} \"{h['title']}\", published by {h['source']} itself. "
+                    f"That is the announcement date: finish again with event_date {h['date']}.")
         return (f"An earlier article exists: {h['date']} \"{h['title']}\" ({h['source']}). If it is the same "
                 f"announcement, the date should be {h['date']} or earlier: open "
                 f"{h['url'] or 'a page about it'} and correct your answer. If not, finish again.")
@@ -336,6 +351,13 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
     searches, sent_back, nudge = 0, 0, ""
     hits_seen: dict[str, dict] = {}
     asked: set[str] = set()
+    best: tuple[dict, str] | None = None      # last answer that passed every check
+
+    def status() -> str:
+        good = [f"- read: {u} (published {p.published or 'not shown'}, {'official' if p.official else 'media'})"
+                for u, p in pages.items() if not p.error]
+        fail = [f"- failed, do not try again: {u}" for u, p in pages.items() if p.error]
+        return "\n".join(good + fail) or "- no page opened yet"
     others = {**memory, "waiting": [r for r in memory["waiting"] if r["event_id"] != ev["event_id"]]}
     event_text = "\n".join(f"{k}: {ev.get(k) or '-'}" for k in
                            ("event_id", "company", "event_type", "event_date", "counterparty", "headline",
@@ -349,7 +371,7 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
             nudge = "This is your last step: you must use `finish` now."
         prompt = template.format(today=today.isoformat(), max_steps=max_steps, judgment=judgment,
                                  precedents=find_precedents(ev, others) or "(none)", event=event_text, records=near,
-                                 history="\n\n".join(history) or "(nothing yet)", steps_left=left, nudge=nudge)
+                                 history="\n\n".join(history) or "(nothing yet)", steps_left=left, nudge=nudge, status=status())
         if pause:
             time.sleep(pause)
         res.steps = step
@@ -362,7 +384,8 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
         key = json.dumps([action, inp], sort_keys=True)
         label = f"[{step}] {action} {json.dumps(inp, ensure_ascii=False)[:300]}"
         if key in done and action != "finish":
-            history.append(f"{label}\nYou already did this. Choose a different action.")
+            history.append(f"{label}\nYou already did this; the result is above. If a page you read proves the event, "
+                           f"use `finish` now. Otherwise try a different search.")
             res.trace.append("repeated an action")
             continue
         done.add(key)
@@ -409,27 +432,38 @@ def investigate(ev: dict, memory: dict, max_steps: int = 8, llm=call_llm, search
             res.trace.append(f"checked the tracker for \"{q}\"")
         elif action == "finish":
             ans = {k: str(v if v is not None else "").strip() for k, v in inp.items()}
-            bad = check_finish(ans, ev, pages, others, searches, today)
-            if bad and left > 1 and sent_back < 2:
+            bad = check_finish(ans, ev, pages, others, searches, today, hits_seen)
+            if bad and not best and left > 1 and sent_back < 2:
                 sent_back += 1
                 history.append(f"{label}\nNot accepted by the checks: {'; '.join(bad)}. Fix it, or use \"ask\".")
                 res.trace.append(f"answer sent back: {'; '.join(bad)}")
                 continue
             look = "" if bad else second_look(ans, ev, pages, hits_seen, searches)
+            if not bad:
+                best = (ans, look)
+            elif best:        # a later attempt failed: keep the answer that was proven
+                ans, look = best
+                bad = []
             kind = look[:25]
             if look and kind not in asked and left > 2:
                 asked.add(kind)
                 history.append(f"{label}\nBefore this goes to the analyst: {look}")
                 res.trace.append(f"second look: {look[:160]}")
                 continue
-            _fill(res, ans, pages, bad)
-            if look.startswith("An earlier article"):
-                res.checks = "checks passed; note: " + look.split(". If it is")[0]
-            return res
+            return _close(res, ans, pages, bad, look)
         else:
             history.append(f"{label}\nUnknown action. Use search, open, records or finish.")
+    if best:
+        return _close(res, best[0], pages, [], best[1])
     res.reason = res.reason or "The agent used all its steps without a provable answer."
     res.checks = res.checks or "no accepted answer"
+    return res
+
+
+def _close(res: Result, ans: dict, pages: dict[str, Page], bad: list[str], look: str) -> Result:
+    _fill(res, ans, pages, bad)
+    if look.startswith("An earlier article"):
+        res.checks = "checks passed; note: " + re.split(r"\. (?:If it is|That is)", look)[0]
     return res
 
 

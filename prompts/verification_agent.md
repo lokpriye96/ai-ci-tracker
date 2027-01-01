@@ -56,5 +56,8 @@ For `approve`, fill date, source and quote from a page you opened. For `reject` 
 # What you have done so far
 {history}
 
+# Where you stand
+{status}
+
 Steps left: {steps_left}. {nudge}
 Return only JSON: {{"thought": "one short sentence", "action": "...", "input": {{...}}}}

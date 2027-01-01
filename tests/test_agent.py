@@ -131,3 +131,19 @@ def test_dates_without_a_year_and_links_on_a_page():
     assert ag.short_dates_in("announced on 20 December", "2027-01-01") == {"2026-12-20"}
     body = '<a href="/pr/wipro-factory">Wipro and Factory partner to accelerate agent-native development</a>'
     assert ag.parse_page("https://www.wipro.com/newsroom/", body, "Wipro").links[0][1] == "https://www.wipro.com/pr/wipro-factory"
+
+
+def test_a_proven_answer_is_never_lost():
+    media = ag.Page(url=URL, title="Infosys", published="2025-10-14", text=TEXT.replace("/PRNewswire/", ""), official=False)
+    hits = [{"title": "Infosys chosen by NHSBSA", "source": "News", "date": "2025-10-14", "url": URL}]
+    again = act("open", url=URL)
+    r = ag.investigate(EV, MEM, max_steps=6, llm=scripted(act("search", query="a"), again, act("finish", **GOOD), again, again, again),
+                       search=lambda q: hits, open_page=lambda u, c: media, today=TODAY)
+    assert r.recommendation == "approve" and r.event_date == "2025-10-14" and r.source_tier == "Secondary"
+
+
+def test_the_firms_own_newsroom_headline_can_prove_the_date():
+    hits = {"x": {"title": "Infosys selected by NHS for workforce contract", "source": "Infosys", "date": "2025-10-13", "url": ""}}
+    assert list(ag.official_dates(hits, EV)) == ["2025-10-13"]
+    hits["x"]["source"] = "Some Blog"
+    assert not ag.official_dates(hits, EV)
