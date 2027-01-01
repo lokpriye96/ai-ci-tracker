@@ -91,3 +91,49 @@ Every step the verification agent took, newest run last.
   - could not open www.newsbytesapp.com
   - searched "Tech Mahindra launches business development team Indus LLM" (5 results)
 - **INF-014** → reject (RECOGNITION), 1 steps: CMMI AI Maturity Level 5 is a certification and maturity level, which is excluded from tracked events.
+
+## Test on past events 2027-01-01 (dev)
+- **CTS-013** → approve, 5 steps: Cognizant expanded its AI cybersecurity alliance with Qualys to deliver AI-driven managed services.
+  - checked the tracker for "Qualys"
+  - searched "Cognizant Qualys AI cybersecurity partnership expanded" (9 results)
+  - opened finance.yahoo.com (official release)
+  - second look: An earlier article exists: 2026-11-17 "Cognizant and Qualys Redefine AI-Era Managed Security Service - Qualys", published by Qualys itself. That is the announce
+- **ACN-012** → approve, 6 steps: Accenture agreed to acquire a 70% majority stake in IAV GmbH from Volkswagen Group to create an AI-driven engineering services joint venture.
+  - searched "Accenture acquire IAV GmbH Volkswagen" (13 results)
+  - opened finance.yahoo.com
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "Volkswagen Accenture IAV press release" (13 results)
+- **TCS-021** → approve, 7 steps: TCS and Rezolve Ai formed a global partnership for agentic AI commerce.
+  - opened finance.yahoo.com
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "TCS Rezolve Ai partnership press release" (4 results)
+  - repeated an action
+  - repeated an action
+- **INF-017** → approve, 4 steps: Infosys announced a strategic partnership with Cognition to scale Devin across global enterprises.
+  - searched "Infosys Cognition Devin partnership" (9 results)
+  - opened finance.yahoo.com (official release)
+- **WIP-020** → approve, 6 steps: Wipro partnered with Factory.ai on January 28, 2026, to advance agent-native software development.
+  - searched "Wipro Factory.ai agent native development partnership" (6 results)
+  - opened finance.yahoo.com
+  - checked the tracker for "Factory.ai"
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "Wipro Factory.ai press release" (5 results)
+- **WIP-016** → reject (RESULTS_NO_AI), 8 steps: Quarterly results, total bookings or total deal value with no AI-specific figure.
+  - opened supplychaindigital.com
+  - searched "Wipro WEGA AI life sciences supply chain intelligence" (7 results)
+  - repeated an action
+  - repeated an action
+  - repeated an action
+  - repeated an action
+- **HCL-015** → ask, 5 steps: Storage partnership with AI as a benefit; analyst should weigh whether AI is central or just positioning.
+  - opened telecom.economictimes.indiatimes.com
+  - answer sent back: AI is not central to this move: recommend "ask" and say what the analyst should weigh
+  - repeated an action
+- **CAP-012** → reject (DUPLICATE of CAP-007), 1 steps: This announcement is a duplicate of CAP-007, which is already published.
+- **TEM-012** → reject (UNVERIFIABLE), 8 steps: The single source article is inaccessible and no matching announcement could be found.
+  - searched "Tech Mahindra Indus LLM business development team" (6 results)
+  - searched "Tech Mahindra Indus LLM" (8 results)
+  - searched "Tech Mahindra business development team Indus LLM" (6 results)
+  - searched "Tech Mahindra Indus LLM 2026" (7 results)
+  - could not open www.newsbytesapp.com
+- **INF-014** → reject (RECOGNITION), 1 steps: CMMI AI Maturity Level 5 is a certification and maturity level, which is out of scope.
