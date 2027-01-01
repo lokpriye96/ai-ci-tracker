@@ -609,3 +609,11 @@ Every automated or manual run is recorded here.
   - Collected: Cognizant: 10 event-like via Bing News, 4 kept, 2 with article text
   - Collected: Capgemini: 10 event-like via Bing News, 2 kept, 2 with article text
   - Collected: Tech Mahindra: 11 event-like via Bing News, 4 kept, 3 with article text
+
+## Analyst review 2027-01-01
+- approved 2, rejected 3, could not apply 0, still waiting 10
+  - [Approved] WIP-026 Wipro: Wipro scales Microsoft 365 Copilot to over 100,000 employees
+  - [Approved] CTS-027 Cognizant: Cognizant launches agentic finance service for Oracle users, built on OpenAI models
+  - [Rejected] HCL-030 HCLTech: HCLTech showcases AI-native telecom solutions at MWC 2026 - Not an event: a trade-show preview (MWC 2026) of existing solutions
+  - [Rejected] CAP-021 Capgemini: Capgemini to hire 45,000 employees with focus on AI skills - Out of scope: a general hiring plan for 2025; AI training is part of onboarding, not an AI talent commitment
+  - [Rejected] HCL-029 HCLTech: HCLTech plans to launch a 500 million dollar deeptech investment fund - Duplicate: the same reported $500M fund is already waiting as HCL-020

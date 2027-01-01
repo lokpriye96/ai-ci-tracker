@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import os
 from datetime import date
 from pathlib import Path
 
@@ -111,7 +112,8 @@ def log_feedback(path: Path, decided: list[tuple[dict, str]], advice: dict[str, 
                          "agent_reason": rec["reason"], "decision": decision,
                          "agreed": "-" if rec["recommendation"] == "ask" else
                          ("yes" if rec["recommendation"] == decision else "no"),
-                         "note": ev.get("analyst_note") or "", "decided_on": date.today().isoformat(), "decided_by": "Analyst"})
+                         "note": ev.get("analyst_note") or "", "decided_on": date.today().isoformat(),
+                         "decided_by": os.getenv("CI_DECIDED_BY") or "Analyst"})   # set it when the analyst delegates a batch
     if rows:
         write_csv(path, read_csv(path) + rows, FEEDBACK_FIELDS)
 

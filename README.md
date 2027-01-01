@@ -4,7 +4,7 @@
 An end-to-end competitive intelligence (CI) workflow. It uses an LLM to pull **launches, partnerships, acquisitions and AI disclosures** from public news, checks every event against its source, and turns the result into a **competitor database, battle cards and an interactive dashboard**.
 
 **Competitors tracked (8):** Accenture · TCS · Infosys · Wipro · HCLTech · Cognizant · Capgemini · Tech Mahindra
-**Window:** Jun 2025 – Dec 2026 · **Events:** 126 verified against their source, 15 awaiting analyst approval (updated 1 Jan 2027) · **Every event links to its source**
+**Window:** Jun 2025 – Dec 2026 · **Events:** 128 verified against their source, 10 awaiting analyst approval (updated 1 Jan 2027) · **Every event links to its source**
 
 🔗 **Live dashboard:** https://lokpriye96.github.io/ai-ci-tracker/  
 ➡️ **Next: Project 2, Market analytics:** https://lokpriye96.github.io/genai-services-market-analytics/
@@ -161,7 +161,7 @@ ai-ci-tracker/
 ## Method and limitations
 
 - **Sources:** public news and company press releases only. 63% of events come from primary sources (newsroom, wire service, filing); the rest from business and trade media.
-- **Human in the loop:** the LLM collects and structures the data; an analyst sets the rules and owns the findings. Nothing the pipeline or the agent finds is published without a review against its source. On 1 Jan 2027 the analyst delegated 34 of 44 waiting decisions to an AI assistant, which checked the sources (21 approved, 13 rejected), and kept 10 to decide himself. The 22 Nov 2026 review removed 5 duplicate or mislabelled events, merged 2 split announcements, corrected dates and sources, and added 7 events: 2 the pipeline had wrongly rejected, 3 cleared from the review queue and 2 it had missed. The 3 Dec 2026 review approved 12 and rejected 18 of 30 queued events (duplicates, awards, generic bookings and unverifiable items); see `data/retired_ids.csv` and `outputs/run_log.md`.
+- **Human in the loop:** the LLM collects and structures the data; an analyst sets the rules and owns the findings. Nothing the pipeline or the agent finds is published without a review against its source. On 1 Jan 2027 the analyst delegated 39 of 49 waiting decisions to an AI assistant, which checked the sources (23 approved, 16 rejected), and kept 10 to decide himself. The 22 Nov 2026 review removed 5 duplicate or mislabelled events, merged 2 split announcements, corrected dates and sources, and added 7 events: 2 the pipeline had wrongly rejected, 3 cleared from the review queue and 2 it had missed. The 3 Dec 2026 review approved 12 and rejected 18 of 30 queued events (duplicates, awards, generic bookings and unverifiable items); see `data/retired_ids.csv` and `outputs/run_log.md`.
 - **"Verified" has two meanings.** In the run log, `[Verified]` means the automated checks passed (the evidence quote was found in the article). In the database, `Verified` means the event was approved at review after its source was checked; only approved events enter `data/ci_events.csv`.
 - **Coverage, not completeness:** the tracker shows what was announced and captured in the window. It is not a complete list of every partnership a firm has.
 - **Not like-for-like financials:** AI-revenue figures use each company's own definition.
