@@ -4,7 +4,7 @@
 An end-to-end competitive intelligence (CI) workflow. It uses an LLM to pull **launches, partnerships, acquisitions and AI disclosures** from public news, checks every event against its source, and turns the result into a **competitor database, battle cards and an interactive dashboard**.
 
 **Competitors tracked (8):** Accenture · TCS · Infosys · Wipro · HCLTech · Cognizant · Capgemini · Tech Mahindra
-**Window:** Jun 2025 – Dec 2026 · **Events:** 105 verified against their source, 44 awaiting analyst approval (updated 1 Jan 2027) · **Every event links to its source**
+**Window:** Jun 2025 – Dec 2026 · **Events:** 126 verified against their source, 10 awaiting analyst approval (updated 1 Jan 2027) · **Every event links to its source**
 
 🔗 **Live dashboard:** https://lokpriye96.github.io/ai-ci-tracker/  
 ➡️ **Next: Project 2, Market analytics:** https://lokpriye96.github.io/genai-services-market-analytics/
@@ -21,12 +21,12 @@ In 2026 every IT services firm says it is "AI-first". A CI or strategy team need
 2. **Who is allied with which model labs and platforms** (OpenAI, Anthropic, Google, Microsoft…)?
 3. **What does it mean** for positioning, deal pursuit and the next 90 days?
 
-## Key findings (as of 14 Dec 2026)
+## Key findings (as of 1 Jan 2027)
 
 | # | Finding | So what |
 |---|---|---|
-| 1 | **Access to frontier models is table stakes.** 5 of 8 firms announced both an OpenAI and an Anthropic tie-up; TCS and Cognizant have the widest model benches (five partners each). | The edge has moved from *access* to *certified delivery capacity*. |
-| 2 | **Talent is the product.** Cognizant has committed 25k people each to Claude and OpenAI and 18k to Gemini; TCS plans up to 8,900 forward-deployed engineers; Wipro has 1,500; Capgemini runs "Outcome Deployed Engineer" pods. | Expect AI sold as named pods priced on outcomes. |
+| 1 | **Access to frontier models is table stakes.** 5 of 8 firms announced both an OpenAI and an Anthropic tie-up; TCS has the widest bench of model, cloud and chip partners (six), then Cognizant (five). | The edge has moved from *access* to *certified delivery capacity*. |
+| 2 | **Talent is the product.** Cognizant has committed 25k people each to Claude and OpenAI and 18k to Gemini; TCS plans up to 8,900 forward-deployed engineers; Wipro has 1,500; Accenture is building a team of 1,000 for Gemini Enterprise; Capgemini runs "Outcome Deployed Engineer" pods. | Expect AI sold as named pods priced on outcomes. |
 | 3 | **Two M&A playbooks.** Global majors buy scale (Capgemini–WNS $3.3B); Indian majors buy vertical tuck-ins. | WNS alone is worth more than every disclosed Indian acquisition in the tracker combined. |
 | 4 | **Captive takeovers win deals.** HCLTech and TCS took over client GCCs in 2026; Infosys is building one for Truist. | GCC leaders now face offers to absorb their centres. |
 | 5 | **AI services revenue disclosures can't be compared directly.** TCS reports $3.1B annualised (>10%); HCLTech $876M annualised; Infosys 10.5% of quarterly revenue (Q2 FY27). | Normalise the definitions before benchmarking. |
@@ -75,11 +75,13 @@ Collection, extraction and publishing are a fixed workflow, because they must gi
 
 | Layer | What it does |
 |---|---|
-| **Judgment** | The agent follows the analyst's written rules ([`prompts/analyst_judgment.md`](prompts/analyst_judgment.md)) and sees how he decided the most similar past cases. |
+| **Judgment** | The agent follows the analyst's written rules ([`prompts/analyst_judgment.md`](prompts/analyst_judgment.md)) and sees the decisions on the most similar past cases. |
 | **Proof** | Plain code checks its answer: the page was really opened, the quote is really on it, the date is really supported, the duplicate ID is real. A failed check goes back to the agent, then to the analyst. |
-| **Control** | The agent only recommends, in [`outputs/agent_brief.md`](outputs/agent_brief.md). Nothing is published until the analyst decides, and every step it took is in [`outputs/agent_log.md`](outputs/agent_log.md). |
+| **Control** | The agent only recommends, in [`outputs/agent_brief.md`](outputs/agent_brief.md). It cannot publish: that needs a review decision. Every step it took is in [`outputs/agent_log.md`](outputs/agent_log.md). |
 
-**Tested on past decisions (1 Jan 2027).** The agent was given 43 past events exactly as the pipeline first extracted them, with the analyst's answers hidden. It gave a clear answer on 32 and left 11 to the analyst. All 32 matched his decision, and 14 of the 15 approved dates were exact (9 of 15 before the agent). In its first run on 31 waiting events, a source check of 13 answers found 3 wrong; two came from a check that overruled a correct answer. The causes were fixed and each case is now a test. This is why it recommends and never publishes.
+**Tested on past decisions (1 Jan 2027).** The agent was given 43 past events exactly as the pipeline first extracted them, with the recorded decisions hidden ([full result](outputs/agent_test_2027-01-01.md)). It gave a clear answer on 32 and left 11 to the analyst. All 32 matched the decision on record, and 14 of the 15 approved dates were exact (9 of 15 before the agent).
+
+**Real use is harder than the test.** In its first run on waiting events, a source check of 13 answers found 3 wrong, and the causes were fixed. A later check of 30 answers against the sources found one more error, a repeat of a published deal marked as new, and 2 of 18 approved dates off by one or two days. The repeat is now a test case. This is why the agent recommends and never publishes.
 
 It runs on a free API tier: at most 8 steps per event and a cap on calls per run. If the quota ends, the remaining events wait for the next run.
 
@@ -158,9 +160,9 @@ ai-ci-tracker/
 
 ## Method and limitations
 
-- **Sources:** public news and company press releases only. 57% of events come from primary sources (newsroom, wire service, filing); the rest from business and trade media.
-- **Human in the loop:** the LLM collects and structures the data; an analyst verifies sources and writes all findings. Nothing the pipeline finds is published until an analyst approves it. The 22 Nov 2026 review removed 5 duplicate or mislabelled events, merged 2 split announcements, corrected dates and sources, and added 7 events: 2 the pipeline had wrongly rejected, 3 cleared from the review queue and 2 it had missed. The 3 Dec 2026 review approved 12 and rejected 18 of 30 queued events (duplicates, awards, generic bookings and unverifiable items); see `data/retired_ids.csv` and `outputs/run_log.md`.
-- **"Verified" has two meanings.** In the run log, `[Verified]` means the automated checks passed (the evidence quote was found in the article). In the database, `Verified` means an analyst approved the event after opening its source; only approved events enter `data/ci_events.csv`.
+- **Sources:** public news and company press releases only. 63% of events come from primary sources (newsroom, wire service, filing); the rest from business and trade media.
+- **Human in the loop:** the LLM collects and structures the data; an analyst sets the rules and owns the findings. Nothing the pipeline or the agent finds is published without a review against its source. On 1 Jan 2027 the analyst delegated 34 of 44 waiting decisions to an AI assistant, which checked the sources (21 approved, 13 rejected), and kept 10 to decide himself. The 22 Nov 2026 review removed 5 duplicate or mislabelled events, merged 2 split announcements, corrected dates and sources, and added 7 events: 2 the pipeline had wrongly rejected, 3 cleared from the review queue and 2 it had missed. The 3 Dec 2026 review approved 12 and rejected 18 of 30 queued events (duplicates, awards, generic bookings and unverifiable items); see `data/retired_ids.csv` and `outputs/run_log.md`.
+- **"Verified" has two meanings.** In the run log, `[Verified]` means the automated checks passed (the evidence quote was found in the article). In the database, `Verified` means the event was approved at review after its source was checked; only approved events enter `data/ci_events.csv`.
 - **Coverage, not completeness:** the tracker shows what was announced and captured in the window. It is not a complete list of every partnership a firm has.
 - **Not like-for-like financials:** AI-revenue figures use each company's own definition.
 - See [`docs/methodology.md`](docs/methodology.md) for the taxonomy and the review protocol.
@@ -170,7 +172,7 @@ ai-ci-tracker/
 This project practises what it studies: AI-assisted research with human control.
 
 - **AI tools used:** LLM assistants (Gemini, Claude, ChatGPT) for news collection, first-pass extraction and code scaffolding.
-- **My role:** I set the business question, the competitor set and the taxonomy. I verified each event against its source and wrote the findings and battle cards. I also approve or reject every event the pipeline proposes.
+- **My role:** I set the business question, the competitor set and the taxonomy. I set the review rules, decide what is published, and own the findings and battle cards. When I delegate a batch of reviews to an AI assistant, the methodology says so.
 - **Rule followed throughout:** no event enters the database without a source link, and no finding is published without an event ID behind it.
 
 ## Skills demonstrated

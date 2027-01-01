@@ -532,3 +532,40 @@ Every automated or manual run is recorded here.
   - [Verified] HCL-028 HCLTech: HCLTech AI Labs engage over 500 global enterprises (https://www.thehindubusinessline.com/info-tech/hcltech-sees-rising-demand-to-scale-ai-adoption-across-global-enterprises/article71865877.ece)
   - [Verified] CAP-019 Capgemini: Capgemini secures over €600M intelligent operations contract (https://infotechlead.com/software/capgemini-2025-results-ai-strategy-wns-acquisition-and-q4-growth-drive-revenue-momentum-93640)
   - [Verified] CAP-020 Capgemini: Capgemini expands data sovereignty offerings via hyperscaler partnerships (https://infotechlead.com/software/capgemini-2025-results-ai-strategy-wns-acquisition-and-q4-growth-drive-revenue-momentum-93640)
+
+## Analyst review 2027-01-01
+- approved 21, rejected 13, could not apply 0, still waiting 10
+  - [Approved] CTS-017 Cognizant: Cognizant connects ServiceNow AI Agents to its Neuro AI multi-agent platform
+  - [Approved] INF-018 Infosys: Infosys launches Topaz Fabric, a composable stack of AI agents, services and models
+  - [Approved] TCS-027 TCS: TCS wins multi-year AI-led IT transformation deal from Agfa
+  - [Approved] INF-021 Infosys: Infosys signs long-term AI-led transformation deal with TITAN Group
+  - [Approved] WIP-022 Wipro: Wipro and Harness team up on AI-native software delivery
+  - [Approved] CTS-020 Cognizant: Cognizant research: physical AI puts another $1T of US work within AI's reach
+  - [Approved] CAP-016 Capgemini: Capgemini research: only 10% run frontier AI in production for cyber defence
+  - [Approved] TEM-017 Tech Mahindra: Tech Mahindra and HPE partner to take agentic AI from pilot to production
+  - [Approved] CTS-021 Cognizant: Cognizant acquires insurance administrator illumifin
+  - [Approved] TEM-019 Tech Mahindra: Tech Mahindra to roll out Gemini Enterprise to 50,000 staff in wider Google Cloud deal
+  - [Approved] TEM-020 Tech Mahindra: Tech Mahindra launches agentic AI platform for medical product safety monitoring
+  - [Approved] WIP-023 Wipro: Wipro and CrowdStrike launch AI-powered managed security service
+  - [Approved] TCS-031 TCS: TCS unveils agentic AI competitive-intelligence tool for US health insurers
+  - [Approved] TCS-033 TCS: TPG to invest $1B in HyperVault, TCS's AI data-centre business
+  - [Approved] WIP-025 Wipro: Wipro research: 96% plan higher AI spending, but only one in four has transformed end to end
+  - [Approved] CTS-023 Cognizant: Cognizant launches tuning service for AI agents built on Google Cloud's Gemini
+  - [Approved] CTS-024 Cognizant: Cognizant and Vodafone Business to sell AI-enabled services to UK enterprises
+  - [Approved] HCL-026 HCLTech: HCLTech opens an AMD AI Factory Hub in Chennai
+  - [Approved] CTS-025 Cognizant: Cognizant adds Palo Alto Networks' Prisma AIRS to its Secure AI Services
+  - [Approved] TEM-026 Tech Mahindra: Tech Mahindra and CynLr partner on adaptive AI robotics for factories
+  - [Approved] ACN-019 Accenture: Accenture and Google Cloud form a Gemini Enterprise group with 1,000 forward-deployed engineers
+  - [Rejected] CAP-013 Capgemini: Capgemini treats agentic AI as a full enterprise redesign - Not verifiable: a stock commentary describing strategy; no Capgemini announcement found
+  - [Rejected] CAP-014 Capgemini: Capgemini launches strategic AI framework for enterprises - Duplicate: the same framework launch is already CAP-015 (Resonance AI Framework)
+  - [Rejected] CTS-019 Cognizant: Cognizant pitches Neuro Cybersecurity platform for AI threat remediation - Not an event: a feature article on a platform launched in Nov 2024
+  - [Rejected] ACN-017 Accenture: Accenture reports first-quarter fiscal 2027 financial results - Quarterly results with no AI-specific disclosure
+  - [Rejected] CAP-018 Capgemini: Capgemini subsidiary modernizes MBRHE cloud platform - No AI angle: a cloud modernisation project described as AI-ready
+  - [Rejected] ACN-018 Accenture: Accenture invests heavily in cybersecurity and operational technology acquisitions - Not a single event: a results article totalling past acquisitions
+  - [Rejected] TCS-034 TCS: TCS continues annual AI employee training investment - Out of scope: ongoing internal training spend, not an announcement
+  - [Rejected] TEM-027 Tech Mahindra: Tech Mahindra introduces vector squad-based pricing structure - Not verifiable: an industry article on pricing; no Tech Mahindra announcement found
+  - [Rejected] TEM-028 Tech Mahindra: Tech Mahindra secures healthcare deal tied to measurable outcomes - Not verifiable: unnamed client in an industry article on pricing
+  - [Rejected] HCL-027 HCLTech: HCLTech to acquire Guardian India global capability center - Duplicate: the Guardian deal and India GCC purchase (16 Jul 2026) is already HCL-008
+  - [Rejected] HCL-028 HCLTech: HCLTech AI Labs engage over 500 global enterprises - Not an event: a cumulative client count since 2023 quoted in a feature article
+  - [Rejected] CAP-019 Capgemini: Capgemini secures over €600M intelligent operations contract - Duplicate: the EUR 600M+ intelligent operations contract is already recorded in CAP-003
+  - [Rejected] CAP-020 Capgemini: Capgemini expands data sovereignty offerings via hyperscaler partnerships - Not a single event: a results article listing existing hyperscaler partnerships

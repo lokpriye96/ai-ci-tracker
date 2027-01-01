@@ -281,3 +281,47 @@ def test_possible_repeat_of_a_published_event_is_questioned():
     pg = ag.Page(url=URL, title="Capgemini unveils AI framework", published="2025-07-02", text="x", official=True)
     ans = {**GOOD, "event_date": "2025-07-02", "reason": "Capgemini launched its Resonance AI Framework."}
     assert ag.second_look(ans, ev, {URL: pg}, {}, 3, {**NONE, "published": [old]}).startswith("A repeat? CAP-015")
+
+
+def test_same_deal_under_another_partner_name_is_questioned():
+    # real case, 1 Jan 2027: HCL-027 "Guardian India" was approved although HCL-008 "Guardian Life" is the same deal
+    ev = {**EV, "company": "HCLTech", "counterparty": "Guardian India", "event_date": "2026-07-16", "event_type": "Acquisition",
+          "headline": "HCLTech to acquire Guardian India global capability center", "summary": ""}
+    old = {**OLD, "company": "HCLTech", "event_id": "HCL-008", "event_date": "2026-07-16", "counterparty": "Guardian Life",
+           "headline": "HCLTech signs 7-year AI deal and buys Guardian's India GCC"}
+    pg = ag.Page(url=URL, title="HCLTech and Guardian sign new expanded partnership", published="2026-07-16", text="x", official=True)
+    ans = {**GOOD, "event_date": "2026-07-16", "reason": "HCLTech is acquiring Guardian's India GCC."}
+    assert ag.second_look(ans, ev, {URL: pg}, {}, 3, {**NONE, "published": [old]}).startswith("A repeat? HCL-008")
+    later = {**ans, "event_date": "2026-08-20"}     # a later deal with the same partner is normal, not a repeat
+    assert ag.second_look(later, ev, {URL: pg}, {}, 3, {**NONE, "published": [old]}) == ""
+
+
+def test_delegated_decisions_do_not_count_as_the_analysts(tmp_path):
+    from ci_tracker.review import FEEDBACK_FIELDS, score_line, write_csv
+    (tmp_path / "data").mkdir()
+    rows = [{"event_id": "A", "agreed": "yes", "decided_by": "Analyst"}, {"event_id": "B", "agreed": "no", "decided_by": "Analyst"},
+            {"event_id": "C", "agreed": "yes", "decided_by": "AI assistant, delegated by the analyst"}]
+    write_csv(tmp_path / "data" / "agent_feedback.csv", [{f: r.get(f, "") for f in FEEDBACK_FIELDS} for r in rows], FEEDBACK_FIELDS)
+    assert "1 of its 2" in score_line(tmp_path)
+
+
+def test_free_quota_used_up_switches_to_the_backup_model(monkeypatch):
+    from ci_tracker import llm
+    asked = []
+
+    class Reply:
+        def __init__(self, url):
+            self.status_code = 200 if llm.BACKUP_GEMINI_MODEL in url else 429
+            self.text = "" if self.status_code == 200 else "GenerateRequestsPerDayPerProjectPerModel"
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": '{"events": []}'}]}}]}
+
+    monkeypatch.setenv("CI_LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.delenv("CI_LLM_MODEL", raising=False)
+    monkeypatch.setattr(llm, "_GEMINI_MODEL_CACHE", {"name": "gemini-3.5-flash-lite"})
+    monkeypatch.setattr(llm.requests, "post", lambda url, **kw: asked.append(url) or Reply(url))
+    assert llm.call_llm("x") == {"events": []} and len(asked) == 2
+    llm.call_llm("x")
+    assert len(asked) == 3      # stays on the backup for the rest of the run

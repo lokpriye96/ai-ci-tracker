@@ -62,6 +62,7 @@ def _parse_json(text: str) -> dict:
 
 
 _GEMINI_MODEL_CACHE: dict = {}
+BACKUP_GEMINI_MODEL = "gemini-3.1-flash-lite"   # each free model has its own daily quota
 
 
 def pick_gemini_model(key: str) -> str:
@@ -124,6 +125,10 @@ def call_llm(prompt: str, max_tokens: int = 2048, thinking: str = "", temperatur
                 del body["generationConfig"]["thinkingConfig"]   # this model has no thinking levels
                 continue
             if r.status_code == 429 and "PerDay" in r.text:
+                if model != BACKUP_GEMINI_MODEL and os.getenv("CI_LLM_MODEL", "auto") in ("", "auto"):
+                    print(f"    {model}: daily quota used up, continuing with {BACKUP_GEMINI_MODEL}", flush=True)
+                    _GEMINI_MODEL_CACHE["name"] = BACKUP_GEMINI_MODEL
+                    return call_llm(prompt, max_tokens, thinking, temperature)
                 raise QuotaExhausted(f"Gemini ({model}): free daily quota used up")
             if r.status_code in (429, 500, 503) and attempt < 3:  # free-tier limits: back off
                 time.sleep(15 * (attempt + 1))

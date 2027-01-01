@@ -35,7 +35,6 @@ from ci_tracker.validate import _overlap  # noqa: E402
 AGENT = ROOT / "data" / "agent_review.csv"
 GOLD = ROOT / "tests" / "fixtures" / "agent_gold.csv"
 LOG = ROOT / "outputs" / "agent_log.md"
-BACKUP_MODEL = "gemini-3.1-flash-lite"
 
 
 class Budget:
@@ -52,14 +51,7 @@ class Budget:
             time.sleep(wait)
         self.last = time.time()
         self.left, self.used = self.left - 1, self.used + 1
-        try:
-            return call_llm(prompt, **kw)
-        except QuotaExhausted:      # each free model has its own daily quota: switch once to the backup
-            if os.getenv("CI_LLM_PROVIDER", "gemini") != "gemini" or os.getenv("CI_LLM_MODEL") == BACKUP_MODEL:
-                raise
-            print(f"  daily quota used up, continuing with {BACKUP_MODEL}", flush=True)
-            os.environ["CI_LLM_MODEL"] = BACKUP_MODEL
-            return call_llm(prompt, **kw)
+        return call_llm(prompt, **kw)
 
 
 def log_run(title: str, results: list, note: str = "") -> None:
@@ -162,7 +154,9 @@ def run_eval(args, llm: Budget) -> int:
                    f"{r.reason.replace('|', '/')} {'' if r.checks == 'all checks passed' else '(' + r.checks.replace('|', '/') + ')'} |")
     if stopped:
         out.append(f"\nStopped early: {stopped}")
-    (ROOT / "outputs" / f"agent_test_{args.split}.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    partial = bool(args.ids or args.limit or stopped or args.split == "dev")
+    if not partial:     # a re-run of a few events must never replace the record of a full test
+        (ROOT / "outputs" / f"agent_test_{date.today().isoformat()}.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     log_run(f"Test on past events {date.today().isoformat()} ({args.split})", results)
     print("\n".join(out[:8]))
     return 0

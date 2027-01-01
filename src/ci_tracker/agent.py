@@ -395,7 +395,9 @@ def second_look(ans: dict, ev: dict, pages: dict[str, Page], hits: dict[str, dic
     told = f"{page.title} {ans.get('reason', '')} {ans.get('evidence_quote', '')}"
     for o in memory["published"]:
         if o["company"] == ev["company"] and _near({"event_date": ans["event_date"]}, o, 45):
-            same = rare_words(o["headline"], memory) & set(_words(told)) - set(_words(ev.get("counterparty") or ""))
+            same = rare_words(o["headline"], memory) & set(_words(told)) - {w for n in COMPANIES[ev["company"]] for w in _words(n)}
+            if not _near({"event_date": ans["event_date"]}, o, 10):
+                same -= set(_words(ev.get("counterparty") or ""))   # a later deal with the same partner is normal
             if same:
                 return (f"A repeat? {o['event_id']} \"{o['headline']}\" ({o['event_date']}) is already published and also "
                         f"about {', '.join(sorted(same))}. If it is the same announcement, reject as DUPLICATE of "

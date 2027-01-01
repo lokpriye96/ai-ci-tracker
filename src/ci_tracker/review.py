@@ -10,8 +10,8 @@ AGENT_FIELDS = ["event_id", "company", "recommendation", "reason_code", "duplica
                 "evidence_quote", "checks", "steps", "checked_on"]
 
 
-FEEDBACK_FIELDS = ["event_id", "company", "agent_recommendation", "agent_reason", "analyst_decision", "agreed",
-                   "analyst_note", "decided_on"]
+FEEDBACK_FIELDS = ["event_id", "company", "agent_recommendation", "agent_reason", "decision", "agreed",
+                   "note", "decided_on", "decided_by"]
 
 
 def read_csv(path: Path) -> list[dict]:
@@ -101,22 +101,24 @@ def take_recommendation(row: dict, rec: dict | None) -> str:
 
 
 def log_feedback(path: Path, decided: list[tuple[dict, str]], advice: dict[str, dict]) -> None:
-    """The agent's scorecard: what it recommended and what the analyst decided."""
+    """The agent's scorecard: what it recommended and what was decided. `decided_by` keeps the analyst's own
+    decisions apart from a batch he delegated, so the score never counts one AI agreeing with another."""
     rows = []
     for ev, decision in decided:
         rec = advice.get(ev["event_id"])
         if rec:
             rows.append({"event_id": ev["event_id"], "company": ev["company"], "agent_recommendation": rec["recommendation"],
-                         "agent_reason": rec["reason"], "analyst_decision": decision,
+                         "agent_reason": rec["reason"], "decision": decision,
                          "agreed": "-" if rec["recommendation"] == "ask" else
                          ("yes" if rec["recommendation"] == decision else "no"),
-                         "analyst_note": ev.get("analyst_note") or "", "decided_on": date.today().isoformat()})
+                         "note": ev.get("analyst_note") or "", "decided_on": date.today().isoformat(), "decided_by": "Analyst"})
     if rows:
         write_csv(path, read_csv(path) + rows, FEEDBACK_FIELDS)
 
 
 def score_line(root: Path) -> str:
-    fb = [r for r in read_csv(root / "data" / "agent_feedback.csv") if r["agreed"] in ("yes", "no")]
+    fb = [r for r in read_csv(root / "data" / "agent_feedback.csv") if r["agreed"] in ("yes", "no")
+          and r.get("decided_by", "Analyst") == "Analyst"]
     return (f"So far the analyst agreed with {sum(r['agreed'] == 'yes' for r in fb)} of its {len(fb)} recommendations."
             if fb else "")
 
