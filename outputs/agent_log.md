@@ -454,3 +454,125 @@ Every step the verification agent took, newest run last.
   - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
   - searched "Accenture Federal Services Reflection press release" (14 results)
 - **CTS-018** → approve, 1 steps: Cognizant announced a three-year engagement with Tyro to unify its data platform and deploy agentic AI.
+
+## Run 2027-01-01 08:47 UTC
+- 31 of 38 events checked · 151 model calls · stopped early: Gemini (gemini-3.5-flash-lite): free daily quota used up; the remaining events wait for the next run
+- **CAP-013** → reject (UNVERIFIABLE), 3 steps: Single financial commentary article; no matching company announcement found.
+  - searched "Capgemini agentic AI enterprise redesign" (14 results)
+- **CTS-017** → approve, 4 steps: Cognizant partnered with ServiceNow to integrate AI agents with its Neuro AI Accelerator, enabling cross-platform orchestration.
+  - repeated an action
+  - repeated an action
+- **CAP-014** → approve, 8 steps: Capgemini launched its Resonance AI Framework to help enterprises unlock AI at scale.
+  - searched "Capgemini strategic AI framework enterprise measurable business impact" (14 results)
+  - searched "Capgemini Resonance AI Framework" (6 results)
+  - opened finance.yahoo.com
+  - repeated an action
+  - repeated an action
+  - answer sent back: CAP-015 ("Capgemini launches its Resonance AI Framework") does not look like the same announcement
+- **HCL-020** → ask, 7 steps: Media reported a potential fund, but the exchange filing clarified no definitive plans exist. Should speculative reports be tracked?
+  - opened kalkinemedia.com
+  - repeated an action
+  - repeated an action
+  - answer sent back: search at least twice with different words before calling an event unverifiable
+  - answer sent back: search at least twice with different words before calling an event unverifiable
+- **ACN-015** → approve, 6 steps: Intel outsources its marketing operations to Accenture with AI integrated into the transition.
+  - answer sent back: the page does not show 2025-06-21 as its date (published: 2025-06-22)
+  - repeated an action
+  - second look: An earlier article exists: 2025-06-20 "Intel will outsource marketing to Accenture and AI, laying off many of its own workers - OregonLive.com" (OregonLive.com)
+  - searched "Intel Accenture marketing outsource AI" (14 results)
+  - checks: checks passed; note: An earlier article exists: 2025-06-20 "Intel will outsource marketing to Accenture and AI, laying off many of its own workers - OregonLive.com" (OregonLive.com)
+- **TCS-027** → approve, 5 steps: TCS signed a multi-year AI-driven IT transformation agreement with Agfa-Gevaert Group, verified via a major business publication.
+  - repeated an action
+  - repeated an action
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+- **INF-021** → approve, 5 steps: Infosys partnered with TITAN Group to accelerate digital transformation using Topaz generative and agentic AI solutions.
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "Infosys TITAN Group press release" (14 results)
+  - opened finance.yahoo.com (official release)
+- **WIP-022** → approve, 5 steps: Wipro announced a strategic partnership with Harness to accelerate AI-native software delivery using Wipro's WEGA platform.
+  - opened finance.yahoo.com (official release)
+  - repeated an action
+  - repeated an action
+- **HCL-021** → approve, 5 steps: HCLTech partnered with du to use its AI-powered iDES solution for energy efficiency.
+  - repeated an action
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "du HCLTech press release AI energy efficiency" (14 results)
+- **CTS-019** → reject (UNVERIFIABLE), 2 steps: Not verifiable: single feature article discussing an existing platform with no primary announcement found.
+  - searched "Cognizant Neuro Cybersecurity platform" (14 results)
+- **CTS-020** → approve, 4 steps: Cognizant released research estimating physical AI could bring an additional $1 trillion in U.S. labor value within reach.
+  - opened finance.yahoo.com (official release)
+  - repeated an action
+- **CAP-016** → approve, 7 steps: Capgemini published an official research report on frontier AI and cybersecurity with concrete survey findings.
+  - searched "Capgemini Frontier AI and cybersecurity Building machine speed defence" (14 results)
+  - could not open www.streetinsider.com
+  - could not open money.usnews.com
+  - opened finance.yahoo.com
+  - repeated an action
+- **TEM-015** → approve, 6 steps: Tech Mahindra announced its AI growth strategy and Project Helix during its AI Day.
+  - checked the tracker for "TEM-015"
+  - searched "Tech Mahindra Project Helix AI Day press release" (14 results)
+  - searched "Tech Mahindra Project Helix" (14 results)
+  - repeated an action
+- **TEM-016** → approve, 6 steps: Tech Mahindra showcased an AI fraud detection implementation for Citizens Bank.
+  - searched "Tech Mahindra Citizens Bank AI fraud detection" (8 results)
+  - searched "Tech Mahindra Citizens Bank AI fraud detection press release" (2 results)
+  - repeated an action
+  - answer sent back: the page does not show 2026-12-07 as its date (published: 2026-12-08)
+- **TEM-017** → approve, 4 steps: Tech Mahindra partnered with HPE to develop industry-specific agentic AI solutions, verified by official press release copy.
+  - repeated an action
+  - repeated an action
+- **CTS-021** → approve, 5 steps: Cognizant acquired insurance technology firm illumifin to advance its AI Builder strategy in agentic operations.
+  - opened finance.yahoo.com (official release)
+  - repeated an action
+  - repeated an action
+- **TEM-019** → approve, 5 steps: Tech Mahindra expanded its partnership with Google Cloud to deploy Gemini Enterprise, verified by an official wire release.
+  - opened markets.ft.com (official release)
+  - repeated an action
+  - repeated an action
+- **TEM-020** → approve, 2 steps: Tech Mahindra launched an AI-powered post-market surveillance platform on AWS with 3Analytics.
+- **WIP-023** → reject (UNVERIFIABLE), 7 steps: The source URL is unavailable and the partnership announcement cannot be verified with an accessible official release.
+  - checked the tracker for "CrowdStrike"
+  - searched "Wipro CrowdStrike CISO Command Center Business Wire" (10 results)
+  - could not open www.morningstar.com
+  - repeated an action
+- **TCS-031** → approve, 6 steps: TCS launched an agentic AI solution for health insurers at AWS re:Invent 2026.
+  - opened hitconsultant.net
+  - repeated an action
+  - repeated an action
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+- **TCS-032** → approve, 4 steps: TCS disclosed in its annual report that 130 of its top 139 major clients selected it as their AI services partner.
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "TCS press release 130 clients AI services" (8 results)
+  - searched "TCS press release annual report AI services partner" (14 results)
+- **TCS-033** → approve, 8 steps: TCS highlighted its HyperVault AI infrastructure partnership with TPG in its annual report coverage.
+  - checked the tracker for "HyperVault"
+  - checked the tracker for "TPG"
+  - searched "TCS TPG HyperVault data centre" (14 results)
+  - opened www.crn.com
+  - repeated an action
+  - answer sent back: the page does not show 2025-11-21 as its date (published: not shown)
+- **ACN-016** → reject (INTERNAL), 6 steps: Out of scope: internal delivery tooling for managed services discussed on an earnings call, not a commercial product launch.
+  - searched "Accenture 22 specialized AI agents app development" (14 results)
+  - searched "Accenture press release 22 specialized AI agents" (14 results)
+  - repeated an action
+  - repeated an action
+- **ACN-017** → reject (RESULTS_NO_AI), 1 steps: Quarterly results with no AI-specific financial disclosure.
+- **WIP-025** → approve, 6 steps: Wipro published its AI Proof Research report with concrete findings on enterprise AI adoption.
+  - could not open www.marketscreener.com
+  - repeated an action
+  - second look: Your source is a media article. Search once more with the partner's name and the words "press release" to find the official release. If there is none, finish ag
+  - searched "Wipro AI Proof Research press release" (14 results)
+- **CTS-023** → approve, 1 steps: Cognizant launched an agent optimization offering for Google Cloud's Gemini for customer experience.
+- **CTS-024** → approve, 6 steps: Cognizant announced a strategic partnership with Vodafone Business to deliver AI-enabled services for UK enterprises.
+  - searched "Cognizant Vodafone Business partnership AI UK" (14 results)
+  - opened finance.yahoo.com (official release)
+  - repeated an action
+  - repeated an action
+- **CAP-018** → reject (NO_AI_ANGLE), 2 steps: The deal is about cloud platform modernization and database migration; AI is mentioned only as positioning.
+- **ACN-018** → reject (RESULTS_NO_AI), 2 steps: Quarterly earnings results and general acquisition totals with no AI-specific revenue disclosure.
+  - answer sent back: ACN-017 ("Accenture reports first-quarter fiscal 2027 financial results") does not look like the same announcement
+- **TCS-034** → reject (INTERNAL), 1 steps: Ongoing annual internal training is an internal initiative, not a market-facing event.
+- **HCL-026** → approve, 5 steps: HCLTech officially launched an AMD AI Factory Hub in Chennai to enable enterprise AI testing and deployment.
+  - opened www.prnewswire.co.uk (official release)
+  - repeated an action
+  - repeated an action
