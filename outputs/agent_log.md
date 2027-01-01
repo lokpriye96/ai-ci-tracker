@@ -425,3 +425,14 @@ Every step the verification agent took, newest run last.
   - checked the tracker for "Crocs"
   - repeated an action
   - answer sent back: source_url must be a page you opened successfully
+
+## Test on past events 2027-01-01 (test)
+- **WIP-019** → approve, 7 steps: Wipro secured a major strategic deal with BP to transform finance operations using AI and automation.
+  - could not open www.marketscreener.com
+  - could not open www.reuters.com
+  - opened www.moneycontrol.com
+  - repeated an action
+  - repeated an action
+- **ACN-014** → approve, 2 steps: Accenture Federal Services partnered with Reflection to deploy open-weight AI models for US federal agencies.
+  - searched "Accenture Federal Services Reflection partnership" (7 results)
+- **HCL-014** → reject (DUPLICATE of HCL-011), 2 steps: Duplicate: Q2 FY27 financial disclosure already recorded as HCL-011.
